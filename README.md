@@ -48,3 +48,25 @@ Notes:
 - Development & test use SQLite (storage/*.sqlite3). Production is configured to use PostgreSQL; set POSTGRES_* env vars in your deployment.
 - The `posts` table uses a `type` column per your schema; Rails STI is disabled in the `Post` model with `self.inheritance_column = :_type_disabled`.
 - RuboCop is installed; run `bundle exec rubocop` to run the linter.
+
+SCSS / Stylesheets
+------------------
+
+This app now uses Dart Sass via the `dartsass-rails` gem to compile SCSS files into CSS.
+
+To manually compile SCSS files, run:
+
+```bash
+bundle exec rails dartsass:build
+```
+
+How to use:
+
+- The main stylesheet is `app/assets/stylesheets/application.scss`.
+- You can create partials (files starting with an underscore, e.g. `_buttons.scss`) and load
+	them from `application.scss` using `@use "./partial_name"` or `@import` for simple cases.
+- Example partial `_buttons.scss` is included with a `primary` mixin. Use it like:
+
+```scss
+.btn-primary { @include buttons.primary(); }
+```

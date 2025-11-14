@@ -5,6 +5,8 @@ gem "rails", "~> 8.0.3"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 # Asset pipeline
 gem "propshaft"
+# Use Dart Sass for SCSS file support (compiles .scss/.sass to CSS)
+gem "dartsass-rails"
 # Use sqlite3 as the database for Active Record
 ## Use sqlite3 for development and test (kept in a group below)
 # gem "sqlite3", ">= 2.1"
