@@ -11,7 +11,6 @@ Quick start (macOS / zsh):
 2. Install gems:
 
 ```bash
-cd /Users/htumu/Documents/606-project3-group5
 bundle install
 ```
 
