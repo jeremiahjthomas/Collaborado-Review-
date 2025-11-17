@@ -1,0 +1,44 @@
+/*
+ * Application SCSS manifest
+ *
+ * This file is compiled by dartsass-rails (Dart Sass) into CSS. You can
+ * split styles into partials (files beginning with an underscore) and
+ * import or use them here. Example partials live next to this file.
+ */
+
+// Example variables
+$brand-color: #0d6efd;
+$muted: #6c757d;
+
+// Load partials (Dart Sass prefers @use, but @import works for simple setups).
+@use "./buttons" as buttons;
+
+// Base styles
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: $muted;
+  background: #fff;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.header {
+  border-bottom: 1px solid #e9ecef;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+
+  h1 {
+    color: $brand-color;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+}
+
+// Example usage of a button style from the partial
+.btn-primary {
+  @include buttons.primary();
+}
