@@ -1,4 +1,14 @@
 Rails.application.routes.draw do
+  get "home/index"
+
+  # Authentication routes (placeholder for now)
+  get "login", to: "home#login"
+  get "signup", to: "home#signup"
+  get "about", to: "home#about"
+  get "help", to: "home#help"
+  get "contact", to: "home#contact"
+  get "privacy", to: "home#privacy"
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -10,5 +20,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
 end
