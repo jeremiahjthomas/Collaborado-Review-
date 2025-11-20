@@ -1,39 +1,27 @@
 <!-- Landing Page for Collaborado -->
-<div class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
-  <!-- Whiteboard texture overlay -->
-  <div class="absolute inset-0 opacity-30" style="background-image: 
-    radial-gradient(circle at 2px 2px, rgba(200,200,200,0.2) 1px, transparent 0);
-    background-size: 30px 30px;">
-  </div>
-  
-  <!-- Subtle paper texture -->
-  <div class="absolute inset-0 bg-gradient-to-tr from-blue-50/20 via-transparent to-purple-50/20"></div>
-  
+<div class="landing-container">
   <!-- Main content container -->
-  <div class="relative z-10 min-h-screen flex flex-col">
+  <div class="main-content">
     
     <!-- Top Navigation -->
-    <div class="absolute z-20" style="top: 24px; right: 24px;">
-      <div class="flex" style="gap: 16px;">
-        <a href="/login" class="text-base font-medium text-blue-700 bg-white bg-opacity-90 rounded-lg hover:bg-opacity-100 transition-all duration-300 shadow-md hover:shadow-lg border-2 border-blue-500" style="padding: 12px 24px;">
+    <div class="top-nav">
+      <div class="nav-buttons">
+        <a href="/signup" class="nav-btn signup">
           Sign In
-        </a>
-        <a href="/signup" class="text-base font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-all duration-300 shadow-md hover:shadow-lg" style="padding: 12px 24px;">
-          Join Now
         </a>
       </div>
     </div>
     
     <!-- Header -->
-    <header class="pt-8 pb-4">
-      <div class="max-w-6xl mx-auto px-4 text-center">
+    <header>
+      <div class="header-content">
         <!-- Logo and Title -->
-        <div class="flex flex-col items-center space-y-4">
-          <%= image_tag "logo_blue.png", alt: "Collaborado Logo", class: "h-28 w-auto drop-shadow-md" %>
-          <h1 class="text-6xl font-bold text-gray-800 drop-shadow-sm font-serif tracking-wide">
+        <div class="logo-section" style="gap: 10px !important;">
+          <%= image_tag "logo_blue.png", alt: "Collaborado Logo", class: "logo", style: "height: 160px !important;" %>
+          <h1 class="main-title">
             Collaborado
           </h1>
-          <p class="text-xl text-blue-600 drop-shadow-sm font-light italic">
+          <p class="subtitle">
             Where Students Collaborate & Learn Together
           </p>
         </div>
@@ -41,98 +29,56 @@
     </header>
 
     <!-- Main content area -->
-    <main class="flex-1 flex justify-center px-4 pt-4">
-      <div class="max-w-4xl mx-auto text-center">
+    <main>
+      <div class="main-wrapper">
         
         <!-- Welcome message -->
-        <div class="bg-white bg-opacity-95 rounded-lg shadow-xl p-8 mb-8 border-2 border-blue-200 backdrop-blur-sm">
-          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+        <div class="welcome-card">
+          <h2 class="welcome-title">
             Welcome to Your Digital Classroom
           </h2>
-          <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+          <p class="welcome-text">
             Join students collaborating on coursework, sharing knowledge, 
             and building academic success together. Ask questions, 
             share resources, and connect with classmates in your courses.
           </p>
           
           <!-- Features showcase -->
-          <div class="grid md:grid-cols-3 gap-6 mb-8">
-            <div class="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
-              <h3 class="font-semibold text-gray-800 mb-1">Course Channels</h3>
-              <p class="text-sm text-gray-600">Organized discussions for each course</p>
+          <div class="features-grid">
+            <div class="feature-card channels">
+              <h3 class="feature-title">Course Channels</h3>
+              <p class="feature-desc">Organized discussions for each course</p>
             </div>
-            <div class="bg-green-50 p-4 rounded-lg border-2 border-green-200">
-              <h3 class="font-semibold text-gray-800 mb-1">Real-time Chat</h3>
-              <p class="text-sm text-gray-600">Instant messaging with classmates</p>
+            <div class="feature-card chat">
+              <h3 class="feature-title">Real-time Chat</h3>
+              <p class="feature-desc">Instant messaging with classmates</p>
             </div>
-            <div class="bg-purple-50 p-4 rounded-lg border-2 border-purple-200">
-              <h3 class="font-semibold text-gray-800 mb-1">Study Groups</h3>
-              <p class="text-sm text-gray-600">Form and join collaborative study sessions</p>
+            <div class="feature-card groups">
+              <h3 class="feature-title">Study Groups</h3>
+              <p class="feature-desc">Form and join collaborative study sessions</p>
             </div>
           </div>
         </div>
 
         <!-- Authentication buttons -->
-        <div class="bg-blue-50 bg-opacity-80 rounded-lg p-6 shadow-xl border-2 border-blue-200 backdrop-blur-sm">
-          <h3 class="text-2xl font-bold text-gray-800 mb-6">Get Started Today</h3>
+        <div class="cta-card">
+          <h3 class="cta-title">Get Started Today</h3>
           
-          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            
-            <!-- Signup button -->
-            <a href="/signup" class="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 border-2 border-blue-600 hover:border-blue-700 min-w-40">
-              <span class="relative">
+          <div class="cta-buttons">
+            <a href="/signup" class="cta-btn">
+              <span>
                 Join Now
               </span>
             </a>
           </div>
           
-          <p class="text-gray-600 text-sm mt-4 opacity-90">
+          <p class="cta-text">
             New to Collaborado? Create your free account and start collaborating!
           </p>
         </div>
       </div>
     </main>
-
-
-    
   </div>
 </div>
 
-<!-- Custom styles for whiteboard appearance -->
-<style>
-  /* Clean text styling */
-  h1 {
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-  }
-  
-  /* Subtle whiteboard grid lines */
-  .min-h-screen::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-      linear-gradient(rgba(200,220,240,0.3) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(200,220,240,0.3) 1px, transparent 1px);
-    background-size: 50px 50px;
-    pointer-events: none;
-  }
-  
-  /* Whiteboard marker stains effect */
-  .min-h-screen::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-      radial-gradient(ellipse at 20% 30%, rgba(100,150,200,0.02) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 70%, rgba(150,100,200,0.02) 0%, transparent 50%),
-      radial-gradient(ellipse at 60% 20%, rgba(200,100,150,0.02) 0%, transparent 50%);
-    pointer-events: none;
-  }
-</style>
-</div>
+
