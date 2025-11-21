@@ -2,10 +2,6 @@ class HomeController < ApplicationController
   def index
   end
 
-  def login
-    render plain: "Login page - Coming soon!"
-  end
-
   def signup
     render plain: "Signup page - Coming soon!"
   end

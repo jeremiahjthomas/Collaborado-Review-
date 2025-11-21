@@ -1,9 +1,19 @@
 Rails.application.routes.draw do
   get "home/index"
 
-  # Authentication routes (placeholder for now)
-  get "login", to: "home#login"
+  # Authentication routes
   get "signup", to: "home#signup"
+  match "logout", to: "sessions#destroy", via: [:get, :delete]
+  
+  # OAuth routes
+  post "/auth/google_oauth2", to: redirect("/auth/google_oauth2")
+  get "/auth/:provider/callback", to: "sessions#create"
+  get "/auth/failure", to: "sessions#failure"
+  
+  # Dashboard
+  get "dashboard", to: "dashboard#index"
+  
+  # Static pages
   get "about", to: "home#about"
   get "help", to: "home#help"
   get "contact", to: "home#contact"

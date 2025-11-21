@@ -1,10 +1,12 @@
 FactoryBot.define do
   factory :user do
-    netid { "MyString" }
-    email { "MyString" }
-    first_name { "MyString" }
-    last_name { "MyString" }
-    role { "MyString" }
-    last_login_at { "2025-11-14 17:10:53" }
+    sequence(:netid) { |n| "user#{n}" }
+    sequence(:email) { |n| "user#{n}@tamu.edu" }
+    first_name { "John" }
+    last_name { "Doe" }
+    role { "student" }
+    provider { "google_oauth2" }
+    sequence(:google_uid) { |n| "google_uid_#{n}" }
+    last_login_at { 1.day.ago }
   end
 end

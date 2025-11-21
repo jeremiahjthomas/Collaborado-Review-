@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_14_232000) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_20_215240) do
   create_table "channels", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -91,8 +91,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_14_232000) do
     t.datetime "last_login_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "provider"
+    t.string "google_uid"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["netid"], name: "index_users_on_netid", unique: true
+    t.index ["provider", "google_uid"], name: "index_users_on_provider_and_google_uid", unique: true
   end
 
   add_foreign_key "channels", "courses"

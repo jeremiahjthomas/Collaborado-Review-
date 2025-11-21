@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Collaborado</title>
+  <%= stylesheet_link_tag :app %>
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="header-left">
+        <%= image_tag "logo_black.png", alt: "Collaborado", class: "header-logo" %>
+        <h1>Collaborado</h1>
+      </div>
+      <div class="header-right">
+        <span class="user-welcome">Welcome, <%= @user.full_name %></span>
+        <%= link_to "Sign Out", logout_path, class: "logout-btn" %>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-container">
+      <% if flash[:notice] %>
+        <div class="alert alert-success">
+          <%= flash[:notice] %>
+        </div>
+      <% end %>
+
+      <div class="dashboard-content">
+        <h2>Your Dashboard</h2>
+        <p>Welcome to Collaborado, <%= @user.full_name %>!</p>
+        
+        <div class="dashboard-cards">
+          <div class="card">
+            <h3>My Courses</h3>
+            <p>View and manage your enrolled courses</p>
+            <a href="#" class="card-link">View Courses</a>
+          </div>
+          
+          <div class="card">
+            <h3>Recent Posts</h3>
+            <p>See the latest posts from your courses</p>
+            <a href="#" class="card-link">View Posts</a>
+          </div>
+          
+          <div class="card">
+            <h3>My Profile</h3>
+            <p>Update your profile information</p>
+            <a href="#" class="card-link">Edit Profile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

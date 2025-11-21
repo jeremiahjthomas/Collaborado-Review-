@@ -1,14 +1,31 @@
 <!-- Landing Page for Collaborado -->
 <div class="landing-container">
+  <!-- Flash Messages -->
+  <% if flash[:alert] %>
+    <div class="flash-message flash-error">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+  
+  <% if flash[:notice] %>
+    <div class="flash-message flash-success">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
   <!-- Main content container -->
   <div class="main-content">
     
     <!-- Top Navigation -->
     <div class="top-nav">
       <div class="nav-buttons">
-        <a href="/signup" class="nav-btn signup">
-          Sign In
-        </a>
+        <% if logged_in? %>
+          <a href="/dashboard" class="nav-btn dashboard">
+            Dashboard
+          </a>
+          <%= link_to "Sign Out", logout_path, class: "nav-btn logout" %>
+        <% else %>
+          <%= button_to "Sign In with Google", "/auth/google_oauth2", method: :post, class: "nav-btn signup", form: { style: "display: inline;" } %>
+        <% end %>
       </div>
     </div>
     
@@ -65,15 +82,27 @@
           <h3 class="cta-title">Get Started Today</h3>
           
           <div class="cta-buttons">
-            <a href="/signup" class="cta-btn">
-              <span>
-                Join Now
-              </span>
-            </a>
+            <% if logged_in? %>
+              <a href="/dashboard" class="cta-btn">
+                <span>
+                  Go to Dashboard
+                </span>
+              </a>
+            <% else %>
+              <%= button_to "/auth/google_oauth2", method: :post, class: "cta-btn", form: { style: "display: inline;" } do %>
+                <span>
+                  Sign In with Google
+                </span>
+              <% end %>
+            <% end %>
           </div>
           
           <p class="cta-text">
-            New to Collaborado? Create your free account and start collaborating!
+            <% if logged_in? %>
+              Welcome back! Access your courses and continue collaborating.
+            <% else %>
+              Sign in with your @tamu.edu Google account to get started!
+            <% end %>
           </p>
         </div>
       </div>
