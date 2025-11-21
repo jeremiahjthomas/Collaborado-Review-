@@ -36,3 +36,6 @@
 # Coverage reports from SimpleCov
 /coverage
 .resultset.json
+
+/app/assets/builds/*
+!/app/assets/builds/.keep
