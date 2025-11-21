@@ -1,8 +1,8 @@
 Given(/^I create a user with netid "([^"]+)" and email "([^"]+)"$/) do |netid, email|
   User.create!(
-    netid: netid, 
-    email: email, 
-    first_name: netid.capitalize, 
+    netid: netid,
+    email: email,
+    first_name: netid.capitalize,
     last_name: "User"
   )
 end

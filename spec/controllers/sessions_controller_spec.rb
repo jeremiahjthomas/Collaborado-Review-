@@ -23,18 +23,18 @@ RSpec.describe "Sessions", type: :request do
         expect {
           get '/auth/google_oauth2/callback'
         }.to change(User, :count).by(1)
-        
+
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:notice]).to include('Successfully signed in!')
       end
 
       it 'signs in existing user' do
         user = create(:user, email: 'john.doe@tamu.edu', provider: 'google_oauth2', google_uid: '123456789')
-        
+
         expect {
           get '/auth/google_oauth2/callback'
         }.not_to change(User, :count)
-        
+
         expect(response).to redirect_to(dashboard_path)
       end
     end
@@ -62,7 +62,7 @@ RSpec.describe "Sessions", type: :request do
   describe 'DELETE /logout' do
     it 'logs out user and redirects to root' do
       sign_in_user
-      
+
       delete '/logout'
       expect(response).to redirect_to(root_path)
       expect(flash[:notice]).to include('Successfully signed out!')
@@ -72,7 +72,7 @@ RSpec.describe "Sessions", type: :request do
   describe 'GET /logout' do
     it 'logs out user and redirects to root via GET request' do
       sign_in_user
-      
+
       get '/logout'
       expect(response).to redirect_to(root_path)
       expect(flash[:notice]).to include('Successfully signed out!')

@@ -9,7 +9,7 @@ class DashboardController < ApplicationController
 
   def require_login
     unless current_user
-      redirect_to root_path, alert: 'Please sign in to access this page.'
+      redirect_to root_path, alert: "Please sign in to access this page."
     end
   end
 end
