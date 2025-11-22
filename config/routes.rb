@@ -2,7 +2,6 @@ Rails.application.routes.draw do
   get "home/index"
 
   # Authentication routes
-  get "signup", to: "home#signup"
   match "logout", to: "sessions#destroy", via: [ :get, :delete ]
 
   # OAuth routes
@@ -12,12 +11,6 @@ Rails.application.routes.draw do
 
   # Dashboard
   get "dashboard", to: "dashboard#index"
-
-  # Static pages
-  get "about", to: "home#about"
-  get "help", to: "home#help"
-  get "contact", to: "home#contact"
-  get "privacy", to: "home#privacy"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
