@@ -38,16 +38,6 @@ rvm use 3.4.5 --default
 gem install bundler
 ```
 
-### 3. Node.js (Optional but recommended)
-For asset compilation and JavaScript features:
-```bash
-# Using nvm (Node Version Manager)
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-source ~/.bashrc
-nvm install --lts
-nvm use --lts
-```
-
 ## Project Setup
 
 ### 1. Clone the Repository
@@ -199,7 +189,7 @@ bundle exec brakeman
 
 ### 3. Asset Compilation
 ```bash
-# Compile SCSS assets
+# Compile SCSS assets (happens automatically during development)
 bundle exec rails dartsass:build
 ```
 
