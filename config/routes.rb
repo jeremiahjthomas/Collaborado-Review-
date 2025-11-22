@@ -1,8 +1,16 @@
 Rails.application.routes.draw do
   get "home/index"
 
-  # Authentication routes (placeholder for now)
-  get "login", to: "home#login"
+  # Authentication routes
+  match "logout", to: "sessions#destroy", via: [ :get, :delete ]
+
+  # OAuth routes
+  post "/auth/google_oauth2", to: redirect("/auth/google_oauth2")
+  get "/auth/:provider/callback", to: "sessions#create"
+  get "/auth/failure", to: "sessions#failure"
+
+  # Dashboard
+  get "dashboard", to: "dashboard#index"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

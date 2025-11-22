@@ -1,39 +1,52 @@
 # Course Dashboard (Rails)
 
-This repository contains a basic Ruby on Rails application scaffold with RSpec and Cucumber configured, RuboCop included, local SQLite for development/test, and PostgreSQL configured for production.
+This repository contains a Ruby on Rails application with Google OAuth authentication, RSpec and Cucumber testing, and a course management system.
 
-Tables created (via migrations): users, courses, course_enrollments, channels, posts, comments, post_upvotes, comment_upvotes.
+## 🚀 Quick Setup
 
-Quick start (macOS / zsh):
+**For detailed setup instructions, see [LOCAL_SETUP.md](LOCAL_SETUP.md)**
 
-1. Install Ruby and Bundler (use rbenv/rvm/chruby as you prefer).
+### Prerequisites
+- Ruby 3.4.5+
+- Bundler
+- SQLite3 (development/test) or PostgreSQL (production)
 
-2. Install gems:
-
+### Quick Start
 ```bash
+# Clone and setup
+git clone https://github.com/tamu-edu-students/606-project3-group5.git
+cd 606-project3-group5
 bundle install
-```
 
-3. Create and migrate the development database (sqlite3 is used locally):
-
-```bash
+# Database setup
 bundle exec rails db:create db:migrate
-```
 
-4. Run the Rails server:
-
-```bash
+# Start server
 bundle exec rails server
+# Visit http://localhost:3000
 ```
 
-5. Run tests:
+### Features
+- 🔐 **Google OAuth Authentication** (restricted to @tamu.edu domain)
+- 👤 **User Management** with NetID integration
+- 🏫 **Course Management System**
+- 💬 **Discussion Channels and Posts**
+- ⬆️ **Upvoting System** for posts and comments
+- ✅ **Comprehensive Testing** (RSpec + Cucumber)
 
+### Database Schema
+Tables: `users`, `courses`, `course_enrollments`, `channels`, `posts`, `comments`, `post_upvotes`, `comment_upvotes`
+
+### Testing
 ```bash
-# RSpec
+# RSpec unit/integration tests
 bundle exec rspec
 
-# Cucumber
+# Cucumber behavior-driven tests  
 bundle exec cucumber
+
+# Both with coverage report
+bundle exec rspec && bundle exec cucumber
 ```
 
 Coverage:
