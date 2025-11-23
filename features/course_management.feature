@@ -25,3 +25,10 @@ Feature: Course management
     Then I should see "Course was successfully updated"
     And I should see "Advanced Testing"
 
+  Scenario: Professor deletes a course
+    Given I am signed in as a "prof"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And I am on the course page for "Intro to Testing"
+    When I press "Delete Course"
+    Then I should see "Course was successfully deleted"
+    And I should not see "Intro to Testing"
