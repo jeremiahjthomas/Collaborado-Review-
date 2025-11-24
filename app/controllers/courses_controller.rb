@@ -1,24 +1,22 @@
 class CoursesController < ApplicationController
   before_action :require_login
-  before_action :set_course, only: %i[show edit update destroy]
-  before_action :require_professor!, only: %i[new create edit update destroy]
+  before_action :require_professor, only: [:new, :create]
 
   def index
-    @courses = Course.all
   end
 
   def show
   end
 
   def new
-    @course = Course.new
   end
 
   def create
     @course = Course.new(course_params)
-    @course.created_by = current_user.id
+    @course.creator = current_user
+    
     if @course.save
-      redirect_to @course, notice: 'Course was successfully created'
+      redirect_to @course
     else
       render :new
     end
@@ -28,31 +26,21 @@ class CoursesController < ApplicationController
   end
 
   def update
-    if @course.update(course_params)
-      redirect_to @course, notice: 'Course was successfully updated'
-    else
-      render :edit
-    end
   end
 
   def destroy
-    @course.destroy
-    redirect_to dashboard_path, notice: 'Course was successfully deleted'
   end
 
   private
-
-  def set_course
-    @course = Course.find(params[:id])
-  end
 
   def course_params
     params.require(:course).permit(:name, :crn, :description)
   end
 
-  def require_professor!
-    unless current_user&.role == 'prof'
-      redirect_to dashboard_path, alert: 'Access Denied'
+  def require_professor
+    unless current_user&.role == "prof"
+      flash[:alert] = "You are not authorized to perform this action."
+      redirect_to dashboard_path
     end
   end
 end
