@@ -17,12 +17,13 @@ RSpec.describe UsersController, type: :controller do
       end
     end
 
-    context 'when user already has a role' do
+    context 'when user already has a role and wants to change it' do
       before { session[:user_id] = user_with_role.id }
 
-      it 'redirects to dashboard' do
+      it 'allows access to change role' do
         get :select_role
-        expect(response).to redirect_to(dashboard_path)
+        expect(response).to render_template(:select_role)
+        expect(assigns(:user)).to eq(user_with_role)
       end
     end
 
@@ -44,6 +45,18 @@ RSpec.describe UsersController, type: :controller do
         expect(user.reload.role).to eq('prof')
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:notice]).to eq('Role selected successfully!')
+      end
+    end
+
+    context 'when changing existing role' do
+      before { session[:user_id] = user_with_role.id }
+
+      it 'updates role and shows success message' do
+        patch :update_role, params: { role: 'student' }
+        
+        expect(user_with_role.reload.role).to eq('student')
+        expect(response).to redirect_to(dashboard_path)
+        expect(flash[:notice]).to eq('Role updated successfully!')
       end
     end
 

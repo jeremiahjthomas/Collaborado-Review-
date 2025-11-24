@@ -100,6 +100,10 @@ Then(/^I should be redirected to the role selection page$/) do
   expect(current_path).to eq(select_role_path)
 end
 
+When(/^I visit the change role page$/) do
+  visit select_role_path
+end
+
 Then(/^my role should be "([^"]*)"$/) do |expected_role|
   expect(@user.reload.role).to eq(expected_role)
 end

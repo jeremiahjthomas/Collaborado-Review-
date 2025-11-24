@@ -45,3 +45,24 @@ Feature: Role selection
     Given I am a new user who just signed in via Google OAuth
     When I try to visit the dashboard page directly
     Then I should be redirected to the role selection page
+
+  Scenario: User can change their role from dashboard
+    Given I am signed in as a "student"
+    When I am on the dashboard page
+    And I follow "Change Role"
+    Then I should be on the role selection page
+    When I select "Professor" as my role
+    And I press "Continue"
+    Then I should see "Role updated successfully"
+    And I should be on the dashboard page
+    And my role should be "prof"
+
+  Scenario: User can change their role directly
+    Given I am signed in as a "ta"
+    When I visit the change role page
+    Then I should be on the role selection page
+    And I should see "Change Your Role"
+    When I select "Student" as my role
+    And I press "Continue"
+    Then I should see "Role updated successfully"
+    And my role should be "student"
