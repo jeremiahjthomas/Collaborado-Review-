@@ -20,7 +20,7 @@ class CoursesController < ApplicationController
     
     if @course.save
       flash[:notice] = "Course was successfully created."
-      redirect_to dashboard_path
+      redirect_to courses_path
     else
       render :new
     end
@@ -41,7 +41,7 @@ class CoursesController < ApplicationController
   def destroy
     @course.destroy
     flash[:notice] = "Course was successfully deleted."
-    redirect_to dashboard_path
+    redirect_to courses_path
   end
 
   private
