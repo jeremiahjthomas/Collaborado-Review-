@@ -4,15 +4,17 @@ class UsersController < ApplicationController
 
   def select_role
     @user = current_user
-    redirect_to dashboard_path if @user.role.present?
+    # Allow users to change their role by removing the redirect
   end
 
   def update_role
     @user = current_user
     
     if valid_role?(params[:role])
+      was_role_change = @user.role.present?
       @user.update!(role: params[:role])
-      redirect_to dashboard_path, notice: "Role selected successfully!"
+      message = was_role_change ? "Role updated successfully!" : "Role selected successfully!"
+      redirect_to dashboard_path, notice: message
     else
       flash.now[:alert] = "Please select a valid role."
       render :select_role

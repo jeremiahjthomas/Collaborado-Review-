@@ -88,8 +88,10 @@ end
 Then(/^I should be on the role selection page$/) do
   # When rendering after a failed form submission, we stay on the update_role URL
   # but the content should show the role selection page
-  expect(page).to have_content("Welcome to Collaborado!")
-  expect(page).to have_content("Please select your role to get started")
+  expect(page).to have_content("Professor")
+  expect(page).to have_content("Teaching Assistant")
+  expect(page).to have_content("Student")
+  expect(page).to have_button("Continue")
 end
 
 Then(/^I should be redirected to the dashboard page$/) do

@@ -30,10 +30,11 @@ Feature: Role selection
     And I should be on the dashboard page
     And my role should be "student"
 
-  Scenario: User with existing role cannot access role selection
+  Scenario: User with existing role can access role selection to change it
     Given I am signed in as a "prof"
     When I visit the role selection page
-    Then I should be redirected to the dashboard page
+    Then I should be on the role selection page
+    And I should see "Change Your Role"
 
   Scenario: User tries to continue without selecting role
     Given I am on the role selection page

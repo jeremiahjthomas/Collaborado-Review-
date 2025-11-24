@@ -6,8 +6,20 @@
       <div class="card shadow">
         <div class="card-body p-4">
           <div class="text-center mb-4">
-            <h2 class="card-title">Welcome to Collaborado!</h2>
-            <p class="text-muted">Please select your role to get started</p>
+            <h2 class="card-title">
+              <% if @user.role.present? %>
+                Change Your Role
+              <% else %>
+                Welcome to Collaborado!
+              <% end %>
+            </h2>
+            <p class="text-muted">
+              <% if @user.role.present? %>
+                Select a new role for your account
+              <% else %>
+                Please select your role to get started
+              <% end %>
+            </p>
           </div>
 
           <% if flash[:alert] %>

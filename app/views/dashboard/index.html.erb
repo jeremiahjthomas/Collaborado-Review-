@@ -1,6 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en        <div class="dashboard-content">
+        <h2>Your Dashboard</h2>
+        <p>Welcome to Collaborado, <%= @user.full_name %>!</p>
+        
+        <div class="dashboard-actions mb-3">
+          <%= link_to "Change Role", select_role_path, class: "btn btn-secondary" %>
+          <% if @user.role == "prof" %>
+            <%= link_to "Create New Course", new_course_path, class: "btn btn-primary ms-2" %>
+          <% end %>
+        </div>
+        
+        <div class="dashboard-cards">ead>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Collaborado</title>
@@ -31,20 +41,7 @@
       <div class="dashboard-content">
         <h2>Your Dashboard</h2>
         <p>Welcome to Collaborado, <%= @user.full_name %>!</p>
-
-        <div class="dashboard-actions mb-3">
-          <%= link_to 'New Course', new_course_path, class: 'btn btn-primary' %>
-        </div>
-
-        <div class="courses-list">
-          <h3>Courses</h3>
-          <ul>
-            <% Course.all.each do |course| %>
-              <li><%= link_to course.name, course_path(course) %></li>
-            <% end %>
-          </ul>
-        </div>
-
+        
         <div class="dashboard-cards">
           <div class="card">
             <h3>My Courses</h3>
