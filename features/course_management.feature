@@ -32,3 +32,11 @@ Feature: Course management
     When I press "Delete Course"
     Then I should see "Course was successfully deleted"
     And I should not see "Intro to Testing"
+
+  Scenario: Student cannot access course creation or editing
+    Given I am signed in as a "student"
+    When I visit the course creation page
+    Then I should see "Access Denied"
+    And I should be on the dashboard page
+    When I visit the edit page for the course "Intro to Testing"
+    Then I should see "Access Denied"
