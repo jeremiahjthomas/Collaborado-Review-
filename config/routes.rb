@@ -15,7 +15,7 @@ Rails.application.routes.draw do
   get "select_role", to: "users#select_role"
   patch "update_role", to: "users#update_role"
 
-  # Courses 
+  # Courses
   resources :courses
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

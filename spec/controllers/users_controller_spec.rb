@@ -41,7 +41,7 @@ RSpec.describe UsersController, type: :controller do
     context 'with valid role' do
       it 'updates user role and redirects to dashboard' do
         patch :update_role, params: { role: 'prof' }
-        
+
         expect(user.reload.role).to eq('prof')
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:notice]).to eq('Role selected successfully!')
@@ -53,7 +53,7 @@ RSpec.describe UsersController, type: :controller do
 
       it 'updates role and shows success message' do
         patch :update_role, params: { role: 'student' }
-        
+
         expect(user_with_role.reload.role).to eq('student')
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:notice]).to eq('Role updated successfully!')
@@ -63,7 +63,7 @@ RSpec.describe UsersController, type: :controller do
     context 'with invalid role' do
       it 'does not update role and renders select_role with error' do
         patch :update_role, params: { role: 'invalid_role' }
-        
+
         expect(user.reload.role).to be_nil
         expect(response).to render_template(:select_role)
         expect(flash[:alert]).to eq('Please select a valid role.')
@@ -73,7 +73,7 @@ RSpec.describe UsersController, type: :controller do
     context 'with no role parameter' do
       it 'does not update role and renders select_role with error' do
         patch :update_role, params: {}
-        
+
         expect(user.reload.role).to be_nil
         expect(response).to render_template(:select_role)
         expect(flash[:alert]).to eq('Please select a valid role.')

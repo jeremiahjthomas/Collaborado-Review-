@@ -1,7 +1,7 @@
 class CoursesController < ApplicationController
   before_action :require_login
-  before_action :require_professor, only: [:new, :create, :edit, :update, :destroy]
-  before_action :set_course, only: [:show, :edit, :update, :destroy]
+  before_action :require_professor, only: [ :new, :create, :edit, :update, :destroy ]
+  before_action :set_course, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @courses = Course.all
@@ -17,7 +17,7 @@ class CoursesController < ApplicationController
   def create
     @course = Course.new(course_params)
     @course.creator = current_user
-    
+
     if @course.save
       flash[:notice] = "Course was successfully created."
       redirect_to courses_path

@@ -1,12 +1,12 @@
 # Role selection step definitions
 
 Given(/^I am a new user who just signed in via Google OAuth$/) do
-  @user = FactoryBot.create(:user, 
-    role: nil, 
-    email: "newuser#{rand(1000..9999)}@tamu.edu", 
+  @user = FactoryBot.create(:user,
+    role: nil,
+    email: "newuser#{rand(1000..9999)}@tamu.edu",
     netid: "newuser#{rand(1000..9999)}"
   )
-  
+
   # Mock OAuth session
   OmniAuth.config.test_mode = true
   OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new({
@@ -17,7 +17,7 @@ Given(/^I am a new user who just signed in via Google OAuth$/) do
       name: @user.full_name
     }
   })
-  
+
   # Simulate OAuth callback to create session
   visit '/auth/google_oauth2/callback'
 end
@@ -27,12 +27,12 @@ Given(/^I am on the role selection page$/) do
 end
 
 Given(/^I am signed in as a "([^"]*)"$/) do |role|
-  @user = FactoryBot.create(:user, 
-    role: role, 
-    email: "#{role}user#{rand(1000..9999)}@tamu.edu", 
+  @user = FactoryBot.create(:user,
+    role: role,
+    email: "#{role}user#{rand(1000..9999)}@tamu.edu",
     netid: "#{role}user#{rand(1000..9999)}"
   )
-  
+
   # Mock OAuth session
   OmniAuth.config.test_mode = true
   OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new({
@@ -43,7 +43,7 @@ Given(/^I am signed in as a "([^"]*)"$/) do |role|
       name: @user.full_name
     }
   })
-  
+
   # Simulate OAuth callback and session creation
   visit '/auth/google_oauth2/callback'
 end
@@ -57,7 +57,7 @@ When(/^I select "([^"]*)" as my role$/) do |role_name|
   when "Student"
     "student"
   end
-  
+
   choose("role_#{role_value}")
 end
 

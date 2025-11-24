@@ -7,7 +7,7 @@ class SessionsController < ApplicationController
 
     if user
       session[:user_id] = user.id
-      
+
       if user.role.blank?
         redirect_to select_role_path, notice: "Welcome! Please select your role to continue."
       else

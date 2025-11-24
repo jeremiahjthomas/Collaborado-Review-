@@ -29,9 +29,9 @@ RSpec.describe "Sessions", type: :request do
       end
 
       it 'signs in existing user with role and redirects to dashboard' do
-        user = create(:user, 
-          email: 'john.doe@tamu.edu', 
-          provider: 'google_oauth2', 
+        user = create(:user,
+          email: 'john.doe@tamu.edu',
+          provider: 'google_oauth2',
           google_uid: '123456789',
           role: 'student'
         )
@@ -45,9 +45,9 @@ RSpec.describe "Sessions", type: :request do
       end
 
       it 'signs in existing user without role and redirects to role selection' do
-        user = create(:user, 
-          email: 'john.doe@tamu.edu', 
-          provider: 'google_oauth2', 
+        user = create(:user,
+          email: 'john.doe@tamu.edu',
+          provider: 'google_oauth2',
           google_uid: '123456789',
           role: nil
         )
