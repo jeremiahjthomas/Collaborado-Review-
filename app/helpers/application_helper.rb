@@ -1,5 +1,5 @@
 module ApplicationHelper
-  def can_manage_courses?(user)
+  def can_manage_courses?(user = current_user)
     user&.role == "prof"
   end
 end
