@@ -35,8 +35,31 @@ Feature: Course management
 
   Scenario: Student cannot access course creation or editing
     Given I am signed in as a "student"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I visit the course creation page
     Then I should see "Access Denied"
     And I should be on the dashboard page
     When I visit the edit page for the course "Intro to Testing"
     Then I should see "Access Denied"
+
+  Scenario: Student can view course details but not see management options
+    Given I am signed in as a "student"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    When I am on the course page for "Intro to Testing"
+    Then I should see "Intro to Testing"
+    And I should see "CSCE606"
+    And I should not see "Edit Course"
+    And I should not see "Delete Course"
+    When I am on the dashboard page
+    Then I should not see "New Course"
+
+  Scenario: TA can view course details but not see management options
+    Given I am signed in as a "ta"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    When I am on the course page for "Intro to Testing"
+    Then I should see "Intro to Testing"
+    And I should see "CSCE606"
+    And I should not see "Edit Course"
+    And I should not see "Delete Course"
+    When I am on the dashboard page
+    Then I should not see "New Course"

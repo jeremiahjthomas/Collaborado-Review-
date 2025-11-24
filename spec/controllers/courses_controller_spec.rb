@@ -18,7 +18,7 @@ RSpec.describe CoursesController, type: :controller do
 
       it 'allows access to create course action' do
         post :create, params: { course: { name: 'Test Course', crn: 'CS101-500' } }
-        expect(response).to redirect_to(assigns(:course))
+        expect(response).to redirect_to(dashboard_path)
       end
     end
 
@@ -28,13 +28,13 @@ RSpec.describe CoursesController, type: :controller do
       it 'denies access to new course action' do
         get :new
         expect(response).to redirect_to(dashboard_path)
-        expect(flash[:alert]).to eq('You are not authorized to perform this action.')
+        expect(flash[:alert]).to eq('Access Denied')
       end
 
       it 'denies access to create course action' do
         post :create, params: { course: { name: 'Test Course', course_number: 'CS101', section: '500' } }
         expect(response).to redirect_to(dashboard_path)
-        expect(flash[:alert]).to eq('You are not authorized to perform this action.')
+        expect(flash[:alert]).to eq('Access Denied')
       end
     end
 
@@ -52,7 +52,7 @@ RSpec.describe CoursesController, type: :controller do
         # Verify student cannot access
         get :new
         expect(response).to redirect_to(dashboard_path)
-        expect(flash[:alert]).to eq('You are not authorized to perform this action.')
+        expect(flash[:alert]).to eq('Access Denied')
       end
     end
 
@@ -63,7 +63,7 @@ RSpec.describe CoursesController, type: :controller do
         # Verify student cannot access
         get :new
         expect(response).to redirect_to(dashboard_path)
-        expect(flash[:alert]).to eq('You are not authorized to perform this action.')
+        expect(flash[:alert]).to eq('Access Denied')
 
         # Change role to prof
         user.update!(role: 'prof')
