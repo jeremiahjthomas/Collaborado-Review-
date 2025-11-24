@@ -78,7 +78,7 @@ Feature: Role selection
     Then I should see "Role updated successfully"
     And my role should be "student"
     When I am on the dashboard page
-    Then I should not see "Create New Course"
+    Then I should not see "New Course"
 
   Scenario: Student changing to professor gains course creation access
     Given I am signed in as a "student"
@@ -90,4 +90,4 @@ Feature: Role selection
     Then I should see "Role updated successfully"
     And my role should be "prof"
     When I am on the dashboard page
-    Then I should see "Create New Course"
+    Then I should see "New Course"
