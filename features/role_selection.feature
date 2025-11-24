@@ -66,3 +66,27 @@ Feature: Role selection
     And I press "Continue"
     Then I should see "Role updated successfully"
     And my role should be "student"
+
+  Scenario: Professor changing to student loses course creation access
+    Given I am signed in as a "prof"
+    When I am on the dashboard page
+    And I follow "Change Role"
+    Then I should be on the role selection page
+    When I select "Student" as my role
+    And I press "Continue"
+    Then I should see "Role updated successfully"
+    And my role should be "student"
+    When I am on the dashboard page
+    Then I should not see "Create New Course"
+
+  Scenario: Student changing to professor gains course creation access
+    Given I am signed in as a "student"
+    When I am on the dashboard page
+    And I follow "Change Role"
+    Then I should be on the role selection page
+    When I select "Professor" as my role
+    And I press "Continue"
+    Then I should see "Role updated successfully"
+    And my role should be "prof"
+    When I am on the dashboard page
+    Then I should see "Create New Course"
