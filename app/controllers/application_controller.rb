@@ -13,4 +13,10 @@ class ApplicationController < ActionController::Base
   end
 
   helper_method :current_user, :logged_in?
+
+  def require_login
+    unless logged_in?
+      redirect_to root_path, alert: "Please sign in to continue."
+    end
+  end
 end

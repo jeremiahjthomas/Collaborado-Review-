@@ -27,16 +27,29 @@
           <%= flash[:notice] %>
         </div>
       <% end %>
+      
+      <% if flash[:alert] %>
+        <div class="alert alert-danger">
+          <%= flash[:alert] %>
+        </div>
+      <% end %>
 
       <div class="dashboard-content">
         <h2>Your Dashboard</h2>
         <p>Welcome to Collaborado, <%= @user.full_name %>!</p>
         
+        <div class="dashboard-actions mb-3">
+          <%= link_to "Change Role", select_role_path, class: "btn btn-secondary" %>
+          <% if can_manage_courses?(@user) %>
+            <%= link_to "New Course", new_course_path, class: "btn btn-primary ms-2" %>
+          <% end %>
+        </div>
+        
         <div class="dashboard-cards">
           <div class="card">
             <h3>My Courses</h3>
             <p>View and manage your enrolled courses</p>
-            <a href="#" class="card-link">View Courses</a>
+            <%= link_to "View Courses", courses_path, class: "card-link" %>
           </div>
           
           <div class="card">
