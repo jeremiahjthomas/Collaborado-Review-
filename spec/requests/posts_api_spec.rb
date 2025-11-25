@@ -239,6 +239,47 @@ RSpec.describe "Posts API", type: :request do
     end
   end
 
+  describe "Post filtering and sorting" do
+    let!(:old_question) { create(:post, :question, channel: channel, user: user, created_at: 3.days.ago) }
+    let!(:new_question) { create(:post, :question, channel: channel, user: user, created_at: 1.day.ago) }
+    let!(:resolved_question) { create(:post, :question, :resolved, channel: channel, user: user, created_at: 2.days.ago) }
+    let!(:note) { create(:post, :note, channel: channel, user: user, created_at: 1.hour.ago) }
+
+    it "filters posts by question type" do
+      questions = channel.posts.where(type: 'question')
+      expect(questions).to include(old_question, new_question, resolved_question)
+      expect(questions).not_to include(note)
+    end
+
+    it "filters posts by note type" do
+      notes = channel.posts.where(type: 'note')
+      expect(notes).to include(note)
+      expect(notes).not_to include(old_question, new_question, resolved_question)
+    end
+
+    it "filters resolved posts" do
+      resolved = channel.posts.where(resolved: true)
+      expect(resolved).to include(resolved_question)
+      expect(resolved).not_to include(old_question, new_question)
+    end
+
+    it "filters unresolved posts" do
+      unresolved = channel.posts.where(resolved: false)
+      expect(unresolved).to include(old_question, new_question, note)
+      expect(unresolved).not_to include(resolved_question)
+    end
+
+    it "sorts posts by newest first" do
+      sorted = channel.posts.order(created_at: :desc)
+      expect(sorted.to_a).to eq([ note, new_question, resolved_question, old_question ])
+    end
+
+    it "sorts posts by oldest first" do
+      sorted = channel.posts.order(created_at: :asc)
+      expect(sorted.to_a).to eq([ old_question, resolved_question, new_question, note ])
+    end
+  end
+
   describe "Post model scopes" do
     let!(:question1) { create(:post, :question, channel: channel, user: user) }
     let!(:question2) { create(:post, :question, :resolved, channel: channel, user: user) }
