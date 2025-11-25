@@ -34,6 +34,17 @@ class PostsController < ApplicationController
     end
   end
 
+  # DELETE /posts/:id
+  def destroy
+    unless can_delete_post?(@post)
+      redirect_to @post, alert: "You are not authorized to delete this post."
+      return
+    end
+
+    @post.destroy
+    redirect_to channel_posts_url(@post.channel), notice: "Post was successfully deleted."
+  end
+
   private
 
   def set_post
