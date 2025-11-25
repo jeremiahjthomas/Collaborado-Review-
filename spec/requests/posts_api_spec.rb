@@ -138,6 +138,107 @@ RSpec.describe "Posts API", type: :request do
     end
   end
 
+  describe "POST /posts/:id/upvote (upvote functionality)" do
+    context "when user is logged in" do
+      before { login_as(user) }
+
+      it "creates a new upvote" do
+        expect {
+          post upvote_post_path(post_record)
+        }.to change(PostUpvote, :count).by(1)
+      end
+
+      it "increments the post upvote count" do
+        expect {
+          post upvote_post_path(post_record)
+          post_record.reload
+        }.to change(post_record, :upvote_count).from(0).to(1)
+      end
+
+      it "associates the upvote with the correct user and post" do
+        post upvote_post_path(post_record)
+        upvote = PostUpvote.last
+        expect(upvote.user).to eq(user)
+        expect(upvote.post).to eq(post_record)
+      end
+
+      it "prevents duplicate upvotes from the same user" do
+        post upvote_post_path(post_record)
+        expect {
+          post upvote_post_path(post_record)
+        }.not_to change(PostUpvote, :count)
+      end
+
+      it "allows multiple users to upvote the same post" do
+        post upvote_post_path(post_record)
+        login_as(other_user)
+        expect {
+          post upvote_post_path(post_record)
+        }.to change(PostUpvote, :count).by(1)
+      end
+
+      it "correctly increments count with multiple upvotes" do
+        post upvote_post_path(post_record)
+        login_as(other_user)
+        post upvote_post_path(post_record)
+        post_record.reload
+        expect(post_record.upvote_count).to eq(2)
+      end
+    end
+
+    context "when user is not logged in" do
+      it "does not create an upvote" do
+        expect {
+          post upvote_post_path(post_record)
+        }.not_to change(PostUpvote, :count)
+      end
+    end
+  end
+
+  describe "DELETE /posts/:id/upvote (remove upvote functionality)" do
+    context "when user is logged in" do
+      before do
+        login_as(user)
+        create(:post_upvote, post: post_record, user: user)
+        post_record.update(upvote_count: 1)
+      end
+
+      it "removes the upvote" do
+        expect {
+          delete upvote_post_path(post_record)
+        }.to change(PostUpvote, :count).by(-1)
+      end
+
+      it "decrements the post upvote count" do
+        expect {
+          delete upvote_post_path(post_record)
+          post_record.reload
+        }.to change(post_record, :upvote_count).from(1).to(0)
+      end
+
+      it "removes only the current user's upvote" do
+        # Add another user's upvote
+        other_upvote = create(:post_upvote, post: post_record, user: other_user)
+        post_record.update(upvote_count: 2)
+
+        delete upvote_post_path(post_record)
+
+        expect(PostUpvote.exists?(other_upvote.id)).to be true
+        expect(PostUpvote.exists?(user: user, post: post_record)).to be false
+      end
+    end
+
+    context "when user hasn't upvoted" do
+      before { login_as(user) }
+
+      it "does not change upvote count" do
+        expect {
+          delete upvote_post_path(post_record)
+        }.not_to change(PostUpvote, :count)
+      end
+    end
+  end
+
   describe "Post model scopes" do
     let!(:question1) { create(:post, :question, channel: channel, user: user) }
     let!(:question2) { create(:post, :question, :resolved, channel: channel, user: user) }
