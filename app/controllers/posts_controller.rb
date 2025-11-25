@@ -20,6 +20,20 @@ class PostsController < ApplicationController
     end
   end
 
+  # PATCH/PUT /posts/:id
+  def update
+    unless can_edit_post?(@post)
+      redirect_to @post, alert: "You are not authorized to edit this post."
+      return
+    end
+
+    if @post.update(post_params)
+      redirect_to @post, notice: "Post was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def set_post
