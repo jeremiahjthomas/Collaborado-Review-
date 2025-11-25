@@ -103,6 +103,41 @@ RSpec.describe "Posts API", type: :request do
     end
   end
 
+  describe "DELETE /posts/:id (destroy)" do
+    context "when user owns the post" do
+      before { login_as(user) }
+
+      it "deletes the post" do
+        post_to_delete = create(:post, channel: channel, user: user)
+        expect {
+          delete post_path(post_to_delete)
+        }.to change(Post, :count).by(-1)
+      end
+    end
+
+    context "when user does not own the post" do
+      before { login_as(other_user) }
+
+      it "does not delete the post" do
+        post_to_delete = create(:post, channel: channel, user: user)
+        expect {
+          delete post_path(post_to_delete)
+        }.not_to change(Post, :count)
+      end
+    end
+
+    context "when user is a professor" do
+      before { login_as(professor_user) }
+
+      it "allows professor to delete any post" do
+        post_to_delete = create(:post, channel: channel, user: user)
+        expect {
+          delete post_path(post_to_delete)
+        }.to change(Post, :count).by(-1)
+      end
+    end
+  end
+
   describe "Post model scopes" do
     let!(:question1) { create(:post, :question, channel: channel, user: user) }
     let!(:question2) { create(:post, :question, :resolved, channel: channel, user: user) }
