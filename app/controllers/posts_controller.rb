@@ -20,6 +20,48 @@ class PostsController < ApplicationController
     end
   end
 
+  # GET /posts/:id/edit
+  def edit
+    # Ensure user owns the post
+    unless can_edit_post?(@post)
+      redirect_to @post, alert: "You are not authorized to edit this post."
+    end
+  end
+
+  # GET /posts/:id
+  def show
+    @comments = @post.comments.includes(:user, :comment_upvotes).order(created_at: :asc)
+    @user_upvoted = current_user && @post.post_upvotes.exists?(user_id: current_user.id)
+
+    respond_to do |format|
+      format.html
+      format.json { render json: @post.as_json(include: :user) }
+    end
+  end
+
+  def index
+    @posts = @channel.posts.includes(:user, :post_upvotes)
+
+    # Filter by type if specified
+    if params[:type].present? && [ "question", "note" ].include?(params[:type])
+      @posts = @posts.where(type: params[:type])
+    end
+
+    # Sort posts
+    case params[:sort]
+    when "old"
+      @posts = @posts.order(created_at: :asc)
+    when "resolved"
+      @posts = @posts.where(resolved: true).order(created_at: :desc)
+    when "unresolved"
+      @posts = @posts.where(resolved: false).order(created_at: :desc)
+    else # 'new' or default
+      @posts = @posts.order(created_at: :desc)
+    end
+
+    @posts = @posts.page(params[:page]).per(20) if defined?(Kaminari)
+  end
+
   # PATCH/PUT /posts/:id
   def update
     unless can_edit_post?(@post)
