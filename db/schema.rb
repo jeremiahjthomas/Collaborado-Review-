@@ -78,6 +78,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_20_215240) do
     t.integer "upvote_count", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "resolved", default: false, null: false
     t.index ["channel_id"], name: "index_posts_on_channel_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
