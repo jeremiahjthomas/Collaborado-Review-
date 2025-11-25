@@ -57,6 +57,52 @@ RSpec.describe "Posts API", type: :request do
     end
   end
 
+  describe "PATCH /posts/:id (update)" do
+    context "when user owns the post" do
+      before { login_as(user) }
+
+      it "updates the post title" do
+        patch post_path(post_record), params: { post: { title: "Updated Title" } }
+        post_record.reload
+        expect(post_record.title).to eq("Updated Title")
+      end
+
+      it "updates the post content" do
+        patch post_path(post_record), params: { post: { content: "Updated content" } }
+        post_record.reload
+        expect(post_record.content).to eq("Updated content")
+      end
+
+      it "marks question as resolved" do
+        question = create(:post, :question, channel: channel, user: user)
+        patch post_path(question), params: { post: { resolved: true } }
+        question.reload
+        expect(question.resolved).to be true
+      end
+    end
+
+    context "when user does not own the post" do
+      before { login_as(other_user) }
+
+      it "does not update the post" do
+        original_title = post_record.title
+        patch post_path(post_record), params: { post: { title: "Hacked" } }
+        post_record.reload
+        expect(post_record.title).to eq(original_title)
+      end
+    end
+
+    context "when user is a professor" do
+      before { login_as(professor_user) }
+
+      it "allows professor to update any post" do
+        patch post_path(post_record), params: { post: { title: "Professor Updated" } }
+        post_record.reload
+        expect(post_record.title).to eq("Professor Updated")
+      end
+    end
+  end
+
   describe "Post model scopes" do
     let!(:question1) { create(:post, :question, channel: channel, user: user) }
     let!(:question2) { create(:post, :question, :resolved, channel: channel, user: user) }
