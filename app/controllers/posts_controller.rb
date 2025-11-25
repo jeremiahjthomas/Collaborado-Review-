@@ -45,6 +45,45 @@ class PostsController < ApplicationController
     redirect_to channel_posts_url(@post.channel), notice: "Post was successfully deleted."
   end
 
+  # POST /posts/:id/upvote
+  def upvote
+    unless current_user
+      redirect_to @post, alert: "You must be logged in to upvote."
+      return
+    end
+
+    upvote = @post.post_upvotes.find_or_initialize_by(user: current_user)
+
+    if upvote.new_record?
+      if upvote.save
+        @post.increment!(:upvote_count)
+        redirect_to @post, notice: "Post upvoted successfully."
+      else
+        redirect_to @post, alert: "Unable to upvote post."
+      end
+    else
+      redirect_to @post, notice: "You have already upvoted this post."
+    end
+  end
+
+  # DELETE /posts/:id/upvote
+  def remove_upvote
+    unless current_user
+      redirect_to @post, alert: "You must be logged in."
+      return
+    end
+
+    upvote = @post.post_upvotes.find_by(user: current_user)
+
+    if upvote
+      upvote.destroy
+      @post.decrement!(:upvote_count)
+      redirect_to @post, notice: "Upvote removed successfully."
+    else
+      redirect_to @post, alert: "You have not upvoted this post."
+    end
+  end
+
   private
 
   def set_post
