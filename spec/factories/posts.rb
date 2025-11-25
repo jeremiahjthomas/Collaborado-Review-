@@ -1,10 +1,25 @@
 FactoryBot.define do
   factory :post do
-    title { "MyString" }
-    content { "MyText" }
-    post_type { "MyString" }
-    channel { nil }
-    user { nil }
-    upvote_count { 1 }
+    sequence(:title) { |n| "Post Title #{n}" }
+    content { "This is the content of the post" }
+    type { "question" }
+    resolved { false }
+    upvote_count { 0 }
+    association :channel
+    association :user
+
+    trait :question do
+      type { "question" }
+      resolved { false }
+    end
+
+    trait :note do
+      type { "note" }
+    end
+
+    trait :resolved do
+      type { "question" }
+      resolved { true }
+    end
   end
 end

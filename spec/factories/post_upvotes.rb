@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :post_upvote do
-    post { nil }
-    user { nil }
+    association :post
+    association :user
   end
 end

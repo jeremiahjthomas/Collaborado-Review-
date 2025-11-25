@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :comment do
-    content { "MyText" }
-    post { nil }
-    user { nil }
-    upvote_count { 1 }
+    sequence(:content) { |n| "This is comment number #{n}" }
+    association :post
+    association :user
+    upvote_count { 0 }
   end
 end

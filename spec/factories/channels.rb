@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :channel do
-    name { "MyString" }
-    description { "MyText" }
-    course { nil }
+    sequence(:name) { |n| "Channel #{n}" }
+    description { "Channel description" }
+    association :course
   end
 end
