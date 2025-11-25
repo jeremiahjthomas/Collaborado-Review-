@@ -73,35 +73,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Authentication buttons -->
-        <div class="cta-card">
-          <h3 class="cta-title">Get Started Today</h3>
-          
-          <div class="cta-buttons">
-            <% if logged_in? %>
-              <a href="/dashboard" class="cta-btn">
-                <span>
-                  Go to Dashboard
-                </span>
-              </a>
-            <% else %>
-              <%= button_to "/auth/google_oauth2", method: :post, class: "cta-btn", form: { style: "display: inline;" } do %>
-                <span>
-                  Sign In with Google
-                </span>
-              <% end %>
-            <% end %>
-          </div>
-          
-          <p class="cta-text">
-            <% if logged_in? %>
-              Welcome back! Access your courses and continue collaborating.
-            <% else %>
-              Sign in with your @tamu.edu Google account to get started!
-            <% end %>
-          </p>
-        </div>
       </div>
     </main>
   </div>

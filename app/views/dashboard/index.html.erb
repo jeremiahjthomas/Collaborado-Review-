@@ -16,6 +16,7 @@
       <div class="header-right">
         <span class="user-welcome">Welcome, <%= @user.full_name %></span>
         <%= link_to "Sign Out", logout_path, class: "logout-btn" %>
+        <a href="#" class="card-link">Edit Profile</a>
       </div>
     </div>
   </header>
@@ -43,12 +44,6 @@
             <h3>Recent Posts</h3>
             <p>See the latest posts from your courses</p>
             <a href="#" class="card-link">View Posts</a>
-          </div>
-          
-          <div class="card">
-            <h3>My Profile</h3>
-            <p>Update your profile information</p>
-            <a href="#" class="card-link">Edit Profile</a>
           </div>
         </div>
       </div>
