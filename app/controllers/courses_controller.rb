@@ -55,7 +55,7 @@ class CoursesController < ApplicationController
   end
 
   def require_professor
-    unless current_user&.role == "prof"
+    unless current_user&.role == "professor"
       flash[:alert] = "Access Denied"
       redirect_to dashboard_path
     end

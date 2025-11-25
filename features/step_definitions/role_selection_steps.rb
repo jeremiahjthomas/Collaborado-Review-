@@ -51,7 +51,7 @@ end
 When(/^I select "([^"]*)" as my role$/) do |role_name|
   role_value = case role_name
   when "Professor"
-    "prof"
+    "professor"
   when "Teaching Assistant"
     "ta"
   when "Student"

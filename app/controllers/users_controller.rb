@@ -24,7 +24,7 @@ class UsersController < ApplicationController
   private
 
   def valid_role?(role)
-    %w[prof ta student].include?(role)
+    %w[professor ta student].include?(role)
   end
 
   def require_role_selection

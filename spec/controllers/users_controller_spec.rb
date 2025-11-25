@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe UsersController, type: :controller do
   let(:user) { create(:user, role: nil) }
-  let(:user_with_role) { create(:user, role: 'prof') }
+  let(:user_with_role) { create(:user, role: 'professor') }
 
   before do
     session[:user_id] = user.id
@@ -40,9 +40,9 @@ RSpec.describe UsersController, type: :controller do
   describe 'PATCH #update_role' do
     context 'with valid role' do
       it 'updates user role and redirects to dashboard' do
-        patch :update_role, params: { role: 'prof' }
+        patch :update_role, params: { role: 'professor' }
 
-        expect(user.reload.role).to eq('prof')
+        expect(user.reload.role).to eq('professor')
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:notice]).to eq('Role selected successfully!')
       end
@@ -84,7 +84,7 @@ RSpec.describe UsersController, type: :controller do
       before { session[:user_id] = nil }
 
       it 'redirects to root path' do
-        patch :update_role, params: { role: 'prof' }
+        patch :update_role, params: { role: 'professor' }
         expect(response).to redirect_to(root_path)
       end
     end

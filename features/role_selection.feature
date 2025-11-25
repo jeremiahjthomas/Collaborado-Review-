@@ -12,7 +12,7 @@ Feature: Role selection
     And I press "Continue"
     Then I should see "Role selected successfully"
     And I should be on the dashboard page
-    And my role should be "prof"
+    And my role should be "professor"
 
   Scenario: New user selects TA role
     Given I am on the role selection page
@@ -31,7 +31,7 @@ Feature: Role selection
     And my role should be "student"
 
   Scenario: User with existing role can access role selection to change it
-    Given I am signed in as a "prof"
+    Given I am signed in as a "professor"
     When I visit the role selection page
     Then I should be on the role selection page
     And I should see "Change Your Role"
@@ -56,7 +56,7 @@ Feature: Role selection
     And I press "Continue"
     Then I should see "Role updated successfully"
     And I should be on the dashboard page
-    And my role should be "prof"
+    And my role should be "professor"
 
   Scenario: User can change their role directly
     Given I am signed in as a "ta"
@@ -69,7 +69,7 @@ Feature: Role selection
     And my role should be "student"
 
   Scenario: Professor changing to student loses course creation access
-    Given I am signed in as a "prof"
+    Given I am signed in as a "professor"
     When I am on the dashboard page
     And I follow "Change Role"
     Then I should be on the role selection page
@@ -88,6 +88,6 @@ Feature: Role selection
     When I select "Professor" as my role
     And I press "Continue"
     Then I should see "Role updated successfully"
-    And my role should be "prof"
+    And my role should be "professor"
     When I am on the dashboard page
     Then I should see "New Course"

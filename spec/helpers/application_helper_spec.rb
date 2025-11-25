@@ -4,7 +4,7 @@ RSpec.describe ApplicationHelper, type: :helper do
   describe '#can_manage_courses?' do
     context 'when user is a professor' do
       it 'returns true' do
-        user = create(:user, role: 'prof')
+        user = create(:user, role: 'professor')
         expect(helper.can_manage_courses?(user)).to be true
       end
     end
@@ -32,13 +32,13 @@ RSpec.describe ApplicationHelper, type: :helper do
 
     context 'when role changes' do
       it 'reflects new permissions immediately' do
-        user = create(:user, role: 'prof')
+        user = create(:user, role: 'professor')
         expect(helper.can_manage_courses?(user)).to be true
 
         user.update!(role: 'student')
         expect(helper.can_manage_courses?(user)).to be false
 
-        user.update!(role: 'prof')
+        user.update!(role: 'professor')
         expect(helper.can_manage_courses?(user)).to be true
       end
     end
