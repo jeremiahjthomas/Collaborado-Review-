@@ -17,6 +17,18 @@ Rails.application.routes.draw do
 
   # Courses
   resources :courses
+  # Posts routes (nested under channels for index/new/create)
+  get "channels/:channel_id/posts", to: "posts#index", as: :channel_posts
+  get "channels/:channel_id/posts/new", to: "posts#new", as: :new_channel_post
+  post "channels/:channel_id/posts", to: "posts#create"
+
+  # Posts routes (standalone for show/edit/update/destroy)
+  resources :posts, only: [ :show, :edit, :update, :destroy ] do
+    member do
+      post :upvote
+      delete :upvote, action: :remove_upvote
+    end
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
