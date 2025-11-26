@@ -49,8 +49,12 @@ Given(/^I am signed in as a "([^"]*)"$/) do |role|
 end
 
 When(/^I select "([^"]*)" as my role$/) do |role_name|
-  # The role field is a select dropdown labeled 'Role'
-  select(role_name, from: 'Role')
+  # If the role select exists (first-time selection), choose it; otherwise, it's read-only on edit.
+  if page.has_select?('Role', wait: 0)
+    select(role_name, from: 'Role')
+  else
+    # No-op: on Edit Profile, role is static and cannot be changed.
+  end
 end
 
 When(/^I press "([^"]*)"$/) do |button_text|

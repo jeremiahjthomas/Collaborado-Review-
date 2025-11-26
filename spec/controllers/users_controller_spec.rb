@@ -40,7 +40,8 @@ RSpec.describe ProfilesController, type: :controller do
   describe 'PATCH #update' do
     context 'with valid role' do
       it 'updates user role and redirects to dashboard' do
-        patch :update, params: { user: { role: 'professor' }, from_select_role: true }
+        @request.path = select_role_path
+        patch :update, params: { user: { role: 'professor' } }
 
         expect(user.reload.role).to eq('professor')
         expect(response).to redirect_to(dashboard_path)
@@ -50,17 +51,18 @@ RSpec.describe ProfilesController, type: :controller do
     context 'when changing existing role' do
       before { session[:user_id] = user_with_role.id }
 
-      it 'updates role and redirects' do
+      it 'does not change role and redirects' do
         patch :update, params: { user: { role: 'student' } }
 
-        expect(user_with_role.reload.role).to eq('student')
+        expect(user_with_role.reload.role).to eq('professor')
         expect(response).to redirect_to(dashboard_path)
       end
     end
 
     context 'with invalid role' do
       it 'does not update role and renders select_role' do
-        patch :update, params: { user: { role: 'invalid_role' }, from_select_role: true }
+        @request.path = select_role_path
+        patch :update, params: { user: { role: 'invalid_role' } }
 
         expect(user.reload.role).to be_nil
         expect(response).to have_http_status(:unprocessable_entity)
@@ -70,7 +72,8 @@ RSpec.describe ProfilesController, type: :controller do
 
     context 'with no role parameter' do
       it 'does not update role and renders select_role' do
-        patch :update, params: { user: { role: '' }, from_select_role: true }
+        @request.path = select_role_path
+        patch :update, params: { user: { role: '' } }
 
         expect(user.reload.role).to be_nil
         expect(response).to have_http_status(:unprocessable_entity)

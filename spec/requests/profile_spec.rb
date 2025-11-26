@@ -26,20 +26,20 @@ RSpec.describe "Profile", type: :request do
   describe "PATCH /profile (first-time role)" do
     it "saves role and redirects to dashboard" do
       login_as(user)
-      patch profile_path, params: { user: { role: 'student' }, from_select_role: true }
+      patch select_role_path, params: { user: { role: 'student' } }
       expect(response).to redirect_to(dashboard_path)
       expect(user.reload.role).to eq('student')
     end
   end
 
   describe "PATCH /profile (edit profile)" do
-    it "updates names and role" do
+    it "updates names and not role" do
       login_as(student)
       patch profile_path, params: { user: { first_name: 'Alice', last_name: 'Smith', role: 'ta' } }
       expect(response).to redirect_to(dashboard_path)
       student.reload
       expect(student.first_name).to eq('Alice')
-      expect(student.role).to eq('ta')
+      expect(student.role).to eq('student')
     end
   end
 end

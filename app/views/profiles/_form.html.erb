@@ -32,14 +32,24 @@
 
       <div class="form-group">
         <%= f.label :role, "Role", class: "form-label" %>
-        <%= f.select :role, 
-            options_for_select([
-              ["Student", "student"],
-              ["Teaching Assistant", "ta"],
-              ["Professor", "professor"]
-            ], @user.role), 
-            { include_blank: "Select your role" }, 
-            class: "form-input" %>
+        <% if local_assigns[:from_select_role] %>
+          <%= f.select :role,
+              options_for_select([
+                ["Student", "student"],
+                ["Teaching Assistant", "ta"],
+                ["Professor", "professor"]
+              ], @user.role),
+              { include_blank: "Select your role" },
+              class: "form-input" %>
+        <% else %>
+          <% role_label = case @user.role
+            when 'student' then 'Student'
+            when 'ta' then 'Teaching Assistant'
+            when 'professor' then 'Professor'
+            else 'Not set'
+          end %>
+          <div class="form-static"><%= role_label %></div>
+        <% end %>
       </div>
 
       <div class="form-actions">
