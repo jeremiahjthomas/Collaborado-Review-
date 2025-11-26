@@ -47,4 +47,17 @@ RSpec.describe 'Channels API', type: :request do
       expect(json['course_id']).to eq(course.id)
     end
   end
+
+  describe 'PATCH /courses/:course_id/channels/:id' do
+    let!(:course) { Course.create!(name: 'CS104', crn: '10404', description: 'Systems', created_by: nil) }
+    let!(:channel) { Channel.create!(name: 'Labs', description: 'Lab discussions', course_id: course.id) }
+
+    it 'updates the channel and returns the updated JSON' do
+      patch "/courses/#{course.id}/channels/#{channel.id}", params: { channel: { description: 'Updated lab info' } }
+
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json['description']).to eq('Updated lab info')
+    end
+  end
 end
