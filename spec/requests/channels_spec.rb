@@ -17,4 +17,19 @@ RSpec.describe 'Channels API', type: :request do
       expect(names).to contain_exactly('General', 'Homework')
     end
   end
+
+  describe 'GET /courses/:course_id/channels/:id' do
+    let!(:course) { Course.create!(name: 'CS102', crn: '10202', description: 'Data Structures', created_by: nil) }
+    let!(:channel) { Channel.create!(name: 'Announcements', description: 'Course announcements', course_id: course.id) }
+
+    it 'returns the specific channel as JSON' do
+      get "/courses/#{course.id}/channels/#{channel.id}"
+
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json['id']).to eq(channel.id)
+      expect(json['name']).to eq('Announcements')
+      expect(json['course_id']).to eq(course.id)
+    end
+  end
 end
