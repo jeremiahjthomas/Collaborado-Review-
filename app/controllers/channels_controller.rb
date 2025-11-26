@@ -10,4 +10,20 @@ class ChannelsController < ApplicationController
     channel = course.channels.find(params[:id])
     render json: channel.as_json(only: [:id, :name, :description, :course_id, :created_at, :updated_at])
   end
+
+  def create
+    course = Course.find(params[:course_id])
+    channel = course.channels.new(channel_params)
+    if channel.save
+      render json: channel.as_json(only: [:id, :name, :description, :course_id, :created_at, :updated_at]), status: :created
+    else
+      render json: { errors: channel.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def channel_params
+    params.require(:channel).permit(:name, :description)
+  end
 end
