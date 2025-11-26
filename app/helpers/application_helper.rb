@@ -6,7 +6,7 @@ module ApplicationHelper
   def can_manage_channels?(user = current_user)
     user&.role == "professor" || user&.role == "ta"
   end
-  
+
   def user_courses(user)
     # Get courses user is enrolled in
     enrolled_courses = user.courses.includes(:creator)
@@ -17,7 +17,7 @@ module ApplicationHelper
     # Combine and remove duplicates
     (enrolled_courses + created_courses).uniq
   end
-  
+
   def recent_posts_for_courses(courses, limit: 6)
     course_ids = courses.pluck(:id)
     Post.joins(channel: :course)

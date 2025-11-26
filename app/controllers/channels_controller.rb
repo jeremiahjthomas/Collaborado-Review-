@@ -53,22 +53,22 @@ class ChannelsController < ApplicationController
   def channel_params
     params.require(:channel).permit(:name, :description)
   end
-  
+
   def filter_posts(posts, type_param, status_param)
-    posts = posts.where(type: type_param) if type_param.present? && type_param != 'all'
-    
-    if status_param.present? && status_param != 'all'
-      posts = status_param == 'resolved' ? posts.resolved : posts.unresolved
+    posts = posts.where(type: type_param) if type_param.present? && type_param != "all"
+
+    if status_param.present? && status_param != "all"
+      posts = status_param == "resolved" ? posts.resolved : posts.unresolved
     end
-    
+
     posts
   end
-  
+
   def sort_posts(posts, sort_param)
     case sort_param
-    when 'oldest'
+    when "oldest"
       posts.oldest_first
-    when 'most_upvoted'
+    when "most_upvoted"
       posts.most_upvoted
     else
       posts.newest_first
