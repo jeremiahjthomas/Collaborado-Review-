@@ -21,6 +21,16 @@ class ChannelsController < ApplicationController
     end
   end
 
+  def update
+    course = Course.find(params[:course_id])
+    channel = course.channels.find(params[:id])
+    if channel.update(channel_params)
+      render json: channel.as_json(only: [:id, :name, :description, :course_id, :created_at, :updated_at])
+    else
+      render json: { errors: channel.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def channel_params
