@@ -60,4 +60,18 @@ RSpec.describe 'Channels API', type: :request do
       expect(json['description']).to eq('Updated lab info')
     end
   end
+
+  describe 'DELETE /courses/:course_id/channels/:id' do
+    let!(:course) { Course.create!(name: 'CS105', crn: '10505', description: 'Databases', created_by: nil) }
+    let!(:channel) { Channel.create!(name: 'Q&A', description: 'Questions and answers', course_id: course.id) }
+
+    it 'deletes the channel and returns no content' do
+      expect {
+        delete "/courses/#{course.id}/channels/#{channel.id}"
+      }.to change { Channel.where(course_id: course.id).count }.by(-1)
+
+      expect(response).to have_http_status(:no_content)
+      expect(response.body).to be_empty
+    end
+  end
 end
