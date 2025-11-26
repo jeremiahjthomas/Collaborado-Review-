@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Posts API", type: :request do
+RSpec.describe "Posts", type: :request do
   let(:user) { create(:user) }
   let(:other_user) { create(:user) }
   let(:professor_user) { create(:user, role: 'professor') }
@@ -54,6 +54,28 @@ RSpec.describe "Posts API", type: :request do
           expect(Post.last.type).to eq("note")
         end
       end
+
+      context "with invalid parameters" do
+        let(:invalid_params) do
+          { post: { title: "", content: "", type: "question" } }
+        end
+
+        it "does not create a new post and returns 422" do
+          expect {
+            post channel_posts_path(channel), params: invalid_params
+          }.not_to change(Post, :count)
+          expect(response).to have_http_status(:unprocessable_entity)
+        end
+      end
+    end
+  end
+
+  describe "GET /channels/:channel_id/posts/new (new)" do
+    before { login_as(user) }
+
+    it "renders the new post form" do
+      get new_channel_post_path(channel)
+      expect(response).to have_http_status(:ok)
     end
   end
 
@@ -79,6 +101,12 @@ RSpec.describe "Posts API", type: :request do
         question.reload
         expect(question.resolved).to be true
       end
+
+      it "does not update with invalid params and returns 422" do
+        patch post_path(post_record), params: { post: { title: "" } }
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(post_record.reload.title).not_to eq("")
+      end
     end
 
     context "when user does not own the post" do
@@ -90,6 +118,11 @@ RSpec.describe "Posts API", type: :request do
         post_record.reload
         expect(post_record.title).to eq(original_title)
       end
+
+      it "redirects back to the channel with alert" do
+        patch post_path(post_record), params: { post: { title: "Hacked" } }
+        expect(response).to redirect_to(course_channel_path(channel.course, channel))
+      end
     end
 
     context "when user is a professor" do
@@ -99,6 +132,17 @@ RSpec.describe "Posts API", type: :request do
         patch post_path(post_record), params: { post: { title: "Professor Updated" } }
         post_record.reload
         expect(post_record.title).to eq("Professor Updated")
+      end
+    end
+
+    context "when user is a TA" do
+      let(:ta_user) { create(:user, role: 'ta') }
+      before { login_as(ta_user) }
+
+      it "allows TA to update any post" do
+        patch post_path(post_record), params: { post: { title: "TA Updated" } }
+        post_record.reload
+        expect(post_record.title).to eq("TA Updated")
       end
     end
   end
@@ -124,12 +168,30 @@ RSpec.describe "Posts API", type: :request do
           delete post_path(post_to_delete)
         }.not_to change(Post, :count)
       end
+
+      it "redirects back to the channel with alert" do
+        post_to_delete = create(:post, channel: channel, user: user)
+        delete post_path(post_to_delete)
+        expect(response).to redirect_to(course_channel_path(channel.course, channel))
+      end
     end
 
     context "when user is a professor" do
       before { login_as(professor_user) }
 
       it "allows professor to delete any post" do
+        post_to_delete = create(:post, channel: channel, user: user)
+        expect {
+          delete post_path(post_to_delete)
+        }.to change(Post, :count).by(-1)
+      end
+    end
+
+    context "when user is a TA" do
+      let(:ta_user) { create(:user, role: 'ta') }
+      before { login_as(ta_user) }
+
+      it "allows TA to delete any post" do
         post_to_delete = create(:post, channel: channel, user: user)
         expect {
           delete post_path(post_to_delete)

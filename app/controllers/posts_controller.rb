@@ -29,8 +29,6 @@ class PostsController < ApplicationController
     end
   end
 
-
-
   # PATCH/PUT /posts/:id
   def update
     unless can_edit_post?(@post)
@@ -58,11 +56,6 @@ class PostsController < ApplicationController
 
   # POST /posts/:id/upvote
   def upvote
-    unless current_user
-      redirect_to course_channel_path(@post.channel.course, @post.channel), alert: "You must be logged in to upvote."
-      return
-    end
-
     upvote = @post.post_upvotes.find_or_initialize_by(user: current_user)
 
     if upvote.new_record?
@@ -79,11 +72,6 @@ class PostsController < ApplicationController
 
   # DELETE /posts/:id/upvote
   def remove_upvote
-    unless current_user
-      redirect_to course_channel_path(@post.channel.course, @post.channel), alert: "You must be logged in."
-      return
-    end
-
     upvote = @post.post_upvotes.find_by(user: current_user)
 
     if upvote
@@ -110,10 +98,10 @@ class PostsController < ApplicationController
   end
 
   def can_edit_post?(post)
-    current_user && (current_user.id == post.user_id || current_user.role == "professor" || current_user.role == "ta")
+    current_user.id == post.user_id || current_user.role == "professor" || current_user.role == "ta"
   end
 
   def can_delete_post?(post)
-    current_user && (current_user.id == post.user_id || current_user.role == "professor" || current_user.role == "ta")
+    current_user.id == post.user_id || current_user.role == "professor" || current_user.role == "ta"
   end
 end

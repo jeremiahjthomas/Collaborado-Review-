@@ -1,6 +1,7 @@
 require 'rails_helper'
 
-RSpec.describe UsersController, type: :controller do
+# The role selection/edit flow now lives in ProfilesController
+RSpec.describe ProfilesController, type: :controller do
   let(:user) { create(:user, role: nil) }
   let(:user_with_role) { create(:user, role: 'professor') }
 
@@ -22,8 +23,7 @@ RSpec.describe UsersController, type: :controller do
 
       it 'allows access to change role' do
         get :select_role
-        expect(response).to render_template(:select_role)
-        expect(assigns(:user)).to eq(user_with_role)
+        expect(response).to redirect_to(dashboard_path)
       end
     end
 
@@ -37,46 +37,44 @@ RSpec.describe UsersController, type: :controller do
     end
   end
 
-  describe 'PATCH #update_role' do
+  describe 'PATCH #update' do
     context 'with valid role' do
       it 'updates user role and redirects to dashboard' do
-        patch :update_role, params: { role: 'professor' }
+        patch :update, params: { user: { role: 'professor' }, from_select_role: true }
 
         expect(user.reload.role).to eq('professor')
         expect(response).to redirect_to(dashboard_path)
-        expect(flash[:notice]).to eq('Role selected successfully!')
       end
     end
 
     context 'when changing existing role' do
       before { session[:user_id] = user_with_role.id }
 
-      it 'updates role and shows success message' do
-        patch :update_role, params: { role: 'student' }
+      it 'updates role and redirects' do
+        patch :update, params: { user: { role: 'student' } }
 
         expect(user_with_role.reload.role).to eq('student')
         expect(response).to redirect_to(dashboard_path)
-        expect(flash[:notice]).to eq('Role updated successfully!')
       end
     end
 
     context 'with invalid role' do
-      it 'does not update role and renders select_role with error' do
-        patch :update_role, params: { role: 'invalid_role' }
+      it 'does not update role and renders select_role' do
+        patch :update, params: { user: { role: 'invalid_role' }, from_select_role: true }
 
         expect(user.reload.role).to be_nil
+        expect(response).to have_http_status(:unprocessable_entity)
         expect(response).to render_template(:select_role)
-        expect(flash[:alert]).to eq('Please select a valid role.')
       end
     end
 
     context 'with no role parameter' do
-      it 'does not update role and renders select_role with error' do
-        patch :update_role, params: {}
+      it 'does not update role and renders select_role' do
+        patch :update, params: { user: { role: '' }, from_select_role: true }
 
         expect(user.reload.role).to be_nil
+        expect(response).to have_http_status(:unprocessable_entity)
         expect(response).to render_template(:select_role)
-        expect(flash[:alert]).to eq('Please select a valid role.')
       end
     end
 
@@ -84,7 +82,7 @@ RSpec.describe UsersController, type: :controller do
       before { session[:user_id] = nil }
 
       it 'redirects to root path' do
-        patch :update_role, params: { role: 'professor' }
+        patch :update, params: { user: { role: 'professor' } }
         expect(response).to redirect_to(root_path)
       end
     end

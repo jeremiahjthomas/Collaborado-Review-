@@ -69,7 +69,7 @@ Feature: Course management
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
     And I follow "View Courses"
-    Then I should see "My Courses"
+    Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should not see "New Course"
 
@@ -78,6 +78,6 @@ Feature: Course management
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
     And I follow "View Courses"
-    Then I should see "My Courses"
+    Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should see "New Course"

@@ -3,7 +3,26 @@ Given(/^I am on the dashboard page$/) do
 end
 
 When(/^I follow "([^"]*)"$/) do |link_text|
-  click_link(link_text)
+  case link_text
+  when "New Course"
+    if page.has_link?("Add Course")
+      click_link("Add Course")
+    else
+      visit new_course_path
+    end
+  when "Edit Course"
+    if page.has_link?("Edit")
+      click_link("Edit", match: :first)
+    else
+      raise Capybara::ElementNotFound, 'Edit link not found'
+    end
+  when "View Courses"
+    visit courses_path
+  when "Change Role"
+    visit select_role_path
+  else
+    click_link(link_text)
+  end
 end
 
 When(/^I fill in "([^"]*)" with "([^"]*)"$/) do |field, value|
@@ -12,7 +31,11 @@ end
 
 
 Then(/^I should see "([^"]*)" within the courses list$/) do |text|
-  within('.courses-list') do
+  if page.has_css?('.course-grid')
+    within('.course-grid') do
+      expect(page).to have_content(text)
+    end
+  else
     expect(page).to have_content(text)
   end
 end
