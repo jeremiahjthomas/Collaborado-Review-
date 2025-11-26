@@ -1,46 +1,77 @@
 class ChannelsController < ApplicationController
-  def index
-    course = Course.find(params[:course_id])
-    channels = course.channels
-    render json: channels.as_json(only: [:id, :name, :description, :course_id, :created_at, :updated_at])
-  end
+  before_action :require_login
+  before_action :set_course
+  before_action :set_channel, only: [ :show, :edit, :update, :destroy ]
 
   def show
-    course = Course.find(params[:course_id])
-    channel = course.channels.find(params[:id])
-    render json: channel.as_json(only: [:id, :name, :description, :course_id, :created_at, :updated_at])
+    @posts = @channel.posts
+    @posts = filter_posts(@posts, params[:type], params[:status])
+    @posts = sort_posts(@posts, params[:sort])
+    @posts = @posts.page(params[:page]).per(10)
+  end
+
+  def new
+    @channel = @course.channels.new
+  end
+
+  def edit
   end
 
   def create
-    course = Course.find(params[:course_id])
-    channel = course.channels.new(channel_params)
-    if channel.save
-      render json: channel.as_json(only: [:id, :name, :description, :course_id, :created_at, :updated_at]), status: :created
+    @channel = @course.channels.new(channel_params)
+
+    if @channel.save
+      redirect_to course_path(@course), notice: "Channel created successfully."
     else
-      render json: { errors: channel.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
-    course = Course.find(params[:course_id])
-    channel = course.channels.find(params[:id])
-    if channel.update(channel_params)
-      render json: channel.as_json(only: [:id, :name, :description, :course_id, :created_at, :updated_at])
+    if @channel.update(channel_params)
+      redirect_to course_path(@course), notice: "Channel updated successfully."
     else
-      render json: { errors: channel.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    course = Course.find(params[:course_id])
-    channel = course.channels.find(params[:id])
-    channel.destroy
-    head :no_content
+    @channel.destroy
+    redirect_to course_path(@course), notice: "Channel deleted successfully."
   end
 
   private
 
+  def set_course
+    @course = Course.find(params[:course_id])
+  end
+
+  def set_channel
+    @channel = @course.channels.find(params[:id])
+  end
+
   def channel_params
     params.require(:channel).permit(:name, :description)
+  end
+  
+  def filter_posts(posts, type_param, status_param)
+    posts = posts.where(type: type_param) if type_param.present? && type_param != 'all'
+    
+    if status_param.present? && status_param != 'all'
+      posts = status_param == 'resolved' ? posts.resolved : posts.unresolved
+    end
+    
+    posts
+  end
+  
+  def sort_posts(posts, sort_param)
+    case sort_param
+    when 'oldest'
+      posts.oldest_first
+    when 'most_upvoted'
+      posts.most_upvoted
+    else
+      posts.newest_first
+    end
   end
 end

@@ -2,14 +2,6 @@
 
 <div class="dashboard-main dashboard-page">
   <div class="form-container">
-    <div class="form-card">
-      <div class="form-header">
-        <h2>Select Your Role</h2>
-        <p>Please choose your role to continue using Collaborado.</p>
-      </div>
-      <div class="form-body">
-        <%= render partial: "profiles/form", locals: { user: @user, from_select_role: true } %>
-      </div>
-    </div>
+    <%= render partial: "profiles/form", locals: { user: @user, from_select_role: true } %>
   </div>
 </div>

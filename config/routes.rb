@@ -12,22 +12,22 @@ Rails.application.routes.draw do
   get "dashboard", to: "dashboard#index"
 
   # Profile & initial role selection
-  get "select_role", to: "profiles#select_role" # only for first-time role selection
+  get "role", to: "profiles#select_role", as: :select_role
+  patch "role", to: "profiles#update"
   get "profile/edit", to: "profiles#edit", as: :edit_profile
   patch "profile", to: "profiles#update"
 
   # Courses
   resources :courses
   resources :courses do
-    resources :channels, only: [:index, :show, :create, :update, :destroy]
+    resources :channels
   end
-  # Posts routes (nested under channels for index/new/create)
-  get "channels/:channel_id/posts", to: "posts#index", as: :channel_posts
+  # Posts routes (nested under channels for new/create)
   get "channels/:channel_id/posts/new", to: "posts#new", as: :new_channel_post
-  post "channels/:channel_id/posts", to: "posts#create"
+  post "channels/:channel_id/posts", to: "posts#create", as: :channel_posts
 
-  # Posts routes (standalone for show/edit/update/destroy)
-  resources :posts, only: [ :show, :edit, :update, :destroy ] do
+  # Posts routes (standalone for edit/update/destroy/upvote)
+  resources :posts, only: [ :edit, :update, :destroy ] do
     member do
       post :upvote
       delete :upvote, action: :remove_upvote

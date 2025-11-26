@@ -21,7 +21,7 @@
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            New Course
+            &nbsp;New Course
           <% end %>
         <% end %>
       </div>
@@ -63,19 +63,7 @@
               Check back later for available courses
             <% end %>
           </p>
-          <% if can_manage_courses? %>
-            <%= link_to new_course_path, class: "btn btn-primary" do %>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              Create First Course
-            <% end %>
-          <% end %>
         </div>
       <% end %>
-      
-      <div class="mt-3">
-        <%= link_to "← Back to Dashboard", dashboard_path, class: "btn-back" %>
-      </div>
     </div>
   </div>

@@ -59,7 +59,7 @@
             <% end %>
           </div>
         </div>
-        
+
         <div class="course-sidebar">
           <div class="sidebar-card">
             <h3>Course Information</h3>
@@ -87,10 +87,29 @@
             </div>
           </div>
         </div>
-      </div>
-      
-      <div class="mt-3">
-        <%= link_to "← Back to Dashboard", dashboard_path, class: "btn-back" %>
+
+        <div class="course-channels-section">
+          <div class="section-header">
+            <h3>Channels</h3>
+            <% if can_manage_channels? %>
+              <%= link_to new_course_channel_path(@course), class: "btn btn-primary" do %>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                &nbsp; Add Channel
+              <% end %>
+            <% end %>
+          </div>
+          
+          <div class="channel-card-row">
+            <% @channels.each do |channel| %>
+              <%= render partial: "shared/channel_card", locals: { channel: channel } %>
+            <% end %>
+          </div>
+          <div class="pagination-controls">
+            <%= paginate @channels %>
+          </div>
+        </div>
       </div>
     </div>
   </div>

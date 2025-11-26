@@ -447,6 +447,107 @@ main {
 /* Authentication & Component Partials */
 @import "./auth";
 @import "./buttons";
+@import "./channels";
+@import "./posts";
+@import "./courses";
+@import "./profiles";
+
+/* Common Component Styles */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 2px solid;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  text-decoration: none;
+}
+
+.btn-icon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-icon-edit {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.btn-icon-edit:hover {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-icon-delete {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.btn-icon-delete:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.pagination-controls { 
+  margin-top: 24px; 
+  display: flex; 
+  justify-content: center; 
+}
+
+.pagination { 
+  display: flex; 
+  gap: 6px; 
+  align-items: center; 
+  list-style: none;
+  padding: 0;
+}
+
+.pagination a, .pagination span {
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #374151;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.pagination a:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.pagination .current {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+  font-weight: 600;
+}
+
+.pagination .disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination .first, .pagination .prev, .pagination .next, .pagination .last {
+  font-weight: 500;
+}
+
+.pager { 
+  display: flex; 
+  gap: 12px; 
+  align-items: center; 
+}
+
+.btn-back.disabled, 
+.btn-edit.disabled { 
+  opacity: 0.5; 
+  pointer-events: none; 
+}
 
 /* Form & Component Styles */
 .form-card {
@@ -522,8 +623,3 @@ label, .form-label {
 .errors h4 { margin:0 0 10px; font-size:15px; color:#b91c1c; }
 .errors ul { margin:0; padding-left:20px; }
 .errors li { font-size:13px; color:#7f1d1d; line-height:1.4; }
-
-/* Profile specific containers */
-.profile-container, .profile-edit-container, .role-select-container { max-width: 880px; }
-.profile-container h2, .profile-edit-container h2, .role-select-container h2 { font-size:30px; font-weight:700; margin-bottom:20px; }
-.role-select-container p { color:#4b5563; margin-bottom:28px; }

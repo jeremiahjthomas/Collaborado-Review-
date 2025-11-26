@@ -1,5 +1,5 @@
 class ProfilesController < ApplicationController
-  before_action :require_user
+  before_action :require_login
   before_action :redirect_if_role_present, only: :select_role
 
   def edit
@@ -28,12 +28,6 @@ class ProfilesController < ApplicationController
   end
 
   private
-
-  def require_user
-    unless current_user
-      redirect_to root_path, alert: "You must be signed in."; nil
-    end
-  end
 
   def redirect_if_role_present
     if current_user.role.present?

@@ -1,47 +1,7 @@
 <% content_for :title, "New Course - Collaborado" %>
 
 <div class="dashboard-main dashboard-page">
-    <div class="form-container">
-      <% if @course.errors.any? %>
-        <div class="alert alert-danger">
-          <strong><%= pluralize(@course.errors.count, "error") %> prohibited this course from being saved:</strong>
-          <ul>
-            <% @course.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-
-      <%= form_with model: @course, local: true, class: "course-form" do |form| %>
-        <div class="form-card">
-          <div class="form-header">
-            <h2>Create New Course</h2>
-            <p>Fill in the details to create a new course</p>
-          </div>
-
-          <div class="form-body">
-            <div class="form-group">
-              <%= form.label :name, "Course Name", class: "form-label" %>
-              <%= form.text_field :name, class: "form-input", placeholder: "e.g., Introduction to Software Engineering" %>
-            </div>
-
-            <div class="form-group">
-              <%= form.label :crn, "Course Code/CRN", class: "form-label" %>
-              <%= form.text_field :crn, class: "form-input", placeholder: "e.g., CSCE 606" %>
-            </div>
-
-            <div class="form-group">
-              <%= form.label :description, "Course Description", class: "form-label" %>
-              <%= form.text_area :description, rows: 5, class: "form-textarea", placeholder: "Describe what this course is about..." %>
-            </div>
-
-            <div class="form-actions">
-              <%= form.submit "Create Course", class: "btn btn-primary" %>
-              <%= link_to "Cancel", dashboard_path, class: "btn btn-secondary" %>
-            </div>
-          </div>
-      <% end %>
-    </div>
+  <div class="form-container">
+    <%= render "form" %>
   </div>
 </div>
