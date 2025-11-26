@@ -31,6 +31,13 @@ class ChannelsController < ApplicationController
     end
   end
 
+  def destroy
+    course = Course.find(params[:course_id])
+    channel = course.channels.find(params[:id])
+    channel.destroy
+    head :no_content
+  end
+
   private
 
   def channel_params
