@@ -8,6 +8,7 @@ class CoursesController < ApplicationController
   end
 
   def show
+    @channels = @course.channels.order(created_at: :asc).page(params[:page]).per(10)
   end
 
   def new
@@ -20,7 +21,7 @@ class CoursesController < ApplicationController
 
     if @course.save
       flash[:notice] = "Course was successfully created."
-      redirect_to courses_path
+      redirect_to @course
     else
       render :new
     end
@@ -41,7 +42,7 @@ class CoursesController < ApplicationController
   def destroy
     @course.destroy
     flash[:notice] = "Course was successfully deleted."
-    redirect_to courses_path
+    redirect_to dashboard_path
   end
 
   private
@@ -55,7 +56,7 @@ class CoursesController < ApplicationController
   end
 
   def require_professor
-    unless current_user&.role == "prof"
+    unless current_user&.role == "professor"
       flash[:alert] = "Access Denied"
       redirect_to dashboard_path
     end

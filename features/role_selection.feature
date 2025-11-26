@@ -10,15 +10,15 @@ Feature: Role selection
     Given I am on the role selection page
     When I select "Professor" as my role
     And I press "Continue"
-    Then I should see "Role selected successfully"
+    Then I should see "Role saved successfully."
     And I should be on the dashboard page
-    And my role should be "prof"
+    And my role should be "professor"
 
   Scenario: New user selects TA role
     Given I am on the role selection page
     When I select "Teaching Assistant" as my role
     And I press "Continue"
-    Then I should see "Role selected successfully"
+    Then I should see "Role saved successfully."
     And I should be on the dashboard page
     And my role should be "ta"
 
@@ -26,20 +26,19 @@ Feature: Role selection
     Given I am on the role selection page
     When I select "Student" as my role
     And I press "Continue"
-    Then I should see "Role selected successfully"
+    Then I should see "Role saved successfully."
     And I should be on the dashboard page
     And my role should be "student"
 
-  Scenario: User with existing role can access role selection to change it
-    Given I am signed in as a "prof"
+  Scenario: User with existing role visiting role selection goes to dashboard
+    Given I am signed in as a "professor"
     When I visit the role selection page
-    Then I should be on the role selection page
-    And I should see "Change Your Role"
+    Then I should be on the dashboard page
 
   Scenario: User tries to continue without selecting role
     Given I am on the role selection page
     When I press "Continue" without selecting a role
-    Then I should see "Please select a valid role"
+    Then I should see "Role is not included"
     And I should be on the role selection page
 
   Scenario: User without role cannot access other pages
@@ -47,47 +46,46 @@ Feature: Role selection
     When I try to visit the dashboard page directly
     Then I should be redirected to the role selection page
 
-  Scenario: User can change their role from dashboard
+  Scenario: User cannot change role from Profile after first selection
     Given I am signed in as a "student"
     When I am on the dashboard page
-    And I follow "Change Role"
-    Then I should be on the role selection page
+    And I follow "Profile"
+    Then I should see "Edit Profile"
     When I select "Professor" as my role
-    And I press "Continue"
-    Then I should see "Role updated successfully"
+    And I press "Save Profile"
+    Then I should see "Profile updated successfully"
     And I should be on the dashboard page
-    And my role should be "prof"
+    And my role should be "student"
 
-  Scenario: User can change their role directly
+  Scenario: User role remains unchanged when editing Profile
     Given I am signed in as a "ta"
-    When I visit the change role page
-    Then I should be on the role selection page
-    And I should see "Change Your Role"
+    When I visit the profile edit page
+    Then I should see "Edit Profile"
     When I select "Student" as my role
-    And I press "Continue"
-    Then I should see "Role updated successfully"
-    And my role should be "student"
+    And I press "Save Profile"
+    Then I should see "Profile updated successfully"
+    And my role should be "ta"
 
-  Scenario: Professor changing to student loses course creation access
-    Given I am signed in as a "prof"
+  Scenario: Professor cannot change to student via Profile
+    Given I am signed in as a "professor"
     When I am on the dashboard page
-    And I follow "Change Role"
-    Then I should be on the role selection page
+    And I follow "Profile"
+    Then I should see "Edit Profile"
     When I select "Student" as my role
-    And I press "Continue"
-    Then I should see "Role updated successfully"
-    And my role should be "student"
+    And I press "Save Profile"
+    Then I should see "Profile updated successfully"
+    And my role should be "professor"
     When I am on the dashboard page
-    Then I should not see "New Course"
+    Then I should see "Add Course"
 
-  Scenario: Student changing to professor gains course creation access
+  Scenario: Student cannot change to professor via Profile
     Given I am signed in as a "student"
     When I am on the dashboard page
-    And I follow "Change Role"
-    Then I should be on the role selection page
+    And I follow "Profile"
+    Then I should see "Edit Profile"
     When I select "Professor" as my role
-    And I press "Continue"
-    Then I should see "Role updated successfully"
-    And my role should be "prof"
+    And I press "Save Profile"
+    Then I should see "Profile updated successfully"
+    And my role should be "student"
     When I am on the dashboard page
-    Then I should see "New Course"
+    Then I should not see "Add Course"

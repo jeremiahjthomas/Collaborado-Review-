@@ -1,9 +1,8 @@
 FactoryBot.define do
   factory :course do
-    name { "Sample Course" }
-    crn { "CSCE#{rand(100..999)}" }
-    description { "A sample course for testing" }
-
+    sequence(:name) { |n| "CSCE #{100 + n}" }
+    sequence(:crn) { |n| "#{10000 + n}" }
+    description { "Course description" }
     association :creator, factory: :user
   end
 end

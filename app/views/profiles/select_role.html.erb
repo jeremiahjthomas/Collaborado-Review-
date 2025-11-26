@@ -1,0 +1,7 @@
+<% content_for :title, "Select Role - Collaborado" %>
+
+<div class="dashboard-main dashboard-page">
+  <div class="form-container">
+    <%= render partial: "profiles/form", locals: { user: @user, from_select_role: true } %>
+  </div>
+</div>

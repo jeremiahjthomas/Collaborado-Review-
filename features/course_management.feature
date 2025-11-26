@@ -5,7 +5,7 @@ Feature: Course management
 
   @course_crud
   Scenario: Professor creates a new course
-    Given I am signed in as a "prof"
+    Given I am signed in as a "professor"
     And I am on the dashboard page
     When I follow "New Course"
     And I fill in "Name" with "Intro to Testing"
@@ -16,7 +16,7 @@ Feature: Course management
     And I should see "Intro to Testing" within the courses list
 
   Scenario: Professor edits an existing course
-    Given I am signed in as a "prof"
+    Given I am signed in as a "professor"
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     And I am on the course page for "Intro to Testing"
     When I follow "Edit Course"
@@ -26,7 +26,7 @@ Feature: Course management
     And I should see "Advanced Testing"
 
   Scenario: Professor deletes a course
-    Given I am signed in as a "prof"
+    Given I am signed in as a "professor"
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     And I am on the course page for "Intro to Testing"
     When I press "Delete Course"
@@ -69,15 +69,15 @@ Feature: Course management
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
     And I follow "View Courses"
-    Then I should see "My Courses"
+    Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should not see "New Course"
 
   Scenario: Professor can see course management options on courses index
-    Given I am signed in as a "prof"
+    Given I am signed in as a "professor"
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
     And I follow "View Courses"
-    Then I should see "My Courses"
+    Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should see "New Course"

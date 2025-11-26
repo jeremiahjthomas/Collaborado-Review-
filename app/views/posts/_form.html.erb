@@ -1,0 +1,57 @@
+<% form_url = @post.persisted? ? post_path(@post) : channel_posts_path(channel) %>
+<%= form_with(model: @post, url: form_url, local: true, class: "course-form") do |form| %>
+  <% if @post.errors.any? %>
+    <div class="errors">
+      <h4><%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:</h4>
+      <ul>
+        <% @post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-card">
+    <div class="form-header">
+      <h2><%= @post.persisted? ? "Edit Post" : "Create New Post" %></h2>
+      <p>
+        <%= @post.persisted? ? "Editing in:" : "Posting in:" %>
+        <%= link_to channel.name, course_channel_path(channel.course, channel), style: "color: white;" %>
+      </p>
+    </div>
+
+    <div class="form-body">
+      <div class="form-group">
+        <%= form.label :type, "Post Type", class: "form-label" %>
+        <%= form.select :type, 
+            [['Question', 'question'], ['Note', 'note']], 
+            { prompt: 'Select type' },
+            class: "form-input",
+            required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :title, class: "form-label" %>
+        <%= form.text_field :title, 
+            class: "form-input", 
+            placeholder: "Enter a clear, descriptive title",
+            required: true,
+            maxlength: 255 %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :content, class: "form-label" %>
+        <%= form.text_area :content, 
+            class: "form-textarea", 
+            placeholder: "Write your post content here...",
+            rows: 10,
+            required: true %>
+      </div>
+
+      <div class="form-actions">
+        <%= form.submit class: "btn btn-primary" %>
+        <%= link_to "Cancel", course_channel_path(channel.course, channel), class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+<% end %>

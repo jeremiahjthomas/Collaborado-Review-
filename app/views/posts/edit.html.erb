@@ -1,0 +1,7 @@
+<% content_for :title, "Edit Post - #{@post.title} - Collaborado" %>
+
+<div class="dashboard-main dashboard-page">
+  <div class="form-container">
+    <%= render "form", post: @post, channel: @post.channel %>
+  </div>
+</div>

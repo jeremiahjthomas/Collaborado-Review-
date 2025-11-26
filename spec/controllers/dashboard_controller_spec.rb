@@ -9,7 +9,7 @@ RSpec.describe "Dashboard", type: :request do
         # Follow the redirect to actually test the dashboard page
         follow_redirect!
         expect(response).to have_http_status(:success)
-        expect(response.body).to include('Welcome')
+        expect(response.body).to include('Dashboard')
       end
     end
 

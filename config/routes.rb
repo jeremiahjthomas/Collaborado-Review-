@@ -11,12 +11,28 @@ Rails.application.routes.draw do
   # Dashboard
   get "dashboard", to: "dashboard#index"
 
-  # Role selection
-  get "select_role", to: "users#select_role"
-  patch "update_role", to: "users#update_role"
+  # Profile & initial role selection
+  get "role", to: "profiles#select_role", as: :select_role
+  patch "role", to: "profiles#update"
+  get "profile/edit", to: "profiles#edit", as: :edit_profile
+  patch "profile", to: "profiles#update"
 
   # Courses
   resources :courses
+  resources :courses do
+    resources :channels
+  end
+  # Posts routes (nested under channels for new/create)
+  get "channels/:channel_id/posts/new", to: "posts#new", as: :new_channel_post
+  post "channels/:channel_id/posts", to: "posts#create", as: :channel_posts
+
+  # Posts routes (standalone for edit/update/destroy/upvote)
+  resources :posts, only: [ :edit, :update, :destroy ] do
+    member do
+      post :upvote
+      delete :upvote, action: :remove_upvote
+    end
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
