@@ -11,9 +11,10 @@ Rails.application.routes.draw do
   # Dashboard
   get "dashboard", to: "dashboard#index"
 
-  # Role selection
-  get "select_role", to: "users#select_role"
-  patch "update_role", to: "users#update_role"
+  # Profile & initial role selection
+  get "select_role", to: "profiles#select_role" # only for first-time role selection
+  get "profile/edit", to: "profiles#edit", as: :edit_profile
+  patch "profile", to: "profiles#update"
 
   # Courses
   resources :courses

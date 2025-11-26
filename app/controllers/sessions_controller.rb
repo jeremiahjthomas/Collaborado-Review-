@@ -8,11 +8,8 @@ class SessionsController < ApplicationController
     if user
       session[:user_id] = user.id
 
-      if user.role.blank?
-        redirect_to select_role_path, notice: "Welcome! Please select your role to continue."
-      else
-        redirect_to dashboard_path, notice: "Successfully signed in!"
-      end
+      redirect_to(user.role.blank? ? select_role_path : dashboard_path,
+                  notice: user.role.blank? ? "Welcome! Please select your role to continue." : "Successfully signed in!")
     else
       redirect_to root_path, alert: "Authentication failed. Please use a valid @tamu.edu email address."
     end

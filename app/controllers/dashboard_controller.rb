@@ -4,6 +4,23 @@ class DashboardController < ApplicationController
 
   def index
     @user = current_user
+
+    # Get courses user is enrolled in
+    enrolled_courses = @user.courses.includes(:creator)
+
+    # Get courses user created (for professors)
+    created_courses = @user.courses_created.includes(:creator)
+
+    # Combine and remove duplicates
+    @courses = (enrolled_courses + created_courses).uniq
+
+    # Get recent posts from all user's courses
+    course_ids = @courses.pluck(:id)
+    @recent_posts = Post.joins(channel: :course)
+                        .where(courses: { id: course_ids })
+                        .includes(:user, :channel)
+                        .order(created_at: :desc)
+                        .limit(10)
   end
 
   private
