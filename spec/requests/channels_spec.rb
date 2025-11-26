@@ -32,4 +32,19 @@ RSpec.describe 'Channels API', type: :request do
       expect(json['course_id']).to eq(course.id)
     end
   end
+
+  describe 'POST /courses/:course_id/channels' do
+    let!(:course) { Course.create!(name: 'CS103', crn: '10303', description: 'Algorithms', created_by: nil) }
+
+    it 'creates a channel and returns it as JSON' do
+      expect {
+        post "/courses/#{course.id}/channels", params: { channel: { name: 'Projects', description: 'Project discussions' } }
+      }.to change { Channel.where(course_id: course.id).count }.by(1)
+
+      expect(response).to have_http_status(:created)
+      json = JSON.parse(response.body)
+      expect(json['name']).to eq('Projects')
+      expect(json['course_id']).to eq(course.id)
+    end
+  end
 end
