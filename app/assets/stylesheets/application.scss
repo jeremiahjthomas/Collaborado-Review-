@@ -22,7 +22,7 @@ body {
 /* Flash Messages */
 .flash-message {
   position: fixed;
-  top: 20px;
+  top: 80px;
   right: 20px;
   z-index: 1000;
   padding: 16px 20px;
@@ -30,6 +30,7 @@ body {
   font-weight: 500;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   min-width: 300px;
+  max-width: 400px;
   animation: slideIn 0.3s ease-out;
 }
 
@@ -110,46 +111,6 @@ body {
   gap: 16px;
 }
 
-.nav-btn {
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  padding: 12px 24px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border: 2px solid;
-  display: inline-block;
-}
-
-.nav-btn:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
-}
-
-.nav-btn.signin {
-  color: #1d4ed8;
-  background: rgba(255, 255, 255, 0.9);
-  border-color: #3b82f6;
-}
-
-.nav-btn.signin:hover {
-  background: white;
-  color: #1d4ed8;
-}
-
-.nav-btn.signup {
-  color: white;
-  background: #2563eb;
-  border-color: #2563eb;
-}
-
-.nav-btn.signup:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  color: white;
-}
-
 /* Button form styling for OAuth buttons */
 form[action="/auth/google_oauth2"] {
   display: inline;
@@ -161,17 +122,7 @@ form[action="/auth/google_oauth2"] input[type="submit"] {
 }
 
 /* Logout button styling */
-.nav-btn.logout {
-  background: #dc2626;
-  color: white;
-  border-color: #dc2626;
-}
-
-.nav-btn.logout:hover {
-  background: #b91c1c;
-  border-color: #b91c1c;
-  color: white;
-}
+/* Logout button (uses .btn-danger variant now) */
 
 /* Google Sign-in Button Styling */
 form[action="/auth/google_oauth2"] input[type="submit"] {
@@ -210,6 +161,13 @@ header {
   text-align: center;
 }
 
+/* Home page specific header styling */
+.landing-container .header-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .logo-section {
   display: flex;
   flex-direction: column;
@@ -233,14 +191,6 @@ header {
   margin: 0;
 }
 
-.subtitle {
-  font-size: 18px;
-  color: #2563eb;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-  font-weight: 300;
-  font-style: italic;
-  margin: 8px 0 0 0;
-}
 
 /* Main content */
 main {
@@ -334,76 +284,6 @@ main {
   line-height: 1.5;
 }
 
-/* CTA section */
-.cta-card {
-  background: linear-gradient(135deg, rgba(239, 246, 255, 0.9) 0%, rgba(219, 234, 254, 0.9) 100%);
-  border-radius: 16px;
-  padding: 40px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  border: 2px solid #93c5fd;
-  backdrop-filter: blur(8px);
-}
-
-.cta-title {
-  font-size: 36px;
-  font-weight: bold;
-  color: #1f2937;
-  margin-bottom: 32px;
-}
-
-.cta-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 24px;
-}
-
-@media (min-width: 640px) {
-  .cta-buttons {
-    flex-direction: row;
-  }
-}
-
-.cta-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 40px;
-  font-size: 20px;
-  font-weight: 600;
-  text-decoration: none;
-  color: white;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  border-radius: 12px;
-  transition: all 0.3s ease;
-  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
-  border: 2px solid #2563eb;
-  min-width: 180px;
-  transform: translateY(0);
-}
-
-.cta-btn:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  border-color: #1d4ed8;
-  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
-  transform: translateY(-6px);
-  color: white;
-}
-
-.cta-btn:active {
-  transform: translateY(-2px);
-}
-
-.cta-text {
-  color: #4b5563;
-  font-size: 16px;
-  opacity: 0.9;
-  max-width: 400px;
-  margin: 0 auto;
-}
 
 /* Responsive design */
 @media (max-width: 768px) {
@@ -411,9 +291,6 @@ main {
     font-size: 48px;
   }
   
-  .subtitle {
-    font-size: 20px;
-  }
   
   .welcome-title {
     font-size: 28px;
@@ -421,10 +298,6 @@ main {
   
   .welcome-card {
     padding: 32px 24px;
-  }
-  
-  .welcome-text {
-    font-size: 18px;
   }
   
   .nav-buttons {
@@ -447,10 +320,6 @@ main {
     font-size: 36px;
   }
   
-  .subtitle {
-    font-size: 18px;
-  }
-  
   .logo {
     height: 100px;
   }
@@ -458,13 +327,9 @@ main {
   .welcome-title {
     font-size: 24px;
   }
-  
+
   .welcome-text {
     font-size: 16px;
-  }
-  
-  .cta-title {
-    font-size: 28px;
   }
   
   .nav-btn {
@@ -486,7 +351,7 @@ main {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.header-content {
+.dashboard-page .header-content {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
@@ -516,21 +381,6 @@ main {
 .user-welcome {
   color: #4b5563;
   font-weight: 500;
-}
-
-.logout-btn {
-  background: #dc2626;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background 0.3s ease;
-}
-
-.logout-btn:hover {
-  background: #b91c1c;
-  color: white;
 }
 
 .dashboard-main {
@@ -594,8 +444,9 @@ main {
   font-size: 14px;
 }
 
-/* Authentication Styles */
+/* Authentication & Component Partials */
 @import "./auth";
+@import "./buttons";
 
 /* Form & Component Styles */
 .form-card {
@@ -649,62 +500,13 @@ label, .form-label {
 }
 
 .form-actions {
+  justify-content: center;
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
   margin-top: 8px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 10px 22px;
-  border-radius: 8px;
-  text-decoration: none;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: background .25s ease, box-shadow .25s ease, transform .15s ease;
-  user-select: none;
-}
-
-.btn:focus { outline: none; }
-
-.btn-primary {
-  background: linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);
-  color: #ffffff;
-  border-color: #2563eb;
-}
-
-.btn-primary:hover {
-  background: linear-gradient(135deg,#1d4ed8 0%,#1e40af 100%);
-  box-shadow: 0 8px 22px rgba(29,78,216,0.35);
-  transform: translateY(-2px);
-}
-
-.btn-secondary {
-  background: #ffffff;
-  color: #1f2937;
-  border-color: #d1d5db;
-}
-
-.btn-secondary:hover {
-  background: #f3f4f6;
-  border-color: #9ca3af;
-}
-
-.btn-danger {
-  background: #dc2626;
-  color: #ffffff;
-  border-color: #dc2626;
-}
-
-.btn-danger:hover {
-  background: #b91c1c;
-  border-color: #b91c1c;
-}
 
 /* Alerts */
 .alerts-wrapper { margin-bottom: 24px; }

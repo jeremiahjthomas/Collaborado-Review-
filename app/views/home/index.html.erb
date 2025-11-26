@@ -19,12 +19,12 @@
     <div class="top-nav">
       <div class="nav-buttons">
         <% if logged_in? %>
-          <a href="/dashboard" class="nav-btn dashboard">
+          <a href="/dashboard" class="btn btn-secondary">
             Dashboard
           </a>
-          <%= link_to "Sign Out", logout_path, class: "nav-btn logout" %>
+          <%= link_to "Sign Out", logout_path, class: "btn btn-danger" %>
         <% else %>
-          <%= button_to "Sign In with Google", "/auth/google_oauth2", method: :post, class: "nav-btn signup", form: { style: "display: inline;" } %>
+          <%= button_to "Sign In with Google", "/auth/google_oauth2", method: :post, class: "btn btn-primary", form: { style: "display: inline;" } %>
         <% end %>
       </div>
     </div>

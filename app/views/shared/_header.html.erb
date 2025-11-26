@@ -2,16 +2,16 @@
   <div class="header-content">
     <div class="header-left">
       <%= link_to dashboard_path, class: "header-logo-link" do %>
-        <%= image_tag "logo_black.png", alt: "Collaborado", class: "header-logo" %>
+        <%= image_tag "logo_blue.png", alt: "Collaborado", class: "header-logo" %>
         <h1>Collaborado</h1>
       <% end %>
     </div>
     <div class="header-right">
       <% if current_user %>
-        <%= link_to "Edit Profile", edit_profile_path, class: "card-link" unless current_page?(edit_profile_path) %>
-        <%= link_to "Sign Out", logout_path, class: "logout-btn" %>
+        <%= link_to "Edit Profile", edit_profile_path, class: "btn btn-primary" unless current_page?(edit_profile_path) %>
+        <%= link_to "Sign Out", logout_path, class: "btn btn-primary" %>
       <% else %>
-        <%= link_to "Home", root_path, class: "card-link" %>
+        <%= link_to "Home", root_path, class: "btn btn-primary" %>
       <% end %>
     </div>
   </div>

@@ -17,7 +17,7 @@
       <div class="dashboard-header-section">
         <h2>All Courses</h2>
         <% if can_manage_courses? %>
-          <%= link_to new_course_path, class: "btn-add-course" do %>
+          <%= link_to new_course_path, class: "btn btn-primary" do %>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
@@ -30,7 +30,7 @@
         <div class="course-grid">
           <% @courses.each do |course| %>
             <%= link_to course_path(course), class: "course-card" do %>
-              <div class="course-card-header" style="background: linear-gradient(135deg, <%= ["#667eea", "#f093fb", "#4facfe", "#43e97b", "#fa709a"].sample %> 0%, <%= ["#764ba2", "#f5576c", "#00f2fe", "#38f9d7", "#fee140"].sample %> 100%);">
+              <div class="course-card-header">
                 <h4><%= course.name %></h4>
               </div>
               <div class="course-card-body">
@@ -64,7 +64,7 @@
             <% end %>
           </p>
           <% if can_manage_courses? %>
-            <%= link_to new_course_path, class: "btn-add-course" do %>
+            <%= link_to new_course_path, class: "btn btn-primary" do %>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>

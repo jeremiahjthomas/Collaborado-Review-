@@ -1,18 +1,36 @@
-// Button partial: defines a mixin for primary buttons
+// Shared button styles extracted from application.scss
 
-@use "sass:color";
-
-@mixin primary() {
-  display: inline-block;
-  padding: 0.5rem 0.75rem;
-  background-color: #0d6efd;
-  color: #fff;
-  border-radius: 0.25rem;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 22px;
+  border-radius: 8px;
   text-decoration: none;
-  text-align: center;
   cursor: pointer;
+  border: 2px solid transparent;
+  transition: background .25s ease, box-shadow .25s ease, transform .15s ease;
+  user-select: none;
+}
 
-  &:hover {
-    background-color: color.adjust(#0d6efd, $lightness: -7%);
-  }
+.btn:focus { outline: none; }
+
+.btn-primary {
+  background: #405fed;
+  color: #ffffff;
+  border-color: #405fed;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #1f2937;
+  border-color: #d1d5db;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
 }

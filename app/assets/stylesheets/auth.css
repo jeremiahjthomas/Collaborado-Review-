@@ -149,6 +149,15 @@
   padding: 15px 0;
 }
 
+.login-header {
+  max-width: 100%;
+  margin: 0;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .header-content {
   max-width: 100%;
   margin: 0;
@@ -186,20 +195,6 @@
   font-size: 14px;
 }
 
-.logout-btn {
-  background: #667eea;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 14px;
-  transition: background-color 0.2s ease;
-}
-
-.logout-btn:hover {
-  background: #5a6fd8;
-}
-
 .dashboard-main {
   padding: 40px 40px;
 }
@@ -217,38 +212,11 @@
   margin: 0;
 }
 
-.dashboard-content .welcome-text {
-  color: #666;
-  font-size: 16px;
-  margin: 8px 0 0 0;
-}
-
 .dashboard-header-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 32px;
-}
-
-.btn-add-course {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #667eea;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
-}
-
-.btn-add-course:hover {
-  background: #5a6fd8;
-  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
-  transform: translateY(-1px);
 }
 
 .dashboard-layout {
@@ -298,6 +266,7 @@
   min-height: 100px;
   display: flex;
   align-items: flex-end;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
 }
 
 .course-card-header h4 {
@@ -614,9 +583,9 @@
 }
 
 .form-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #405fed;
   color: white;
-  padding: 32px;
+  padding: 20px;
   text-align: center;
 }
 
@@ -681,47 +650,6 @@
   display: flex;
   gap: 12px;
   margin-top: 32px;
-}
-
-.btn-primary-form {
-  flex: 1;
-  padding: 14px 24px;
-  background: #667eea;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
-}
-
-.btn-primary-form:hover {
-  background: #5a6fd8;
-  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
-  transform: translateY(-1px);
-}
-
-.btn-secondary-form {
-  flex: 1;
-  padding: 14px 24px;
-  background: white;
-  color: #4a5568;
-  border: 2px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-}
-
-.btn-secondary-form:hover {
-  background: #f7fafc;
-  border-color: #cbd5e0;
 }
 
 .course-details {
