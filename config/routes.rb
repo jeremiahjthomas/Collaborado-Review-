@@ -18,6 +18,9 @@ Rails.application.routes.draw do
 
   # Courses
   resources :courses
+  resources :courses do
+    resources :channels, only: [:index, :show, :create, :update, :destroy]
+  end
   # Posts routes (nested under channels for index/new/create)
   get "channels/:channel_id/posts", to: "posts#index", as: :channel_posts
   get "channels/:channel_id/posts/new", to: "posts#new", as: :new_channel_post
