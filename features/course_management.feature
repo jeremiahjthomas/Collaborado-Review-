@@ -9,7 +9,9 @@ Feature: Course management
     And I am on the dashboard page
     When I follow "New Course"
     And I fill in "Name" with "Intro to Testing"
-    And I fill in "CRN" with "CSCE606"
+    And I select "CSCE - Computer Sci & Engr" from "Department"
+    And I fill in "Course Code" with "606"
+    And I fill in "Instructor" with "Dr. Test Instructor"
     And I fill in "Description" with "A short course about testing practices."
     And I press "Create Course"
     Then I should see "Course was successfully created"
@@ -68,7 +70,7 @@ Feature: Course management
     Given I am signed in as a "student"
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
-    And I follow "View Courses"
+    And I follow "View All Courses"
     Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should not see "New Course"
@@ -77,7 +79,7 @@ Feature: Course management
     Given I am signed in as a "professor"
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
-    And I follow "View Courses"
+    And I follow "View All Courses"
     Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should see "New Course"

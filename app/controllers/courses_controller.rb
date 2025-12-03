@@ -24,8 +24,8 @@ class CoursesController < ApplicationController
 
     @courses = @courses.order(:department, :course_code, :name)
     
-    # Get departments for the filter dropdown
-    @departments = Course.distinct.pluck(:department).compact.sort
+    # Get all available departments for the filter dropdown
+    @departments = Course.departments.sort
   end
 
   def show

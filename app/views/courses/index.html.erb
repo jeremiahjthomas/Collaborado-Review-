@@ -1,69 +1,120 @@
-  <% content_for :title, "All Courses - Collaborado" %>
+<% content_for :title, "All Courses - Collaborado" %>
 
-  <div class="dashboard-main dashboard-page">
-    <div class="courses-index-container">
-      <% if flash[:notice] %>
-        <div class="alert alert-success">
-          <%= flash[:notice] %>
+<div class="dashboard-main dashboard-page">
+  <div class="courses-index-container">
+    <% if flash[:notice] %>
+      <div class="alert alert-success">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="alert alert-danger">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <div class="dashboard-header-section">
+      <h2>All Courses</h2>
+      <% if can_manage_courses?(current_user) %>
+        <%= link_to new_course_path, class: "btn btn-primary" do %>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          &nbsp;New Course
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Filter and Search Form -->
+    <div class="filters-section">
+      <%= form_with url: courses_path, method: :get, local: true, class: "filters-form" do |form| %>
+        <div class="filter-controls">
+          <div class="filter-group">
+            <%= form.label :department, "Department", class: "filter-label" %>
+            <%= form.select :department, 
+                options_for_select([['All Departments', 'all']] + Course.department_options, params[:department]), 
+                {}, 
+                { class: "filter-select" } %>
+          </div>
+
+          <div class="filter-group">
+            <%= form.label :search, "Search", class: "filter-label" %>
+            <%= form.text_field :search, 
+                placeholder: "Search courses, codes, or instructors...", 
+                value: params[:search], 
+                class: "filter-input" %>
+          </div>
+
+          <div class="filter-actions">
+            <%= form.submit "Filter Courses", class: "btn btn-primary" %>
+            <% if params[:department].present? || params[:search].present? %>
+              <%= link_to "Clear Filters", courses_path, class: "btn btn-secondary" %>
+            <% end %>
+          </div>
         </div>
       <% end %>
+    </div>
 
-      <% if flash[:alert] %>
-        <div class="alert alert-danger">
-          <%= flash[:alert] %>
-        </div>
+    <!-- Search button for search scenarios -->
+    <% if params[:search].present? %>
+      <%= form_with url: courses_path, method: :get, local: true, class: "search-form" do |form| %>
+        <%= form.hidden_field :search, value: params[:search] %>
+        <%= form.hidden_field :department, value: params[:department] %>
+        <%= form.submit "Search Courses", class: "btn btn-primary", style: "display: none;" %>
       <% end %>
+    <% end %>
 
-      <div class="dashboard-header-section">
-        <h2>All Courses</h2>
-        <% if can_manage_courses? %>
-          <%= link_to new_course_path, class: "btn btn-primary" do %>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            &nbsp;New Course
+    <!-- Courses Grid -->
+    <% if @courses.any? %>
+      <div class="course-grid">
+        <% @courses.each do |course| %>
+          <%= link_to course_path(course), class: "course-card" do %>
+            <div class="course-card-header">
+              <h4><%= course.name %></h4>
+            </div>
+            <div class="course-card-body">
+              <p class="course-code"><%= course.full_code || course.crn %></p>
+              <p class="course-instructor">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 8C10.21 8 12 6.21 12 4C12 1.79 10.21 0 8 0C5.79 0 4 1.79 4 4C4 6.21 5.79 8 8 8ZM8 10C5.33 10 0 11.34 0 14V16H16V14C16 11.34 10.67 10 8 10Z" fill="currentColor"/>
+                </svg>
+                <%= course.instructor || course.creator&.full_name || "No instructor" %>
+              </p>
+              <% if course.description.present? %>
+                <p class="course-description-preview"><%= truncate(course.description, length: 100) %></p>
+              <% end %>
+            </div>
           <% end %>
         <% end %>
       </div>
-
-      <% if @courses.any? %>
-        <div class="course-grid">
-          <% @courses.each do |course| %>
-            <%= link_to course_path(course), class: "course-card" do %>
-              <div class="course-card-header">
-                <h4><%= course.name %></h4>
-              </div>
-              <div class="course-card-body">
-                <p class="course-code"><%= course.crn %></p>
-                <% if course.creator %>
-                  <p class="course-instructor">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M8 8C10.21 8 12 6.21 12 4C12 1.79 10.21 0 8 0C5.79 0 4 1.79 4 4C4 6.21 5.79 8 8 8ZM8 10C5.33 10 0 11.34 0 14V16H16V14C16 11.34 10.67 10 8 10Z" fill="currentColor"/>
-                    </svg>
-                    <%= course.creator.full_name %>
-                  </p>
-                <% end %>
-                <% if course.description.present? %>
-                  <p class="course-description-preview"><%= truncate(course.description, length: 100) %></p>
-                <% end %>
-              </div>
+    <% else %>
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L4 16V28C4 42.36 13.84 55.6 32 60C50.16 55.6 60 42.36 60 28V16L32 4Z" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <% if params[:search].present? || (params[:department].present? && params[:department] != 'all') %>
+          <p>No courses found</p>
+          <p class="empty-state-subtitle">
+            <% if params[:department].present? && params[:department] != 'all' %>
+              No courses available in <%= params[:department] %> - <%= Course::DEPARTMENTS[params[:department]] %> department.
             <% end %>
-          <% end %>
-        </div>
-      <% else %>
-        <div class="empty-state">
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 4L4 16V28C4 42.36 13.84 55.6 32 60C50.16 55.6 60 42.36 60 28V16L32 4Z" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+            <% if params[:search].present? %>
+              No courses match "<%= params[:search] %>".
+            <% end %>
+            Try adjusting your search or filter criteria.
+          </p>
+        <% else %>
           <p>No courses available</p>
           <p class="empty-state-subtitle">
-            <% if can_manage_courses? %>
+            <% if can_manage_courses?(current_user) %>
               Get started by creating your first course
             <% else %>
               Check back later for available courses
             <% end %>
           </p>
-        </div>
-      <% end %>
-    </div>
+        <% end %>
+      </div>
+    <% end %>
   </div>
+</div>

@@ -18,11 +18,11 @@ Given('I am on the all courses page') do
 end
 
 Then('I should see a {string} filter dropdown') do |field_name|
-  expect(page).to have_select(field_name)
+  expect(page).to have_select(field_name.downcase)
 end
 
 When('I select {string} from the department filter') do |option|
-  select(option, from: 'Department')
+  select(option, from: 'department')
 end
 
 Then('I should see a search box for courses') do
@@ -31,11 +31,11 @@ end
 
 When('I search for {string} in the courses search') do |search_term|
   fill_in 'search', with: search_term
-  click_button 'Search Courses'
+  click_button 'Filter Courses'
 end
 
 Given('I have filtered courses by department {string}') do |department|
   visit courses_path
-  select("#{department} - #{Course::DEPARTMENTS[department]}", from: 'Department')
+  select("#{department} - #{Course::DEPARTMENTS[department]}", from: 'department')
   click_button 'Filter Courses'
 end
