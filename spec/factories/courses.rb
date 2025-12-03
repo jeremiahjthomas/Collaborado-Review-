@@ -6,7 +6,7 @@ FactoryBot.define do
     instructor { 'Dr. Test Instructor' }
     description { "Course description" }
     association :creator, factory: :user
-    
+
     # For backward compatibility during transition
     sequence(:crn) { |n| "#{10000 + n}" }
   end

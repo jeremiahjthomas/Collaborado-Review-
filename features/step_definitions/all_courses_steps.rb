@@ -5,7 +5,7 @@ Given('the following courses exist:') do |table|
     creator = FactoryBot.create(:user, role: 'professor')
     FactoryBot.create(:course,
       name: course_data['name'],
-      department: course_data['department'], 
+      department: course_data['department'],
       course_code: course_data['course_code'],
       instructor: course_data['instructor'],
       creator: creator

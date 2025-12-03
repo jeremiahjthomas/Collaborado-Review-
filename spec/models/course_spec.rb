@@ -132,8 +132,8 @@ RSpec.describe Course, type: :model do
     describe '.department_options' do
       it 'returns department options for select' do
         options = Course.department_options
-        expect(options).to include(['CSCE - Computer Sci & Engr', 'CSCE'])
-        expect(options).to include(['MATH - Mathematics', 'MATH'])
+        expect(options).to include([ 'CSCE - Computer Sci & Engr', 'CSCE' ])
+        expect(options).to include([ 'MATH - Mathematics', 'MATH' ])
       end
     end
   end

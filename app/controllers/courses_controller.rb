@@ -7,7 +7,7 @@ class CoursesController < ApplicationController
     @courses = Course.all
 
     # Filter by department if specified
-    if params[:department].present? && params[:department] != 'all'
+    if params[:department].present? && params[:department] != "all"
       @courses = @courses.where(department: params[:department])
     end
 
@@ -23,7 +23,7 @@ class CoursesController < ApplicationController
     end
 
     @courses = @courses.order(:department, :course_code, :name)
-    
+
     # Get all available departments for the filter dropdown
     @departments = Course.departments.sort
   end
@@ -71,7 +71,7 @@ class CoursesController < ApplicationController
   def join
     if current_user.role == "student"
       enrollment = CourseEnrollment.find_by(user: current_user, course: @course)
-      
+
       if enrollment
         flash[:alert] = "You have already joined this course."
       else
@@ -82,20 +82,20 @@ class CoursesController < ApplicationController
       role_display = current_user.role == "ta" ? "TAs" : "#{current_user.role.capitalize}s"
       flash[:alert] = "#{role_display} don't need to join courses."
     end
-    
+
     redirect_to @course
   end
 
   def leave
     enrollment = CourseEnrollment.find_by(user: current_user, course: @course)
-    
+
     if enrollment
       enrollment.destroy
       flash[:notice] = "Successfully left #{@course.name}."
     else
       flash[:alert] = "You are not enrolled in this course."
     end
-    
+
     redirect_to @course
   end
 
@@ -118,7 +118,7 @@ class CoursesController < ApplicationController
 
   def filter_channels(channels, search_term)
     return channels if search_term.blank?
-    
+
     channels.where(
       "LOWER(name) LIKE ? OR LOWER(description) LIKE ?",
       "%#{search_term.downcase}%",

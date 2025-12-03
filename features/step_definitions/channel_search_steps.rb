@@ -3,7 +3,7 @@
 Given('the course has channels named {string}, {string}, and {string}') do |channel1, channel2, channel3|
   @course ||= Course.last
   FactoryBot.create(:channel, name: channel1, course: @course)
-  FactoryBot.create(:channel, name: channel2, course: @course)  
+  FactoryBot.create(:channel, name: channel2, course: @course)
   FactoryBot.create(:channel, name: channel3, course: @course)
 end
 

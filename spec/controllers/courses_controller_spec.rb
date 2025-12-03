@@ -17,13 +17,13 @@ RSpec.describe CoursesController, type: :controller do
       end
 
       it 'allows access to create course action' do
-        post :create, params: { 
-          course: { 
-            name: 'Test Course', 
-            department: 'CSCE', 
-            course_code: '101', 
+        post :create, params: {
+          course: {
+            name: 'Test Course',
+            department: 'CSCE',
+            course_code: '101',
             instructor: 'Dr. Test'
-          } 
+          }
         }
         expect(response).to redirect_to(assigns(:course))
       end
@@ -248,7 +248,7 @@ RSpec.describe CoursesController, type: :controller do
 
     describe 'PUT #update with new fields' do
       let(:course) { create(:course, creator: user, department: 'CSCE', course_code: '606', instructor: 'Dr. Old Name') }
-      
+
       let(:valid_update_params) do
         {
           id: course.id,

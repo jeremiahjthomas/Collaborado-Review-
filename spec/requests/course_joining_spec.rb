@@ -5,7 +5,7 @@ RSpec.describe "Course Joining", type: :request do
   let(:professor) { FactoryBot.create(:user, role: 'professor') }
   let(:ta) { FactoryBot.create(:user, role: 'ta') }
   let(:course) { FactoryBot.create(:course, name: "Software Engineering", department: "CSCE", course_code: "606") }
-  
+
   before do
     allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(student)
   end
@@ -20,7 +20,7 @@ RSpec.describe "Course Joining", type: :request do
 
       it "associates enrollment with correct user and course" do
         post join_course_path(course)
-        
+
         enrollment = CourseEnrollment.last
         expect(enrollment.user).to eq(student)
         expect(enrollment.course).to eq(course)
@@ -28,7 +28,7 @@ RSpec.describe "Course Joining", type: :request do
 
       it "redirects to course with success message" do
         post join_course_path(course)
-        
+
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
         expect(response.body).to include("Successfully joined")
@@ -36,11 +36,11 @@ RSpec.describe "Course Joining", type: :request do
 
       it "prevents duplicate enrollments" do
         CourseEnrollment.create!(user: student, course: course)
-        
+
         expect {
           post join_course_path(course)
         }.not_to change(CourseEnrollment, :count)
-        
+
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
         expect(response.body).to include("already joined")
@@ -56,7 +56,7 @@ RSpec.describe "Course Joining", type: :request do
         expect {
           post join_course_path(course)
         }.not_to change(CourseEnrollment, :count)
-        
+
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
         expect(response.body).to include("Professors don&#39;t need to join courses")
@@ -72,7 +72,7 @@ RSpec.describe "Course Joining", type: :request do
         expect {
           post join_course_path(course)
         }.not_to change(CourseEnrollment, :count)
-        
+
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
         expect(response.body).to include("TAs don&#39;t need to join courses")
@@ -92,7 +92,7 @@ RSpec.describe "Course Joining", type: :request do
 
       it "redirects to course with success message" do
         delete leave_course_path(course)
-        
+
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
         expect(response.body).to include("Successfully left")
@@ -106,7 +106,7 @@ RSpec.describe "Course Joining", type: :request do
         expect {
           delete leave_course_path(course)
         }.not_to change(CourseEnrollment, :count)
-        
+
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
         expect(response.body).to include("not enrolled")
@@ -118,14 +118,14 @@ RSpec.describe "Course Joining", type: :request do
     context "when student is not enrolled" do
       it "shows Join Course button" do
         get course_path(course)
-        
+
         expect(response.body).to include("Join Course")
         expect(response.body).not_to include("Leave Course")
       end
 
       it "does not show New Post link" do
         get course_path(course)
-        
+
         expect(response.body).not_to include("New Post")
       end
     end
@@ -135,7 +135,7 @@ RSpec.describe "Course Joining", type: :request do
 
       it "shows Leave Course button" do
         get course_path(course)
-        
+
         expect(response.body).to include("Leave Course")
         expect(response.body).not_to include("Join Course")
       end
@@ -143,7 +143,7 @@ RSpec.describe "Course Joining", type: :request do
       it "shows New Post link in channels" do
         get course_path(course)
         expect(response.body).to include("General Discussion")
-        
+
         # Visit the channel to see New Post link
         channel = course.channels.first
         get course_channel_path(course, channel)
@@ -158,7 +158,7 @@ RSpec.describe "Course Joining", type: :request do
 
       it "shows management options without join/leave buttons" do
         get course_path(course)
-        
+
         expect(response.body).to include("Edit")
         expect(response.body).to include("Delete")
         expect(response.body).not_to include("Join Course")
@@ -173,7 +173,7 @@ RSpec.describe "Course Joining", type: :request do
 
       it "shows interaction options without management or join/leave buttons" do
         get course_path(course)
-        
+
         expect(response.body).not_to include("Edit Course")
         expect(response.body).not_to include("Delete Course")
         expect(response.body).not_to include("Join Course")
@@ -187,7 +187,7 @@ RSpec.describe "Dashboard with Course Enrollment", type: :request do
   let(:student) { FactoryBot.create(:user, role: 'student') }
   let(:course1) { FactoryBot.create(:course, name: "Software Engineering", department: "CSCE", course_code: "606") }
   let(:course2) { FactoryBot.create(:course, name: "Data Structures", department: "CSCE", course_code: "221") }
-  
+
   before do
     allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(student)
   end
@@ -196,7 +196,7 @@ RSpec.describe "Dashboard with Course Enrollment", type: :request do
     context "when student has no enrollments" do
       it "shows empty state message" do
         get dashboard_path
-        
+
         expect(response.body).to include("No courses yet")
         expect(response.body).to include("You're not enrolled in any courses")
       end
@@ -210,7 +210,7 @@ RSpec.describe "Dashboard with Course Enrollment", type: :request do
 
       it "shows only enrolled courses" do
         get dashboard_path
-        
+
         expect(response.body).to include("Software Engineering")
         expect(response.body).not_to include("Data Structures")
       end
@@ -224,7 +224,7 @@ RSpec.describe "Dashboard with Course Enrollment", type: :request do
 
       it "shows all enrolled courses" do
         get dashboard_path
-        
+
         expect(response.body).to include("Software Engineering")
         expect(response.body).to include("Data Structures")
       end
@@ -239,7 +239,7 @@ RSpec.describe Course, type: :model do
   describe "#enrolled_by?" do
     it "returns true when user is enrolled" do
       CourseEnrollment.create!(user: user, course: course)
-      
+
       expect(course.enrolled_by?(user)).to be true
     end
 
@@ -260,20 +260,20 @@ RSpec.describe CourseEnrollment, type: :model do
   describe "validations" do
     it "is valid with user and course" do
       enrollment = CourseEnrollment.new(user: user, course: course)
-      
+
       expect(enrollment).to be_valid
     end
 
     it "requires a user" do
       enrollment = CourseEnrollment.new(course: course)
-      
+
       expect(enrollment).not_to be_valid
       expect(enrollment.errors[:user]).to include("must exist")
     end
 
     it "requires a course" do
       enrollment = CourseEnrollment.new(user: user)
-      
+
       expect(enrollment).not_to be_valid
       expect(enrollment.errors[:course]).to include("must exist")
     end
@@ -281,7 +281,7 @@ RSpec.describe CourseEnrollment, type: :model do
     it "prevents duplicate enrollments" do
       CourseEnrollment.create!(user: user, course: course)
       duplicate = CourseEnrollment.new(user: user, course: course)
-      
+
       expect(duplicate).not_to be_valid
       expect(duplicate.errors[:user_id]).to include("has already been taken")
     end
@@ -290,13 +290,13 @@ RSpec.describe CourseEnrollment, type: :model do
   describe "associations" do
     it "belongs to user" do
       enrollment = CourseEnrollment.new(user: user, course: course)
-      
+
       expect(enrollment.user).to eq(user)
     end
 
     it "belongs to course" do
       enrollment = CourseEnrollment.new(user: user, course: course)
-      
+
       expect(enrollment.course).to eq(course)
     end
   end

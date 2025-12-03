@@ -18,10 +18,10 @@ end
 
 Given('a course exists with department {string}, course code {string}, and name {string}') do |department, course_code, name|
   creator = FactoryBot.create(:user, role: "professor")
-  @course = FactoryBot.create(:course, 
-    department: department, 
-    course_code: course_code, 
-    name: name, 
+  @course = FactoryBot.create(:course,
+    department: department,
+    course_code: course_code,
+    name: name,
     creator: creator
   )
 end
