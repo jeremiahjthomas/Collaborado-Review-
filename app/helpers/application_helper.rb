@@ -8,14 +8,18 @@ module ApplicationHelper
   end
 
   def user_courses(user)
-    # Get courses user is enrolled in
-    enrolled_courses = user.courses.includes(:creator)
-
-    # Get courses user created (for professors)
-    created_courses = user.courses_created.includes(:creator)
-
-    # Combine and remove duplicates
-    (enrolled_courses + created_courses).uniq
+    case user.role
+    when "student"
+      # Students see only courses they've enrolled in
+      user.courses.includes(:creator)
+    when "professor", "ta"
+      # Professors and TAs see all courses they created plus enrolled courses
+      enrolled_courses = user.courses.includes(:creator)
+      created_courses = user.courses_created.includes(:creator)
+      (enrolled_courses + created_courses).uniq
+    else
+      Course.none
+    end
   end
 
   def recent_posts_for_courses(courses, limit: 6)

@@ -9,7 +9,9 @@ Feature: Course management
     And I am on the dashboard page
     When I follow "New Course"
     And I fill in "Name" with "Intro to Testing"
-    And I fill in "CRN" with "CSCE606"
+    And I select "CSCE - Computer Sci & Engr" from "Department"
+    And I fill in "Course Code" with "606"
+    And I fill in "Instructor" with "Dr. Test Instructor"
     And I fill in "Description" with "A short course about testing practices."
     And I press "Create Course"
     Then I should see "Course was successfully created"
@@ -68,7 +70,7 @@ Feature: Course management
     Given I am signed in as a "student"
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
-    And I follow "View Courses"
+    And I follow "View All Courses"
     Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should not see "New Course"
@@ -77,7 +79,102 @@ Feature: Course management
     Given I am signed in as a "professor"
     And a course exists with name "Intro to Testing" and CRN "CSCE606"
     When I am on the dashboard page
-    And I follow "View Courses"
+    And I follow "View All Courses"
     Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should see "New Course"
+
+  @channel_search
+  Scenario: User can search for channels by name
+    Given I am signed in as a "professor"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
+    When I am on the course page for "Intro to Testing"
+    Then I should see a search box for channels
+    When I search for "Homework" in the channels search
+    Then I should see the channel "Homework Help"
+    And I should not see the channel "General Discussion"
+    And I should not see the channel "Project Ideas"
+
+  Scenario: User can search for channels by description
+    Given I am signed in as a "professor"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has a channel named "Help Desk" with description "Get help with assignments"
+    And the course has a channel named "Announcements" with description "Important course updates"
+    When I am on the course page for "Intro to Testing"
+    And I search for "assignments" in the channels search
+    Then I should see the channel "Help Desk"
+    And I should not see the channel "Announcements"
+
+  Scenario: Empty search shows all channels
+    Given I am signed in as a "student"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
+    When I am on the course page for "Intro to Testing"
+    And I search for "" in the channels search
+    Then I should see the channel "General Discussion"
+    And I should see the channel "Homework Help"
+    And I should see the channel "Project Ideas"
+
+  Scenario: No channels match search criteria
+    Given I am signed in as a "student"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
+    When I am on the course page for "Intro to Testing"
+    And I search for "Nonexistent" in the channels search
+    Then I should see "No channels found"
+    And I should not see the channel "General Discussion"
+    And I should not see the channel "Homework Help"
+    And I should not see the channel "Project Ideas"
+
+  @course_fields
+  Scenario: Professor creates a course with department and course code fields
+    Given I am signed in as a "professor"
+    And I am on the dashboard page
+    When I follow "New Course"
+    Then I should see a "Department" dropdown field
+    And I should see a "Course Code" field
+    And I should see an "Instructor" field
+    When I select "CSCE - Computer Sci & Engr" from "Department"
+    And I fill in "Course Code" with "606"
+    And I fill in "Name" with "Software Engineering"
+    And I fill in "Instructor" with "Dr. Jane Smith"
+    And I fill in "Description" with "Advanced software engineering course"
+    And I press "Create Course"
+    Then I should see "Course was successfully created"
+    And I should see "CSCE 606"
+    And I should see "Dr. Jane Smith"
+
+  Scenario: Professor edits course department and instructor
+    Given I am signed in as a "professor"
+    And a course exists with department "CSCE", course code "606", and name "Software Engineering"
+    And I am on the course page for "Software Engineering"
+    When I follow "Edit Course"
+    Then the "Department" field should contain "CSCE - Computer Sci & Engr"
+    And the "Course Code" field should contain "606"
+    When I select "MATH - Mathematics" from "Department"
+    And I fill in "Course Code" with "608"
+    And I fill in "Instructor" with "Dr. Bob Johnson"
+    And I press "Update Course"
+    Then I should see "Course was successfully updated"
+    And I should see "MATH 608"
+    And I should see "Dr. Bob Johnson"
+
+  Scenario: Course code validation
+    Given I am signed in as a "professor"
+    And I am on the dashboard page
+    When I follow "New Course"
+    And I select "CSCE - Computer Sci & Engr" from "Department"
+    And I fill in "Course Code" with ""
+    And I fill in "Name" with "Software Engineering"
+    And I press "Create Course"
+    Then I should see "Course code can't be blank"
+
+  Scenario: Department selection validation
+    Given I am signed in as a "professor"
+    And I am on the dashboard page
+    When I follow "New Course"
+    And I fill in "Course Code" with "606"
+    And I fill in "Name" with "Software Engineering"
+    And I press "Create Course"
+    Then I should see "Department can't be blank"

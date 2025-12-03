@@ -53,11 +53,17 @@
     <div class="channel-posts-section">
       <div class="posts-header">
         <h3>Posts</h3>
-        <%= link_to new_channel_post_path(@channel), class: "btn btn-primary" do %>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          &nbsp; New Post
+        <% if current_user&.role == 'student' && !@course.enrolled_by?(current_user) %>
+          <div class="enrollment-notice">
+            <small class="text-muted">Join the course to create posts and participate</small>
+          </div>
+        <% elsif current_user %>
+          <%= link_to new_channel_post_path(@channel), class: "btn btn-primary" do %>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            &nbsp; New Post
+          <% end %>
         <% end %>
       </div>
 
@@ -132,28 +138,36 @@
 
               <!-- Post Actions -->
               <div class="inline-post-actions">
-                <div class="vote-controls">
-                  <%= button_to upvote_post_path(post), method: :post, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
-                    ▲
+                <% if current_user&.role != 'student' || @course.enrolled_by?(current_user) %>
+                  <div class="vote-controls">
+                    <%= button_to upvote_post_path(post), method: :post, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+                      ▲
+                    <% end %>
+                    <span class="vote-count"><%= post.upvote_count %></span>
+                    <%= button_to upvote_post_path(post), method: :delete, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+                      ▼
+                    <% end %>
+                  </div>
+
+                  <button class="toggle-comments" data-post-id="<%= post.id %>">
+                    <%= post.comments.count %> Comments
+                  </button>
+
+                  <% if post.question? && !post.resolved? && (current_user&.id == post.user_id || can_manage_channels?) %>
+                    <%= button_to "Mark Resolved", post_path(post, post: { resolved: true }), method: :patch, class: "action-btn" %>
                   <% end %>
-                  <span class="vote-count"><%= post.upvote_count %></span>
-                  <%= button_to upvote_post_path(post), method: :delete, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
-                    ▼
+
+                  <% if current_user && (current_user.id == post.user_id || can_manage_channels?) %>
+                    <%= link_to "Edit", edit_post_path(post), class: "action-btn" %>
+                    <%= button_to "Delete", post_path(post), method: :delete, class: "action-btn delete", 
+                          form: { data: { turbo_confirm: "Delete this post?" } } %>
                   <% end %>
-                </div>
-
-                <button class="toggle-comments" data-post-id="<%= post.id %>">
-                  <%= post.comments.count %> Comments
-                </button>
-
-                <% if post.question? && !post.resolved? && (current_user&.id == post.user_id || can_manage_channels?) %>
-                  <%= button_to "Mark Resolved", post_path(post, post: { resolved: true }), method: :patch, class: "action-btn" %>
-                <% end %>
-
-                <% if current_user && (current_user.id == post.user_id || can_manage_channels?) %>
-                  <%= link_to "Edit", edit_post_path(post), class: "action-btn" %>
-                  <%= button_to "Delete", post_path(post), method: :delete, class: "action-btn delete", 
-                        form: { data: { turbo_confirm: "Delete this post?" } } %>
+                <% else %>
+                  <div class="read-only-message">
+                    <span class="vote-count"><%= post.upvote_count %> upvotes</span>
+                    <span class="comment-count"><%= post.comments.count %> comments</span>
+                    <small class="text-muted">Join the course to interact</small>
+                  </div>
                 <% end %>
               </div>
             </div>

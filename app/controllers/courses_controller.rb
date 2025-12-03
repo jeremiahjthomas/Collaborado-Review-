@@ -1,14 +1,37 @@
 class CoursesController < ApplicationController
   before_action :require_login
   before_action :require_professor, only: [ :new, :create, :edit, :update, :destroy ]
-  before_action :set_course, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_course, only: [ :show, :edit, :update, :destroy, :join, :leave ]
 
   def index
     @courses = Course.all
+
+    # Filter by department if specified
+    if params[:department].present? && params[:department] != "all"
+      @courses = @courses.where(department: params[:department])
+    end
+
+    # Search by name, course code, or instructor if specified
+    if params[:search].present?
+      search_term = params[:search].downcase
+      @courses = @courses.where(
+        "LOWER(name) LIKE ? OR LOWER(course_code) LIKE ? OR LOWER(instructor) LIKE ?",
+        "%#{search_term}%",
+        "%#{search_term}%",
+        "%#{search_term}%"
+      )
+    end
+
+    @courses = @courses.order(:department, :course_code, :name)
+
+    # Get all available departments for the filter dropdown
+    @departments = Course.departments.sort
   end
 
   def show
-    @channels = @course.channels.order(created_at: :asc).page(params[:page]).per(10)
+    @channels = @course.channels.order(created_at: :asc)
+    @channels = filter_channels(@channels, params[:search]) if params[:search].present?
+    @channels = @channels.page(params[:page]).per(10)
   end
 
   def new
@@ -45,6 +68,37 @@ class CoursesController < ApplicationController
     redirect_to dashboard_path
   end
 
+  def join
+    if current_user.role == "student"
+      enrollment = CourseEnrollment.find_by(user: current_user, course: @course)
+
+      if enrollment
+        flash[:alert] = "You have already joined this course."
+      else
+        CourseEnrollment.create!(user: current_user, course: @course)
+        flash[:notice] = "Successfully joined #{@course.name}."
+      end
+    else
+      role_display = current_user.role == "ta" ? "TAs" : "#{current_user.role.capitalize}s"
+      flash[:alert] = "#{role_display} don't need to join courses."
+    end
+
+    redirect_to @course
+  end
+
+  def leave
+    enrollment = CourseEnrollment.find_by(user: current_user, course: @course)
+
+    if enrollment
+      enrollment.destroy
+      flash[:notice] = "Successfully left #{@course.name}."
+    else
+      flash[:alert] = "You are not enrolled in this course."
+    end
+
+    redirect_to @course
+  end
+
   private
 
   def set_course
@@ -52,7 +106,7 @@ class CoursesController < ApplicationController
   end
 
   def course_params
-    params.require(:course).permit(:name, :crn, :description)
+    params.require(:course).permit(:name, :department, :course_code, :instructor, :description, :crn)
   end
 
   def require_professor
@@ -60,5 +114,15 @@ class CoursesController < ApplicationController
       flash[:alert] = "Access Denied"
       redirect_to dashboard_path
     end
+  end
+
+  def filter_channels(channels, search_term)
+    return channels if search_term.blank?
+
+    channels.where(
+      "LOWER(name) LIKE ? OR LOWER(description) LIKE ?",
+      "%#{search_term.downcase}%",
+      "%#{search_term.downcase}%"
+    )
   end
 end
