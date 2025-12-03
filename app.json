@@ -44,29 +44,6 @@
     }
   },
   "environments": {
-    "test": {
-      "addons": [
-        "heroku-postgresql"
-      ],
-      "env": {
-        "RAILS_ENV": {
-          "value": "test"
-        },
-        "GOOGLE_CLIENT_ID": {
-          "value": "test_client_id"
-        },
-        "GOOGLE_CLIENT_SECRET": {
-          "value": "test_client_secret"
-        },
-        "DISABLE_DATABASE_ENVIRONMENT_CHECK": {
-          "value": "1"
-        }
-      },
-      "scripts": {
-        "test-setup": "RAILS_ENV=test bundle exec rails db:create db:schema:load --trace",
-        "test": "bundle exec rake spec && bundle exec cucumber"
-      }
-    },
     "review": {
       "addons": [
         "heroku-postgresql"
