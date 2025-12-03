@@ -1,0 +1,93 @@
+{
+  "name": "Collaborado",
+  "description": "A Ruby on Rails application with Google OAuth authentication, course management system, discussion channels, and upvoting features",
+  "repository": "https://github.com/tamu-edu-students/606-project3-group5",
+  "keywords": [
+    "rails",
+    "ruby",
+    "course-management",
+    "education",
+    "oauth",
+    "collaborado",
+    "discussion-forum"
+  ],
+  "addons": [
+    "heroku-postgresql"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/ruby"
+    }
+  ],
+  "env": {
+    "RAILS_ENV": {
+      "description": "Rails environment",
+      "value": "production",
+      "required": true
+    },
+    "RAILS_MASTER_KEY": {
+      "description": "Rails master key for encrypted credentials. Set this in Heroku Pipeline settings.",
+      "required": true
+    },
+    "GOOGLE_CLIENT_ID": {
+      "description": "Google OAuth client ID for authentication (restricted to @tamu.edu domain)",
+      "required": true
+    },
+    "GOOGLE_CLIENT_SECRET": {
+      "description": "Google OAuth client secret for authentication",
+      "required": true
+    },
+    "RAILS_SERVE_STATIC_FILES": {
+      "description": "Enable serving static files in production",
+      "value": "true",
+      "required": false
+    },
+    "RAILS_LOG_TO_STDOUT": {
+      "description": "Enable logging to stdout for Heroku",
+      "value": "true",
+      "required": false
+    }
+  },
+  "environments": {
+    "test": {
+      "addons": [
+        "heroku-postgresql"
+      ],
+      "env": {
+        "RAILS_ENV": {
+          "value": "test"
+        },
+        "GOOGLE_CLIENT_ID": {
+          "value": "test_client_id"
+        },
+        "GOOGLE_CLIENT_SECRET": {
+          "value": "test_client_secret"
+        }
+      },
+      "scripts": {
+        "test-setup": "bundle exec rails db:create db:schema:load --trace",
+        "test": "bundle exec rake spec && bundle exec cucumber"
+      }
+    },
+    "review": {
+      "addons": [
+        "heroku-postgresql"
+      ],
+      "env": {
+        "RAILS_ENV": {
+          "value": "production"
+        }
+      },
+      "scripts": {
+        "postdeploy": "bundle exec rails db:migrate"
+      }
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "stack": "heroku-22"
+}
