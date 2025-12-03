@@ -124,3 +124,55 @@ Feature: Course management
     And I should not see the channel "General Discussion"
     And I should not see the channel "Homework Help"
     And I should not see the channel "Project Ideas"
+
+  @course_fields
+  Scenario: Professor creates a course with department and course code fields
+    Given I am signed in as a "professor"
+    And I am on the dashboard page
+    When I follow "New Course"
+    Then I should see a "Department" dropdown field
+    And I should see a "Course Code" field
+    And I should see an "Instructor" field
+    When I select "CSCE - Computer Sci & Engr" from "Department"
+    And I fill in "Course Code" with "606"
+    And I fill in "Name" with "Software Engineering"
+    And I fill in "Instructor" with "Dr. Jane Smith"
+    And I fill in "Description" with "Advanced software engineering course"
+    And I press "Create Course"
+    Then I should see "Course was successfully created"
+    And I should see "CSCE 606"
+    And I should see "Dr. Jane Smith"
+
+  Scenario: Professor edits course department and instructor
+    Given I am signed in as a "professor"
+    And a course exists with department "CSCE", course code "606", and name "Software Engineering"
+    And I am on the course page for "Software Engineering"
+    When I follow "Edit Course"
+    Then the "Department" field should contain "CSCE - Computer Sci & Engr"
+    And the "Course Code" field should contain "606"
+    When I select "MATH - Mathematics" from "Department"
+    And I fill in "Course Code" with "608"
+    And I fill in "Instructor" with "Dr. Bob Johnson"
+    And I press "Update Course"
+    Then I should see "Course was successfully updated"
+    And I should see "MATH 608"
+    And I should see "Dr. Bob Johnson"
+
+  Scenario: Course code validation
+    Given I am signed in as a "professor"
+    And I am on the dashboard page
+    When I follow "New Course"
+    And I select "CSCE - Computer Sci & Engr" from "Department"
+    And I fill in "Course Code" with ""
+    And I fill in "Name" with "Software Engineering"
+    And I press "Create Course"
+    Then I should see "Course code can't be blank"
+
+  Scenario: Department selection validation
+    Given I am signed in as a "professor"
+    And I am on the dashboard page
+    When I follow "New Course"
+    And I fill in "Course Code" with "606"
+    And I fill in "Name" with "Software Engineering"
+    And I press "Create Course"
+    Then I should see "Department can't be blank"
