@@ -28,8 +28,8 @@ end
 
 Then('the {string} field should contain {string}') do |field, value|
   if field == 'Department'
-    expected_text = "#{value} - #{Course::DEPARTMENTS[value]}"
-    expect(page).to have_select(field, selected: expected_text)
+    # value is already the full "CSCE - Computer Sci & Engr" format
+    expect(page).to have_select(field, selected: value)
   else
     expect(page).to have_field(field, with: value)
   end
