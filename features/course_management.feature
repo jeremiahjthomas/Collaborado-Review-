@@ -81,3 +81,46 @@ Feature: Course management
     Then I should see "All Courses"
     And I should see "Intro to Testing"
     And I should see "New Course"
+
+  @channel_search
+  Scenario: User can search for channels by name
+    Given I am signed in as a "professor"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
+    When I am on the course page for "Intro to Testing"
+    Then I should see a search box for channels
+    When I search for "Homework" in the channels search
+    Then I should see the channel "Homework Help"
+    And I should not see the channel "General Discussion"
+    And I should not see the channel "Project Ideas"
+
+  Scenario: User can search for channels by description
+    Given I am signed in as a "professor"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has a channel named "Help Desk" with description "Get help with assignments"
+    And the course has a channel named "Announcements" with description "Important course updates"
+    When I am on the course page for "Intro to Testing"
+    And I search for "assignments" in the channels search
+    Then I should see the channel "Help Desk"
+    And I should not see the channel "Announcements"
+
+  Scenario: Empty search shows all channels
+    Given I am signed in as a "student"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
+    When I am on the course page for "Intro to Testing"
+    And I search for "" in the channels search
+    Then I should see the channel "General Discussion"
+    And I should see the channel "Homework Help"
+    And I should see the channel "Project Ideas"
+
+  Scenario: No channels match search criteria
+    Given I am signed in as a "student"
+    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
+    When I am on the course page for "Intro to Testing"
+    And I search for "Nonexistent" in the channels search
+    Then I should see "No channels found"
+    And I should not see the channel "General Discussion"
+    And I should not see the channel "Homework Help"
+    And I should not see the channel "Project Ideas"
