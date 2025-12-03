@@ -44,12 +44,12 @@
                       <h4><%= course.name %></h4>
                     </div>
                     <div class="course-card-body">
-                      <p class="course-code"><%= course.crn %></p>
+                      <p class="course-code"><%= course.full_code || course.crn %></p>
                       <p class="course-instructor">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M8 8C10.21 8 12 6.21 12 4C12 1.79 10.21 0 8 0C5.79 0 4 1.79 4 4C4 6.21 5.79 8 8 8ZM8 10C5.33 10 0 11.34 0 14V16H16V14C16 11.34 10.67 10 8 10Z" fill="currentColor"/>
                         </svg>
-                        <%= course.creator&.full_name || "No instructor" %>
+                        <%= course.instructor || course.creator&.full_name || "No instructor" %>
                       </p>
                     </div>
                   <% end %>
@@ -80,7 +80,7 @@
                     <div class="post-content">
                       <div class="post-title"><%= truncate(post.title, length: 50) %></div>
                       <div class="post-meta">
-                        <span class="post-course"><%= post.channel.course.crn %></span>
+                        <span class="post-course"><%= post.channel.course.full_code || post.channel.course.crn %></span>
                         <span class="post-time"><%= time_ago_in_words(post.created_at) %> ago</span>
                       </div>
                     </div>
