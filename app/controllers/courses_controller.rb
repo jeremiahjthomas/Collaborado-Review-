@@ -5,6 +5,27 @@ class CoursesController < ApplicationController
 
   def index
     @courses = Course.all
+
+    # Filter by department if specified
+    if params[:department].present? && params[:department] != 'all'
+      @courses = @courses.where(department: params[:department])
+    end
+
+    # Search by name, course code, or instructor if specified
+    if params[:search].present?
+      search_term = params[:search].downcase
+      @courses = @courses.where(
+        "LOWER(name) LIKE ? OR LOWER(course_code) LIKE ? OR LOWER(instructor) LIKE ?",
+        "%#{search_term}%",
+        "%#{search_term}%",
+        "%#{search_term}%"
+      )
+    end
+
+    @courses = @courses.order(:department, :course_code, :name)
+    
+    # Get departments for the filter dropdown
+    @departments = Course.distinct.pluck(:department).compact.sort
   end
 
   def show

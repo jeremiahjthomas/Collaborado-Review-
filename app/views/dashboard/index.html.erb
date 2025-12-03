@@ -26,14 +26,20 @@
             <div class="section-header">
               <h3 class="section-title">My Courses</h3>
 
-              <% if can_manage_courses?(@user) %>
-                <%= link_to new_course_path, class: "btn btn-primary" do %>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                  &nbsp; Add Course
+              <div class="section-actions">
+                <%= link_to courses_path, class: "btn btn-secondary" do %>
+                  View All Courses
                 <% end %>
-              <% end %>
+                
+                <% if can_manage_courses?(@user) %>
+                  <%= link_to new_course_path, class: "btn btn-primary" do %>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    &nbsp; Add Course
+                  <% end %>
+                <% end %>
+              </div>
             </div>
             
             <% if @courses.any? %>
