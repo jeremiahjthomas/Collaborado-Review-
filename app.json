@@ -20,11 +20,6 @@
     }
   ],
   "env": {
-    "RAILS_ENV": {
-      "description": "Rails environment",
-      "value": "production",
-      "required": true
-    },
     "RAILS_MASTER_KEY": {
       "description": "Rails master key for encrypted credentials. Set this in Heroku Pipeline settings.",
       "required": true
@@ -62,21 +57,20 @@
         },
         "GOOGLE_CLIENT_SECRET": {
           "value": "test_client_secret"
+        },
+        "DISABLE_DATABASE_ENVIRONMENT_CHECK": {
+          "value": "1"
         }
       },
       "scripts": {
-        "test": "echo 'Skipping tests...'"
+        "test-setup": "RAILS_ENV=test bundle exec rails db:create db:schema:load --trace",
+        "test": "bundle exec rake spec && bundle exec cucumber"
       }
     },
     "review": {
       "addons": [
         "heroku-postgresql"
       ],
-      "env": {
-        "RAILS_ENV": {
-          "value": "production"
-        }
-      },
       "scripts": {
         "postdeploy": "bundle exec rails db:migrate"
       }
