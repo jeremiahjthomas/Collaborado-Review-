@@ -6,7 +6,7 @@ RSpec.describe 'Channels', type: :request do
   end
 
   describe 'GET course page shows channels' do
-    let!(:course) { Course.create!(name: 'CS101', crn: '10101', description: 'Intro', created_by: nil) }
+    let!(:course) { create(:course, name: 'CS101', department: 'CSCE', course_code: '101', description: 'Intro') }
     let!(:channel1) { Channel.create!(name: 'General', description: 'General discussion', course_id: course.id) }
     let!(:channel2) { Channel.create!(name: 'Homework', description: 'Homework help', course_id: course.id) }
 
@@ -20,7 +20,7 @@ RSpec.describe 'Channels', type: :request do
   end
 
   describe 'GET /courses/:course_id/channels/:id' do
-    let!(:course) { Course.create!(name: 'CS102', crn: '10202', description: 'Data Structures', created_by: nil) }
+    let!(:course) { create(:course, name: 'CS102', department: 'CSCE', course_code: '102', description: 'Data Structures') }
     let!(:channel) { Channel.create!(name: 'Announcements', description: 'Course announcements', course_id: course.id) }
 
     it 'renders the channel show page' do
@@ -32,7 +32,7 @@ RSpec.describe 'Channels', type: :request do
   end
 
   describe 'POST /courses/:course_id/channels' do
-    let!(:course) { Course.create!(name: 'CS103', crn: '10303', description: 'Algorithms', created_by: nil) }
+    let!(:course) { create(:course, name: 'CS103', department: 'CSCE', course_code: '103', description: 'Algorithms') }
 
     it 'creates a channel and redirects back to course' do
       login_as(create(:user, role: 'professor'))
@@ -45,7 +45,7 @@ RSpec.describe 'Channels', type: :request do
   end
 
   describe 'PATCH /courses/:course_id/channels/:id' do
-    let!(:course) { Course.create!(name: 'CS104', crn: '10404', description: 'Systems', created_by: nil) }
+    let!(:course) { create(:course, name: 'CS104', department: 'CSCE', course_code: '104', description: 'Systems') }
     let!(:channel) { Channel.create!(name: 'Labs', description: 'Lab discussions', course_id: course.id) }
 
     it 'updates the channel and redirects' do
@@ -58,7 +58,7 @@ RSpec.describe 'Channels', type: :request do
   end
 
   describe 'DELETE /courses/:course_id/channels/:id' do
-    let!(:course) { Course.create!(name: 'CS105', crn: '10505', description: 'Databases', created_by: nil) }
+    let!(:course) { create(:course, name: 'CS105', department: 'CSCE', course_code: '105', description: 'Databases') }
     let!(:channel) { Channel.create!(name: 'Q&A', description: 'Questions and answers', course_id: course.id) }
 
     it 'deletes the channel and redirects' do
