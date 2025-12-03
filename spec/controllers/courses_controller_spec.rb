@@ -142,4 +142,132 @@ RSpec.describe CoursesController, type: :controller do
       end
     end
   end
+
+  describe 'Course CRUD with new fields' do
+    before { user.update!(role: 'professor') }
+
+    describe 'GET #new' do
+      it 'assigns a new course with default values' do
+        get :new
+        expect(assigns(:course)).to be_a_new(Course)
+      end
+    end
+
+    describe 'POST #create with department and course_code' do
+      let(:valid_params) do
+        {
+          course: {
+            name: 'Software Engineering',
+            department: 'CSCE',
+            course_code: '606',
+            instructor: 'Dr. Jane Smith',
+            description: 'Advanced software engineering'
+          }
+        }
+      end
+
+      let(:invalid_params_no_department) do
+        {
+          course: {
+            name: 'Software Engineering',
+            course_code: '606',
+            instructor: 'Dr. Jane Smith',
+            description: 'Advanced software engineering'
+          }
+        }
+      end
+
+      let(:invalid_params_no_course_code) do
+        {
+          course: {
+            name: 'Software Engineering',
+            department: 'CSCE',
+            instructor: 'Dr. Jane Smith',
+            description: 'Advanced software engineering'
+          }
+        }
+      end
+
+      context 'with valid parameters' do
+        it 'creates a new course' do
+          expect {
+            post :create, params: valid_params
+          }.to change(Course, :count).by(1)
+        end
+
+        it 'assigns course attributes correctly' do
+          post :create, params: valid_params
+          course = assigns(:course)
+          expect(course.name).to eq('Software Engineering')
+          expect(course.department).to eq('CSCE')
+          expect(course.course_code).to eq('606')
+          expect(course.instructor).to eq('Dr. Jane Smith')
+        end
+
+        it 'redirects to the course' do
+          post :create, params: valid_params
+          expect(response).to redirect_to(assigns(:course))
+        end
+      end
+
+      context 'with missing department' do
+        it 'does not create a course' do
+          expect {
+            post :create, params: invalid_params_no_department
+          }.not_to change(Course, :count)
+        end
+
+        it 'renders new template with errors' do
+          post :create, params: invalid_params_no_department
+          expect(response).to render_template(:new)
+          expect(assigns(:course).errors[:department]).to include("can't be blank")
+        end
+      end
+
+      context 'with missing course code' do
+        it 'does not create a course' do
+          expect {
+            post :create, params: invalid_params_no_course_code
+          }.not_to change(Course, :count)
+        end
+
+        it 'renders new template with errors' do
+          post :create, params: invalid_params_no_course_code
+          expect(response).to render_template(:new)
+          expect(assigns(:course).errors[:course_code]).to include("can't be blank")
+        end
+      end
+    end
+
+    describe 'PUT #update with new fields' do
+      let(:course) { create(:course, creator: user, department: 'CSCE', course_code: '606', instructor: 'Dr. Old Name') }
+      
+      let(:valid_update_params) do
+        {
+          id: course.id,
+          course: {
+            name: 'Updated Course',
+            department: 'MATH',
+            course_code: '608',
+            instructor: 'Dr. New Name',
+            description: 'Updated description'
+          }
+        }
+      end
+
+      it 'updates course attributes' do
+        put :update, params: valid_update_params
+        course.reload
+        expect(course.name).to eq('Updated Course')
+        expect(course.department).to eq('MATH')
+        expect(course.course_code).to eq('608')
+        expect(course.instructor).to eq('Dr. New Name')
+      end
+
+      it 'redirects to the course' do
+        put :update, params: valid_update_params
+        expect(response).to redirect_to(course)
+      end
+    end
+  end
 end
