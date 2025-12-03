@@ -101,9 +101,35 @@
             <% end %>
           </div>
           
+          <div class="channel-search-section">
+            <%= form_with url: course_path(@course), method: :get, local: true, class: "channel-search-form" do |form| %>
+              <div class="search-input-group">
+                <%= form.text_field :search, 
+                    value: params[:search], 
+                    placeholder: "Search channels by name or description...", 
+                    class: "search-input" %>
+                <%= form.submit "Search Channels", class: "btn btn-secondary search-btn" %>
+                <% if params[:search].present? %>
+                  <%= link_to "Clear", course_path(@course), class: "btn btn-outline clear-btn" %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+          
           <div class="channel-card-row">
-            <% @channels.each do |channel| %>
-              <%= render partial: "shared/channel_card", locals: { channel: channel } %>
+            <% if @channels.any? %>
+              <% @channels.each do |channel| %>
+                <%= render partial: "shared/channel_card", locals: { channel: channel } %>
+              <% end %>
+            <% else %>
+              <div class="no-channels-message">
+                <% if params[:search].present? %>
+                  <p>No channels found matching "<%= params[:search] %>"</p>
+                  <%= link_to "Show all channels", course_path(@course), class: "btn btn-outline" %>
+                <% else %>
+                  <p>No channels available in this course.</p>
+                <% end %>
+              </div>
             <% end %>
           </div>
           <div class="pagination-controls">

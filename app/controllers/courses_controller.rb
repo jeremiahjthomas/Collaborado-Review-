@@ -8,7 +8,9 @@ class CoursesController < ApplicationController
   end
 
   def show
-    @channels = @course.channels.order(created_at: :asc).page(params[:page]).per(10)
+    @channels = @course.channels.order(created_at: :asc)
+    @channels = filter_channels(@channels, params[:search]) if params[:search].present?
+    @channels = @channels.page(params[:page]).per(10)
   end
 
   def new
@@ -60,5 +62,15 @@ class CoursesController < ApplicationController
       flash[:alert] = "Access Denied"
       redirect_to dashboard_path
     end
+  end
+
+  def filter_channels(channels, search_term)
+    return channels if search_term.blank?
+    
+    channels.where(
+      "LOWER(name) LIKE ? OR LOWER(description) LIKE ?",
+      "%#{search_term.downcase}%",
+      "%#{search_term.downcase}%"
+    )
   end
 end
