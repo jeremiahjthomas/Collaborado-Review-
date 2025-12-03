@@ -21,9 +21,24 @@
         <%= form.text_field :name, class: "form-input", placeholder: "e.g., Introduction to Software Engineering" %>
       </div>
 
+      <div class="form-row">
+        <div class="form-group form-group-half">
+          <%= form.label :department, "Department", class: "form-label" %>
+          <%= form.select :department, 
+              options_for_select(Course.department_options, @course.department), 
+              { prompt: "Select Department" }, 
+              { class: "form-select" } %>
+        </div>
+
+        <div class="form-group form-group-half">
+          <%= form.label :course_code, "Course Code", class: "form-label" %>
+          <%= form.text_field :course_code, class: "form-input", placeholder: "e.g., 606" %>
+        </div>
+      </div>
+
       <div class="form-group">
-        <%= form.label :crn, "Course Code/CRN", class: "form-label" %>
-        <%= form.text_field :crn, class: "form-input", placeholder: "e.g., CSCE 606" %>
+        <%= form.label :instructor, "Instructor", class: "form-label" %>
+        <%= form.text_field :instructor, class: "form-input", placeholder: "e.g., Dr. Jane Smith" %>
       </div>
 
       <div class="form-group">

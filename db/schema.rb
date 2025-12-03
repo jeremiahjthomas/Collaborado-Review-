@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_24_173725) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_03_161022) do
   create_table "channels", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -57,7 +57,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_24_173725) do
     t.bigint "created_by"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "department"
+    t.string "course_code"
+    t.string "instructor"
     t.index ["crn"], name: "index_courses_on_crn", unique: true
+    t.index ["department", "course_code"], name: "index_courses_on_department_and_course_code"
+    t.index ["department"], name: "index_courses_on_department"
   end
 
   create_table "post_upvotes", force: :cascade do |t|

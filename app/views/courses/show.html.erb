@@ -42,14 +42,12 @@
             <div class="course-info-grid">
               <div class="info-item">
                 <span class="info-label">Course Code</span>
-                <span class="info-value"><%= @course.crn %></span>
+                <span class="info-value"><%= @course.full_code || @course.crn %></span>
               </div>
-              <% if @course.creator %>
-                <div class="info-item">
-                  <span class="info-label">Instructor</span>
-                  <span class="info-value"><%= @course.creator.full_name %></span>
-                </div>
-              <% end %>
+              <div class="info-item">
+                <span class="info-label">Instructor</span>
+                <span class="info-value"><%= @course.instructor || @course.creator&.full_name %></span>
+              </div>
             </div>
             <% if @course.description.present? %>
               <div class="course-description">

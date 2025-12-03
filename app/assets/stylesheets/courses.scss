@@ -191,6 +191,34 @@
   font-size: 16px;
 }
 
+/* Form Layout Styles */
+.form-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.form-group-half {
+  flex: 1;
+}
+
+.form-select {
+  width: 100%;
+  padding: 10px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1f2937;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
 @media (max-width: 768px) {
   .search-input-group {
     flex-direction: column;
@@ -199,5 +227,10 @@
   
   .search-btn, .clear-btn {
     width: 100%;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
   }
 }

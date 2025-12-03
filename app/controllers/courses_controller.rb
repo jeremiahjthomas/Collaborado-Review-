@@ -54,7 +54,7 @@ class CoursesController < ApplicationController
   end
 
   def course_params
-    params.require(:course).permit(:name, :crn, :description)
+    params.require(:course).permit(:name, :department, :course_code, :instructor, :description, :crn)
   end
 
   def require_professor

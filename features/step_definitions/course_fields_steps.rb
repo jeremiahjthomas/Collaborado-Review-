@@ -17,7 +17,7 @@ When('I select {string} from {string}') do |option, field|
 end
 
 Given('a course exists with department {string}, course code {string}, and name {string}') do |department, course_code, name|
-  creator = current_user&.role == "admin" ? current_user : FactoryBot.create(:user, role: "admin")
+  creator = FactoryBot.create(:user, role: "professor")
   @course = FactoryBot.create(:course, 
     department: department, 
     course_code: course_code, 
@@ -27,5 +27,10 @@ Given('a course exists with department {string}, course code {string}, and name 
 end
 
 Then('the {string} field should contain {string}') do |field, value|
-  expect(page).to have_select(field, selected: value)
+  if field == 'Department'
+    expected_text = "#{value} - #{Course::DEPARTMENTS[value]}"
+    expect(page).to have_select(field, selected: expected_text)
+  else
+    expect(page).to have_field(field, with: value)
+  end
 end

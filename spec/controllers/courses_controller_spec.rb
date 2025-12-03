@@ -17,7 +17,14 @@ RSpec.describe CoursesController, type: :controller do
       end
 
       it 'allows access to create course action' do
-        post :create, params: { course: { name: 'Test Course', crn: 'CS101-500' } }
+        post :create, params: { 
+          course: { 
+            name: 'Test Course', 
+            department: 'CSCE', 
+            course_code: '101', 
+            instructor: 'Dr. Test'
+          } 
+        }
         expect(response).to redirect_to(assigns(:course))
       end
     end
