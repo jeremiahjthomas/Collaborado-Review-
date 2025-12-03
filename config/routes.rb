@@ -18,8 +18,11 @@ Rails.application.routes.draw do
   patch "profile", to: "profiles#update"
 
   # Courses
-  resources :courses
   resources :courses do
+    member do
+      post :join
+      delete :leave
+    end
     resources :channels
   end
   # Posts routes (nested under channels for new/create)

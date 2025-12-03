@@ -242,6 +242,11 @@ class Course < ApplicationRecord
     "#{full_code} - #{name}"
   end
 
+  def enrolled_by?(user)
+    return false if user.nil?
+    course_enrollments.exists?(user: user)
+  end
+
   private
 
   def department_codes

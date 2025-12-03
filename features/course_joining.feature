@@ -30,7 +30,8 @@ Feature: Course joining and enrollment
     Then I should see "Successfully joined Software Engineering"
     And I should see "Leave Course"
     And I should not see "Join Course"
-    And I should see "New Post"
+    When I follow "Software Engineering - General Discussion"
+    Then I should see "New Post"
 
   Scenario: Joined course appears on dashboard
     Given I am signed in as a "student"
@@ -87,18 +88,20 @@ Feature: Course joining and enrollment
     When I am on the course page for "Software Engineering"
     Then I should see "Edit Course"
     And I should see "Delete Course"
-    And I should see "New Post"
     And I should not see "Join Course"
     And I should not see "Leave Course"
+    When I follow "Software Engineering - General Discussion"
+    Then I should see "New Post"
 
   Scenario: TA views show interaction options regardless of enrollment
     Given I am signed in as a "ta"
     When I am on the course page for "Software Engineering"
-    Then I should see "New Post"
-    And I should not see "Join Course"
+    Then I should not see "Join Course"
     And I should not see "Leave Course"
     And I should not see "Edit Course"
     And I should not see "Delete Course"
+    When I follow "Software Engineering - General Discussion"
+    Then I should see "New Post"
 
   @upvoting_access
   Scenario: Student can upvote posts only after joining course
@@ -118,11 +121,13 @@ Feature: Course joining and enrollment
     And the course "Software Engineering" has a post titled "Test Post"
     And I am on the course page for "Software Engineering"
     When I follow "Software Engineering - General Discussion"
-    And I follow "Test Post"
-    Then I should not see "Add Comment"
+    Then I should see "Test Post"
+    And I should see "Join the course to interact"
     When I join the course "Software Engineering"
-    And I follow "Test Post"
-    Then I should see "Add Comment"
+    And I am on the course page for "Software Engineering"
+    And I follow "Software Engineering - General Discussion"
+    Then I should see "Test Post"
+    And I should see "Comments"
 
   Scenario: Empty dashboard when no courses joined
     Given I am signed in as a "student"

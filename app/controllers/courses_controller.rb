@@ -1,7 +1,7 @@
 class CoursesController < ApplicationController
   before_action :require_login
   before_action :require_professor, only: [ :new, :create, :edit, :update, :destroy ]
-  before_action :set_course, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_course, only: [ :show, :edit, :update, :destroy, :join, :leave ]
 
   def index
     @courses = Course.all
@@ -66,6 +66,37 @@ class CoursesController < ApplicationController
     @course.destroy
     flash[:notice] = "Course was successfully deleted."
     redirect_to dashboard_path
+  end
+
+  def join
+    if current_user.role == "student"
+      enrollment = CourseEnrollment.find_by(user: current_user, course: @course)
+      
+      if enrollment
+        flash[:alert] = "You have already joined this course."
+      else
+        CourseEnrollment.create!(user: current_user, course: @course)
+        flash[:notice] = "Successfully joined #{@course.name}."
+      end
+    else
+      role_display = current_user.role == "ta" ? "TAs" : "#{current_user.role.capitalize}s"
+      flash[:alert] = "#{role_display} don't need to join courses."
+    end
+    
+    redirect_to @course
+  end
+
+  def leave
+    enrollment = CourseEnrollment.find_by(user: current_user, course: @course)
+    
+    if enrollment
+      enrollment.destroy
+      flash[:notice] = "Successfully left #{@course.name}."
+    else
+      flash[:alert] = "You are not enrolled in this course."
+    end
+    
+    redirect_to @course
   end
 
   private

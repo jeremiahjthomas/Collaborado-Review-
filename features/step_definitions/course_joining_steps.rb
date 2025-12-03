@@ -46,10 +46,10 @@ Then('I should not see {string} within the courses section') do |text|
 end
 
 Then('I should not see upvote buttons') do
-  expect(page).not_to have_button('Upvote')
-  expect(page).not_to have_css('[data-action="upvote"]')
+  expect(page).not_to have_css('.vote-controls')
 end
 
 Then('I should see upvote buttons') do
-  expect(page).to have_button('Upvote')
+  expect(page).to have_css('.vote-controls')
+  expect(page).to have_button('▲')
 end
