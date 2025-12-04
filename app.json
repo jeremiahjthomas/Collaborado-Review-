@@ -52,11 +52,8 @@
   },
   "environments": {
     "test": {
-      "addons": [
-        "heroku-postgresql"
-      ],
       "scripts": {
-        "test-setup": "bundle exec rails db:reset --trace",
+        "test-setup": "bundle exec rails db:schema:load --trace",
         "test": "bundle exec rake spec && bundle exec cucumber"
       }
     }

@@ -95,6 +95,6 @@ group :development, :test do
   gem "sqlite3", ">= 2.1"
 end
 
-group :test, :production do
+group :production do
   gem "pg", ">= 1.1"
 end
