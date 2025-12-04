@@ -26,8 +26,8 @@
       "required": true
     },
     "RAILS_MASTER_KEY": {
-      "description": "Rails master key for encrypted credentials. Set this in Heroku Pipeline settings.",
-      "required": true
+      "description": "Rails master key for encrypted credentials. Set this on staging/production apps; not required for CI.",
+      "required": false
     },
     "GOOGLE_CLIENT_ID": {
       "description": "Google OAuth client ID for authentication",
