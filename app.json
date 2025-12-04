@@ -45,14 +45,7 @@
       "required": false
     }
   },
-  "environments": {
-    "test": {
-      "scripts": {
-        "test-setup": "bundle exec rails db:schema:load --trace",
-        "test": "bundle exec rake spec && bundle exec cucumber"
-      }
-    }
-  },
+  "environments": {},
   "formation": {
     "web": {
       "quantity": 1,
