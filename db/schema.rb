@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_03_161022) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_04_084550) do
   create_table "channels", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -36,6 +36,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_03_161022) do
     t.integer "upvote_count", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "parent_id"
+    t.index ["parent_id"], name: "index_comments_on_parent_id"
     t.index ["post_id"], name: "index_comments_on_post_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
@@ -107,6 +109,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_03_161022) do
   add_foreign_key "channels", "courses"
   add_foreign_key "comment_upvotes", "comments"
   add_foreign_key "comment_upvotes", "users"
+  add_foreign_key "comments", "comments", column: "parent_id"
   add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
   add_foreign_key "course_enrollments", "courses"

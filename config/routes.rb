@@ -17,6 +17,9 @@ Rails.application.routes.draw do
   get "profile/edit", to: "profiles#edit", as: :edit_profile
   patch "profile", to: "profiles#update"
 
+  # Rewards
+  get "reward", to: "rewards#show", as: :reward
+
   # Courses
   resources :courses do
     member do
@@ -30,12 +33,20 @@ Rails.application.routes.draw do
   post "channels/:channel_id/posts", to: "posts#create", as: :channel_posts
 
   # Posts routes (standalone for edit/update/destroy/upvote)
-  resources :posts, only: [ :edit, :update, :destroy ] do
+  resources :posts, only: [ :show, :edit, :update, :destroy ] do
     member do
       post :upvote
       delete :upvote, action: :remove_upvote
     end
+
+    resources :comments, only: [ :create, :edit, :update, :destroy ] do
+      member do
+        post :upvote
+        delete :upvote, action: :remove_upvote
+      end
+    end
   end
+
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

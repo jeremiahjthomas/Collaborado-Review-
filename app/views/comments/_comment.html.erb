@@ -1,0 +1,66 @@
+<div class="cmt-container">
+  <!-- Comment Header -->
+  <div class="cmt-header">
+    <p class="cmt-author"><%= comment.user.first_name %> <%= comment.user.last_name %></p>
+
+    <div class="inline-post-header">
+    <div class="vote-controls">
+  <% user_upvoted = current_user && comment.comment_upvotes.exists?(user_id: current_user.id) %>
+
+  <% unless comment.post.resolved? %>
+  <!-- Upvote -->
+  <%= button_to upvote_post_comment_path(comment.post, comment), method: :post, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+    ▲
+  <% end %>
+
+  <span class="cmt-vote-count"><%= comment.upvote_count %></span>
+
+  <!-- Remove Upvote -->
+  <%= button_to upvote_post_comment_path(comment.post, comment), method: :delete, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+    ▼
+  <% end %>
+  <% else %>
+   <span class="cmt-vote-count"><%= comment.upvote_count %> upvotes</span>
+  <% end %>
+</div>
+
+      
+
+  </div>
+  </div>
+
+  <!-- Comment Body -->
+  <p class="cmt-body"><%= comment.content %></p>
+
+  <!-- Reply Form Toggle -->
+  <% unless comment.post.resolved? %>
+    <details>
+      <summary class="cmt-reply-toggle">Reply</summary>
+      <div id="reply-to-<%= comment.id %>" class="cmt-reply-form">
+        <%= render "comments/form", post: comment.post, parent_id: comment.id, comment: Comment.new %>
+      </div>
+    </details>
+  <% end %>
+
+
+  <!-- Nested Replies -->
+  <% if comment.replies.any? %>
+    <details class="cmt-replies" open>
+      <summary class="cmt-replies-summary">
+        <%= pluralize(comment.replies.count, "reply") %>
+      </summary>
+      <div class="cmt-replies-list">
+        <% comment.replies.order(upvote_count: :desc).each do |reply| %>
+          <%= render "comments/comment", comment: reply %>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
+
+  <% if current_user && current_user.id == comment.user_id %>
+        <div class="inline-post-actions action-buttons">
+          <%= link_to "Edit", edit_post_comment_path(comment.post, comment), class: "action-btn" %>
+          <%= button_to "Delete", post_comment_path(comment.post, comment), method: :delete, class: "action-btn delete", form: { data: { turbo_confirm: "Delete this comment?" } } %>
+        </div>
+      <% end %>
+</div>
