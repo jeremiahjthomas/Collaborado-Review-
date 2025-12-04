@@ -20,17 +20,24 @@
     }
   ],
   "env": {
+    "RAILS_ENV": {
+      "description": "Rails environment",
+      "value": "test",
+      "required": true
+    },
     "RAILS_MASTER_KEY": {
       "description": "Rails master key for encrypted credentials. Set this in Heroku Pipeline settings.",
       "required": true
     },
     "GOOGLE_CLIENT_ID": {
-      "description": "Google OAuth client ID for authentication (restricted to @tamu.edu domain)",
-      "required": true
+      "description": "Google OAuth client ID for authentication",
+      "value": "test_client_id",
+      "required": false
     },
     "GOOGLE_CLIENT_SECRET": {
       "description": "Google OAuth client secret for authentication",
-      "required": true
+      "value": "test_client_secret",
+      "required": false
     },
     "RAILS_SERVE_STATIC_FILES": {
       "description": "Enable serving static files in production",
@@ -44,12 +51,13 @@
     }
   },
   "environments": {
-    "review": {
+    "test": {
       "addons": [
         "heroku-postgresql"
       ],
       "scripts": {
-        "postdeploy": "bundle exec rails db:migrate"
+        "test-setup": "bundle exec rails db:create db:schema:load --trace",
+        "test": "bundle exec rake spec && bundle exec cucumber"
       }
     }
   },
