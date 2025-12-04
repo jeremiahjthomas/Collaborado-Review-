@@ -56,7 +56,7 @@
         "heroku-postgresql"
       ],
       "scripts": {
-        "test-setup": "bundle exec rails db:drop db:create db:schema:load --trace",
+        "test-setup": "bundle exec rails db:reset --trace",
         "test": "bundle exec rake spec && bundle exec cucumber"
       }
     }
