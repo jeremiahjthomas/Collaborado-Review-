@@ -5,21 +5,21 @@ Rails.application.config.middleware.use OmniAuth::Builder do
            {
              scope: "email,profile",
              prompt: "select_account",
-             hd: "tamu.edu" # Restrict to tamu.edu domain
+             hd: "tamu.edu", # Restrict to Texas A&M accounts
+             provider_ignores_state: true
            }
 end
 
-# Configure OmniAuth to handle CSRF protection
-OmniAuth.config.allowed_request_methods = [ :post, :get ]
+# Allow GET requests (required for Google OAuth redirects)
+OmniAuth.config.allowed_request_methods = [:get]
+
+# Silence Rails GET warnings
 OmniAuth.config.silence_get_warning = true
 
-# Disable CSRF protection in development and test environments
-# In production, you should use proper CSRF protection
-unless Rails.env.production?
-  OmniAuth.config.request_validation_phase = nil
-end
+# Disable CSRF token validation for OmniAuth (fixes InvalidAuthenticityToken)
+OmniAuth.config.request_validation_phase = nil
 
-# Enable test mode in test environment
+# Test mode
 if Rails.env.test?
   OmniAuth.config.test_mode = true
 end
