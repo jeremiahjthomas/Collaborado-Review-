@@ -12,6 +12,7 @@ test:
   adapter: <%= ENV['DATABASE_URL'] ? 'postgresql' : 'sqlite3' %>
   database: <%= ENV['DATABASE_URL'] ? nil : 'storage/test.sqlite3' %>
   url: <%= ENV['DATABASE_URL'] %>
+  schema_search_path: public
 
 production:
   # Use Heroku's DATABASE_URL for all roles. Define role-based configs so
