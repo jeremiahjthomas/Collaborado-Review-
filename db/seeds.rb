@@ -2,13 +2,24 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 #
-# Create a default user for course creation
-creator = User.find_or_create_by!(email: 'professor@tamu.edu') do |user|
-  user.netid = 'prof1'
-  user.first_name = 'Test'
-  user.last_name = 'Professor'
-  user.role = 'professor'
+# Create specific users for the project group
+users_data = [
+  { email: 'bvsnithin412@tamu.edu', netid: 'bvsnithin412', first: 'Nithin', last: 'BVS' },
+  { email: 'htumu@tamu.edu', netid: 'htumu', first: 'Hasitha', last: 'Tumu' },
+  { email: 'katelyn.brown@tamu.edu', netid: 'katelyn.brown', first: 'Katelyn', last: 'Brown' },
+  { email: 'mihirsanjay@tamu.edu', netid: 'mihirsanjay', first: 'Mihir', last: 'Sanjay' }
+]
+
+users_data.each do |u|
+  User.find_or_create_by!(email: u[:email]) do |user|
+    user.netid = u[:netid]
+    user.first_name = u[:first]
+    user.last_name = u[:last]
+    user.role = 'professor'
+  end
 end
+
+creator = User.find_by!(email: 'bvsnithin412@tamu.edu')
 
 courses = [
   # --- CSCE Graduate Courses ---
@@ -1505,19 +1516,19 @@ courses = [
   },
   {
     name: "Introduction to Psychology",
-    crn: "PSYC107",
+    crn: "PBSI107",
     description: "Overview of the scientific study of behavior and mental processes.",
     created_by: creator.id
   },
   {
     name: "Psychology of Women",
-    crn: "PSYC300",
+    crn: "PBSI300",
     description: "Examination of psychological theories and research regarding women's experiences and development.",
     created_by: creator.id
   },
   {
     name: "Developmental Psychology",
-    crn: "PSYC307",
+    crn: "PBSI307",
     description: "Study of human development across the lifespan, focusing on cognitive and social changes.",
     created_by: creator.id
   },
