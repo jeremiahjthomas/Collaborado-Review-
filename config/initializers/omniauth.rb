@@ -11,7 +11,7 @@ Rails.application.config.middleware.use OmniAuth::Builder do
 end
 
 # Allow GET requests (required for Google OAuth redirects)
-OmniAuth.config.allowed_request_methods = [:get]
+OmniAuth.config.allowed_request_methods = [ :get ]
 
 # Silence Rails GET warnings
 OmniAuth.config.silence_get_warning = true
