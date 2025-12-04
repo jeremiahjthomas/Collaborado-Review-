@@ -44,19 +44,6 @@
     }
   },
   "environments": {
-    "test": {
-      "addons": [
-        "heroku-postgresql:in-dyno"
-      ],
-      "env": {
-        "RAILS_ENV": { "value": "test" },
-        "DISABLE_DATABASE_ENVIRONMENT_CHECK": { "value": "1" }
-      },
-      "scripts": {
-        "test-setup": "bundle exec rails db:create db:schema:load --trace",
-        "test": "bundle exec rake spec && bundle exec cucumber"
-      }
-    },
     "review": {
       "addons": [
         "heroku-postgresql"
