@@ -1625,7 +1625,7 @@ Course::DEPARTMENTS.each do |dept_code, dept_name|
   ].each do |level|
     crn = "#{dept_code}#{level[:code]}"
     name = "#{level[:title_prefix]} #{dept_name}"
-    
+
     Course.find_or_create_by!(crn: crn) do |course|
       course.name = name
       course.description = "#{level[:desc_prefix]} #{dept_name}. Designed to provide students with a comprehensive understanding of the field."
