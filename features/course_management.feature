@@ -19,7 +19,7 @@ Feature: Course management
 
   Scenario: Professor edits an existing course
     Given I am signed in as a "professor"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And I am on the course page for "Intro to Testing"
     When I follow "Edit Course"
     And I fill in "Name" with "Advanced Testing"
@@ -29,7 +29,7 @@ Feature: Course management
 
   Scenario: Professor deletes a course
     Given I am signed in as a "professor"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And I am on the course page for "Intro to Testing"
     When I press "Delete Course"
     Then I should see "Course was successfully deleted"
@@ -37,7 +37,7 @@ Feature: Course management
 
   Scenario: Student cannot access course creation or editing
     Given I am signed in as a "student"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     When I visit the course creation page
     Then I should see "Access Denied"
     And I should be on the dashboard page
@@ -46,10 +46,10 @@ Feature: Course management
 
   Scenario: Student can view course details but not see management options
     Given I am signed in as a "student"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     When I am on the course page for "Intro to Testing"
     Then I should see "Intro to Testing"
-    And I should see "CSCE606"
+    And I should see "CSCE 606"
     And I should not see "Edit Course"
     And I should not see "Delete Course"
     When I am on the dashboard page
@@ -57,10 +57,10 @@ Feature: Course management
 
   Scenario: TA can view course details but not see management options
     Given I am signed in as a "ta"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     When I am on the course page for "Intro to Testing"
     Then I should see "Intro to Testing"
-    And I should see "CSCE606"
+    And I should see "CSCE 606"
     And I should not see "Edit Course"
     And I should not see "Delete Course"
     When I am on the dashboard page
@@ -68,7 +68,7 @@ Feature: Course management
 
   Scenario: All users can access courses list via My Courses button
     Given I am signed in as a "student"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     When I am on the dashboard page
     And I follow "View All Courses"
     Then I should see "All Courses"
@@ -77,7 +77,7 @@ Feature: Course management
 
   Scenario: Professor can see course management options on courses index
     Given I am signed in as a "professor"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     When I am on the dashboard page
     And I follow "View All Courses"
     Then I should see "All Courses"
@@ -87,7 +87,7 @@ Feature: Course management
   @channel_search
   Scenario: User can search for channels by name
     Given I am signed in as a "professor"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
     When I am on the course page for "Intro to Testing"
     Then I should see a search box for channels
@@ -98,7 +98,7 @@ Feature: Course management
 
   Scenario: User can search for channels by description
     Given I am signed in as a "professor"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And the course has a channel named "Help Desk" with description "Get help with assignments"
     And the course has a channel named "Announcements" with description "Important course updates"
     When I am on the course page for "Intro to Testing"
@@ -108,7 +108,7 @@ Feature: Course management
 
   Scenario: Empty search shows all channels
     Given I am signed in as a "student"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
     When I am on the course page for "Intro to Testing"
     And I search for "" in the channels search
@@ -118,7 +118,7 @@ Feature: Course management
 
   Scenario: No channels match search criteria
     Given I am signed in as a "student"
-    And a course exists with name "Intro to Testing" and CRN "CSCE606"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
     When I am on the course page for "Intro to Testing"
     And I search for "Nonexistent" in the channels search
