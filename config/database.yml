@@ -11,7 +11,7 @@ test:
   <<: *default
   adapter: sqlite3
   database: storage/test.sqlite3
-
+  url: null
 production:
   # Use Heroku's DATABASE_URL for all roles. Define role-based configs so
   # Rails and gems that call `connects_to` (solid_queue, Action Cable, etc.)
