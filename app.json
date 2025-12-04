@@ -20,11 +20,6 @@
     }
   ],
   "env": {
-    "RAILS_ENV": {
-      "description": "Rails environment",
-      "value": "test",
-      "required": true
-    },
     "RAILS_MASTER_KEY": {
       "description": "Rails master key for encrypted credentials. Set this on staging/production apps; not required for CI.",
       "required": false
