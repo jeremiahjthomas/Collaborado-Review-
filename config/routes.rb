@@ -17,6 +17,11 @@ Rails.application.routes.draw do
   get "profile/edit", to: "profiles#edit", as: :edit_profile
   patch "profile", to: "profiles#update"
 
+  # Admin routes
+  namespace :admin do
+    resources :users, only: [ :index, :edit, :update ]
+  end
+
   # Courses
   resources :courses do
     member do

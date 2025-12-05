@@ -12,7 +12,24 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: true
   validates :first_name, presence: true
   validates :last_name, presence: true
-  validates :role, inclusion: { in: %w[student ta professor], allow_nil: true }
+  validates :role, inclusion: { in: %w[student ta professor admin], allow_nil: true }
+
+  # Role check methods
+  def admin?
+    role == "admin"
+  end
+
+  def professor?
+    role == "professor"
+  end
+
+  def ta?
+    role == "ta"
+  end
+
+  def student?
+    role == "student"
+  end
 
   # Create or find user from Google OAuth
   def self.from_google(auth_hash)
