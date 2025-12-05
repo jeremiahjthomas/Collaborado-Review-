@@ -8,4 +8,5 @@ class Comment < ApplicationRecord
 
 
   has_many :comment_upvotes, dependent: :destroy
+  validates :content, presence: true
 end
