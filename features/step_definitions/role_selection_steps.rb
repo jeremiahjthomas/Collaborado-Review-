@@ -90,8 +90,7 @@ end
 Then(/^I should be on the role selection page$/) do
   # When rendering after a failed form submission, we stay on the update_role URL
   # but the content should show the role selection page
-  expect(page).to have_content("Professor")
-  expect(page).to have_content("Teaching Assistant")
+  expect(page).to have_content("Moderator")
   expect(page).to have_content("Student")
   # Accept either the dedicated select-role submit or the profile save
   if page.has_button?("Continue") || page.has_button?("Continue", disabled: true)

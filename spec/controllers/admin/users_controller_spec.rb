@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe Admin::UsersController, type: :controller do
   let(:admin_user) { create(:user, role: 'admin') }
   let(:regular_user) { create(:user, role: 'student') }
-  let(:professor_user) { create(:user, role: 'professor') }
-  let(:ta_user) { create(:user, role: 'ta') }
+  let(:moderator_user) { create(:user, role: 'moderator') }
+  let(:another_admin) { create(:user, role: 'admin') }
   let(:user_without_role) { create(:user, role: nil) }
 
   describe 'GET #index' do
@@ -29,18 +29,18 @@ RSpec.describe Admin::UsersController, type: :controller do
       context 'with role filter' do
         before do
           regular_user
-          professor_user
+          moderator_user
         end
 
         it 'filters users by student role' do
           get :index, params: { role: 'student' }
           expect(assigns(:users)).to include(regular_user)
-          expect(assigns(:users)).not_to include(professor_user)
+          expect(assigns(:users)).not_to include(moderator_user)
         end
 
-        it 'filters users by professor role' do
-          get :index, params: { role: 'professor' }
-          expect(assigns(:users)).to include(professor_user)
+        it 'filters users by moderator role' do
+          get :index, params: { role: 'moderator' }
+          expect(assigns(:users)).to include(moderator_user)
           expect(assigns(:users)).not_to include(regular_user)
         end
 
@@ -123,7 +123,7 @@ RSpec.describe Admin::UsersController, type: :controller do
       before { session[:user_id] = regular_user.id }
 
       it 'redirects to dashboard with alert' do
-        get :edit, params: { id: professor_user.id }
+        get :edit, params: { id: moderator_user.id }
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:alert]).to eq('You are not authorized to access this page.')
       end
@@ -142,12 +142,12 @@ RSpec.describe Admin::UsersController, type: :controller do
       before { session[:user_id] = admin_user.id }
 
       it 'updates the user role' do
-        patch :update, params: { id: regular_user.id, user: { role: 'professor' } }
-        expect(regular_user.reload.role).to eq('professor')
+        patch :update, params: { id: regular_user.id, user: { role: 'moderator' } }
+        expect(regular_user.reload.role).to eq('moderator')
       end
 
       it 'redirects to admin users path with notice' do
-        patch :update, params: { id: regular_user.id, user: { role: 'ta' } }
+        patch :update, params: { id: regular_user.id, user: { role: 'moderator' } }
         expect(response).to redirect_to(admin_users_path)
         expect(flash[:notice]).to eq('User role updated successfully.')
       end
@@ -158,8 +158,8 @@ RSpec.describe Admin::UsersController, type: :controller do
       end
 
       it 'can update user to student role' do
-        patch :update, params: { id: professor_user.id, user: { role: 'student' } }
-        expect(professor_user.reload.role).to eq('student')
+        patch :update, params: { id: moderator_user.id, user: { role: 'student' } }
+        expect(moderator_user.reload.role).to eq('student')
       end
 
       context 'with invalid role' do
@@ -180,20 +180,20 @@ RSpec.describe Admin::UsersController, type: :controller do
       before { session[:user_id] = regular_user.id }
 
       it 'redirects to dashboard with alert' do
-        patch :update, params: { id: professor_user.id, user: { role: 'student' } }
+        patch :update, params: { id: moderator_user.id, user: { role: 'student' } }
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:alert]).to eq('You are not authorized to access this page.')
       end
 
       it 'does not update the user role' do
-        patch :update, params: { id: professor_user.id, user: { role: 'student' } }
-        expect(professor_user.reload.role).to eq('professor')
+        patch :update, params: { id: moderator_user.id, user: { role: 'student' } }
+        expect(moderator_user.reload.role).to eq('moderator')
       end
     end
 
     context 'when not logged in' do
       it 'redirects to root path' do
-        patch :update, params: { id: regular_user.id, user: { role: 'professor' } }
+        patch :update, params: { id: regular_user.id, user: { role: 'moderator' } }
         expect(response).to redirect_to(root_path)
       end
     end

@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-  VALID_ROLES = %w[student ta professor admin].freeze
+  VALID_ROLES = %w[student moderator admin].freeze
 
   has_many :course_enrollments, dependent: :destroy
   has_many :courses, through: :course_enrollments
@@ -21,12 +21,8 @@ class User < ApplicationRecord
     role == "admin"
   end
 
-  def professor?
-    role == "professor"
-  end
-
-  def ta?
-    role == "ta"
+  def moderator?
+    role == "moderator"
   end
 
   def student?

@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe "Courses Index", type: :request do
   let(:user) { FactoryBot.create(:user, role: 'student') }
-  let(:professor) { FactoryBot.create(:user, role: 'professor') }
+  let(:admin) { FactoryBot.create(:user, role: 'admin') }
 
   before do
     allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(user)

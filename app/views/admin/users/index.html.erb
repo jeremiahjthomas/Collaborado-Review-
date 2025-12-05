@@ -31,8 +31,7 @@
                 options_for_select([
                   ['All Roles', ''],
                   ['Admin', 'admin'],
-                  ['Professor', 'professor'],
-                  ['TA', 'ta'],
+                  ['Moderator', 'moderator'],
                   ['Student', 'student'],
                   ['Not Set', 'none']
                 ], params[:role]), 
@@ -76,7 +75,7 @@
             <div class="user-card-actions">
               <% if user.role.present? %>
                 <span class="role-badge role-<%= user.role %>">
-                  <%= user.role == 'ta' ? 'TA' : user.role.capitalize %>
+                  <%= user.role.capitalize %>
                 </span>
               <% else %>
                 <span class="role-badge role-none">Not Set</span>

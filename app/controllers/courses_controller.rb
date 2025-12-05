@@ -1,6 +1,6 @@
 class CoursesController < ApplicationController
   before_action :require_login
-  before_action :require_professor, only: [ :new, :create, :edit, :update, :destroy ]
+  before_action :require_admin, only: [ :new, :create, :edit, :update, :destroy ]
   before_action :set_course, only: [ :show, :edit, :update, :destroy, :join, :leave ]
 
   def index
@@ -69,7 +69,7 @@ class CoursesController < ApplicationController
   end
 
   def join
-    if current_user.role == "student"
+    if current_user.student?
       enrollment = CourseEnrollment.find_by(user: current_user, course: @course)
 
       if enrollment
@@ -79,7 +79,7 @@ class CoursesController < ApplicationController
         flash[:notice] = "Successfully joined #{@course.name}."
       end
     else
-      role_display = current_user.role == "ta" ? "TAs" : "#{current_user.role.capitalize}s"
+      role_display = current_user.moderator? ? "Moderators" : "Admins"
       flash[:alert] = "#{role_display} don't need to join courses."
     end
 
@@ -109,8 +109,8 @@ class CoursesController < ApplicationController
     params.require(:course).permit(:name, :department, :course_code, :instructor, :description, :crn)
   end
 
-  def require_professor
-    unless current_user&.role == "professor"
+  def require_admin
+    unless current_user&.admin?
       flash[:alert] = "Access Denied"
       redirect_to dashboard_path
     end

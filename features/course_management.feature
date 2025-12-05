@@ -1,11 +1,11 @@
 Feature: Course management
-  As a professor
+  As an admin
   I want to create, edit, and delete courses
-  So that I can manage the courses I teach
+  So that I can manage the courses in the platform
 
   @course_crud
-  Scenario: Professor creates a new course
-    Given I am signed in as a "professor"
+  Scenario: Admin creates a new course
+    Given I am signed in as a "admin"
     And I am on the dashboard page
     When I follow "New Course"
     And I fill in "Name" with "Intro to Testing"
@@ -17,8 +17,8 @@ Feature: Course management
     Then I should see "Course was successfully created"
     And I should see "Intro to Testing" within the courses list
 
-  Scenario: Professor edits an existing course
-    Given I am signed in as a "professor"
+  Scenario: Admin edits an existing course
+    Given I am signed in as a "admin"
     And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And I am on the course page for "Intro to Testing"
     When I follow "Edit Course"
@@ -27,8 +27,8 @@ Feature: Course management
     Then I should see "Course was successfully updated"
     And I should see "Advanced Testing"
 
-  Scenario: Professor deletes a course
-    Given I am signed in as a "professor"
+  Scenario: Admin deletes a course
+    Given I am signed in as a "admin"
     And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And I am on the course page for "Intro to Testing"
     When I press "Delete Course"
@@ -55,8 +55,8 @@ Feature: Course management
     When I am on the dashboard page
     Then I should not see "New Course"
 
-  Scenario: TA can view course details but not see management options
-    Given I am signed in as a "ta"
+  Scenario: Moderator can view course details but not see management options
+    Given I am signed in as a "moderator"
     And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     When I am on the course page for "Intro to Testing"
     Then I should see "Intro to Testing"
@@ -75,8 +75,8 @@ Feature: Course management
     And I should see "Intro to Testing"
     And I should not see "New Course"
 
-  Scenario: Professor can see course management options on courses index
-    Given I am signed in as a "professor"
+  Scenario: Admin can see course management options on courses index
+    Given I am signed in as a "admin"
     And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     When I am on the dashboard page
     And I follow "View All Courses"
@@ -86,7 +86,7 @@ Feature: Course management
 
   @channel_search
   Scenario: User can search for channels by name
-    Given I am signed in as a "professor"
+    Given I am signed in as a "admin"
     And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And the course has channels named "General Discussion", "Homework Help", and "Project Ideas"
     When I am on the course page for "Intro to Testing"
@@ -97,7 +97,7 @@ Feature: Course management
     And I should not see the channel "Project Ideas"
 
   Scenario: User can search for channels by description
-    Given I am signed in as a "professor"
+    Given I am signed in as a "admin"
     And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
     And the course has a channel named "Help Desk" with description "Get help with assignments"
     And the course has a channel named "Announcements" with description "Important course updates"
@@ -128,8 +128,8 @@ Feature: Course management
     And I should not see the channel "Project Ideas"
 
   @course_fields
-  Scenario: Professor creates a course with department and course code fields
-    Given I am signed in as a "professor"
+  Scenario: Admin creates a course with department and course code fields
+    Given I am signed in as a "admin"
     And I am on the dashboard page
     When I follow "New Course"
     Then I should see a "Department" dropdown field
@@ -145,8 +145,8 @@ Feature: Course management
     And I should see "CSCE 606"
     And I should see "Dr. Jane Smith"
 
-  Scenario: Professor edits course department and instructor
-    Given I am signed in as a "professor"
+  Scenario: Admin edits course department and instructor
+    Given I am signed in as a "admin"
     And a course exists with department "CSCE", course code "606", and name "Software Engineering"
     And I am on the course page for "Software Engineering"
     When I follow "Edit Course"
@@ -161,7 +161,7 @@ Feature: Course management
     And I should see "Dr. Bob Johnson"
 
   Scenario: Course code validation
-    Given I am signed in as a "professor"
+    Given I am signed in as a "admin"
     And I am on the dashboard page
     When I follow "New Course"
     And I select "CSCE - Computer Sci & Engr" from "Department"
@@ -171,7 +171,7 @@ Feature: Course management
     Then I should see "Course code can't be blank"
 
   Scenario: Department selection validation
-    Given I am signed in as a "professor"
+    Given I am signed in as a "admin"
     And I am on the dashboard page
     When I follow "New Course"
     And I fill in "Course Code" with "606"

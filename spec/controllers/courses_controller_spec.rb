@@ -8,8 +8,8 @@ RSpec.describe CoursesController, type: :controller do
   end
 
   describe 'authorization based on role' do
-    context 'when user is a professor' do
-      before { user.update!(role: 'professor') }
+    context 'when user is an admin' do
+      before { user.update!(role: 'admin') }
 
       it 'allows access to new course action' do
         get :new
@@ -45,11 +45,11 @@ RSpec.describe CoursesController, type: :controller do
       end
     end
 
-    context 'when professor changes role to student' do
-      before { user.update!(role: 'professor') }
+    context 'when admin changes role to student' do
+      before { user.update!(role: 'admin') }
 
       it 'loses course creation access after role change' do
-        # Verify professor can access
+        # Verify admin can access
         get :new
         expect(response).to be_successful
 
@@ -63,7 +63,7 @@ RSpec.describe CoursesController, type: :controller do
       end
     end
 
-    context 'when student changes role to professor' do
+    context 'when student changes role to admin' do
       before { user.update!(role: 'student') }
 
       it 'gains course creation access after role change' do
@@ -72,10 +72,10 @@ RSpec.describe CoursesController, type: :controller do
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:alert]).to eq('Access Denied')
 
-        # Change role to professor
-        user.update!(role: 'professor')
+        # Change role to admin
+        user.update!(role: 'admin')
 
-        # Verify professor can access
+        # Verify admin can access
         get :new
         expect(response).to be_successful
       end
@@ -88,7 +88,7 @@ RSpec.describe CoursesController, type: :controller do
     let!(:channel2) { create(:channel, name: 'Homework Help', description: 'Get help with assignments', course: course) }
     let!(:channel3) { create(:channel, name: 'Project Ideas', description: 'Brainstorm project concepts', course: course) }
 
-    before { user.update!(role: 'professor') }
+    before { user.update!(role: 'admin') }
 
     context 'without search parameter' do
       it 'shows all channels including default' do
@@ -151,7 +151,7 @@ RSpec.describe CoursesController, type: :controller do
   end
 
   describe 'Course CRUD with new fields' do
-    before { user.update!(role: 'professor') }
+    before { user.update!(role: 'admin') }
 
     describe 'GET #new' do
       it 'assigns a new course with default values' do

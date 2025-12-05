@@ -41,8 +41,7 @@
             <%= f.select :role,
                 options_for_select([
                   ["Student", "student"],
-                  ["Teaching Assistant", "ta"],
-                  ["Professor", "professor"],
+                  ["Moderator", "moderator"],
                   ["Admin", "admin"]
                 ], @user.role),
                 { include_blank: "Select a role" },

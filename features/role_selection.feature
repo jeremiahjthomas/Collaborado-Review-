@@ -6,21 +6,13 @@ Feature: Role selection
   Background:
     Given I am a new user who just signed in via Google OAuth
 
-  Scenario: New user selects professor role
+  Scenario: New user selects Moderator role
     Given I am on the role selection page
-    When I select "Professor" as my role
+    When I select "Moderator" as my role
     And I press "Continue"
     Then I should see "Role saved successfully."
     And I should be on the dashboard page
-    And my role should be "professor"
-
-  Scenario: New user selects TA role
-    Given I am on the role selection page
-    When I select "Teaching Assistant" as my role
-    And I press "Continue"
-    Then I should see "Role saved successfully."
-    And I should be on the dashboard page
-    And my role should be "ta"
+    And my role should be "moderator"
 
   Scenario: New user selects student role
     Given I am on the role selection page
@@ -31,7 +23,7 @@ Feature: Role selection
     And my role should be "student"
 
   Scenario: User with existing role visiting role selection goes to dashboard
-    Given I am signed in as a "professor"
+    Given I am signed in as a "admin"
     When I visit the role selection page
     Then I should be on the dashboard page
 
@@ -51,39 +43,37 @@ Feature: Role selection
     When I am on the dashboard page
     And I follow "Profile"
     Then I should see "Edit Profile"
-    When I select "Professor" as my role
+    When I select "Moderator" as my role
     And I press "Save Profile"
     Then I should see "Profile updated successfully"
     And I should be on the dashboard page
     And my role should be "student"
 
   Scenario: User role remains unchanged when editing Profile
-    Given I am signed in as a "ta"
+    Given I am signed in as a "moderator"
     When I visit the profile edit page
     Then I should see "Edit Profile"
     When I select "Student" as my role
     And I press "Save Profile"
     Then I should see "Profile updated successfully"
-    And my role should be "ta"
+    And my role should be "moderator"
 
-  Scenario: Professor cannot change to student via Profile
-    Given I am signed in as a "professor"
+  Scenario: Moderator cannot change to student via Profile
+    Given I am signed in as a "moderator"
     When I am on the dashboard page
     And I follow "Profile"
     Then I should see "Edit Profile"
     When I select "Student" as my role
     And I press "Save Profile"
     Then I should see "Profile updated successfully"
-    And my role should be "professor"
-    When I am on the dashboard page
-    Then I should see "Add Course"
+    And my role should be "moderator"
 
-  Scenario: Student cannot change to professor via Profile
+  Scenario: Student cannot change to Moderator via Profile
     Given I am signed in as a "student"
     When I am on the dashboard page
     And I follow "Profile"
     Then I should see "Edit Profile"
-    When I select "Professor" as my role
+    When I select "Moderator" as my role
     And I press "Save Profile"
     Then I should see "Profile updated successfully"
     And my role should be "student"

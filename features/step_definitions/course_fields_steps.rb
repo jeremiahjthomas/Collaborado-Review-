@@ -17,7 +17,7 @@ When('I select {string} from {string}') do |option, field|
 end
 
 Given('a course exists with department {string}, course code {string}, and name {string}') do |department, course_code, name|
-  creator = FactoryBot.create(:user, role: "professor")
+  creator = FactoryBot.create(:user, role: "admin")
   @course = FactoryBot.create(:course,
     department: department,
     course_code: course_code,

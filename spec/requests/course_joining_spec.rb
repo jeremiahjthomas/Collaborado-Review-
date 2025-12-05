@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.describe "Course Joining", type: :request do
   let(:student) { FactoryBot.create(:user, role: 'student') }
-  let(:professor) { FactoryBot.create(:user, role: 'professor') }
-  let(:ta) { FactoryBot.create(:user, role: 'ta') }
+  let(:admin) { FactoryBot.create(:user, role: 'admin') }
+  let(:moderator) { FactoryBot.create(:user, role: 'moderator') }
   let(:course) { FactoryBot.create(:course, name: "Software Engineering", department: "CSCE", course_code: "606") }
 
   before do
@@ -47,35 +47,35 @@ RSpec.describe "Course Joining", type: :request do
       end
     end
 
-    context "when user is a professor" do
+    context "when user is an admin" do
       before do
-        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(professor)
+        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(admin)
       end
 
-      it "does not create enrollment for professors" do
+      it "does not create enrollment for admins" do
         expect {
           post join_course_path(course)
         }.not_to change(CourseEnrollment, :count)
 
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
-        expect(response.body).to include("Professors don&#39;t need to join courses")
+        expect(response.body).to include("Admins don&#39;t need to join courses")
       end
     end
 
-    context "when user is a TA" do
+    context "when user is a Moderator" do
       before do
-        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(ta)
+        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(moderator)
       end
 
-      it "does not create enrollment for TAs" do
+      it "does not create enrollment for Moderators" do
         expect {
           post join_course_path(course)
         }.not_to change(CourseEnrollment, :count)
 
         expect(response).to redirect_to(course_path(course))
         follow_redirect!
-        expect(response.body).to include("TAs don&#39;t need to join courses")
+        expect(response.body).to include("Moderators don&#39;t need to join courses")
       end
     end
   end
@@ -151,9 +151,9 @@ RSpec.describe "Course Joining", type: :request do
       end
     end
 
-    context "when user is professor" do
+    context "when user is admin" do
       before do
-        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(professor)
+        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(admin)
       end
 
       it "shows management options without join/leave buttons" do
@@ -166,9 +166,9 @@ RSpec.describe "Course Joining", type: :request do
       end
     end
 
-    context "when user is TA" do
+    context "when user is Moderator" do
       before do
-        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(ta)
+        allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(moderator)
       end
 
       it "shows interaction options without management or join/leave buttons" do
