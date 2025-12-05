@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  VALID_ROLES = %w[student ta professor admin].freeze
+
   has_many :course_enrollments, dependent: :destroy
   has_many :courses, through: :course_enrollments
 
@@ -12,7 +14,7 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: true
   validates :first_name, presence: true
   validates :last_name, presence: true
-  validates :role, inclusion: { in: %w[student ta professor admin], allow_nil: true }
+  validates :role, inclusion: { in: VALID_ROLES, allow_nil: true }
 
   # Role check methods
   def admin?

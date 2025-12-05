@@ -32,7 +32,10 @@ module Admin
     end
 
     def update
-      if @user.update(user_params)
+      permitted_params = user_params
+      if @user.errors.any?
+        render :edit, status: :unprocessable_entity
+      elsif @user.update(permitted_params)
         redirect_to admin_users_path, notice: "User role updated successfully."
       else
         render :edit, status: :unprocessable_entity
@@ -46,7 +49,16 @@ module Admin
     end
 
     def user_params
-      params.require(:user).permit(:role)
+      # Only allow specific valid roles to be set
+      # This is intentionally permitted for admin users only (protected by require_admin)
+      permitted = params.require(:user).permit(:role)
+      role = permitted[:role]
+      if role.present? && !User::VALID_ROLES.include?(role)
+        # Add error to user and return empty params to trigger validation failure
+        @user.errors.add(:role, "is not a valid role")
+        return {}
+      end
+      permitted
     end
 
     def require_admin
