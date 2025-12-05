@@ -1,612 +1,446 @@
 # Technical Documentation
 
+> This document explains the architecture, integrations, and operational details of the **Collaborado** course discussion platform so developers can work productively and deploy safely.
+
+---
+
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Prerequisites](#prerequisites)
-3. [Local Development Setup](#local-development-setup)
-4. [Database Configuration](#database-configuration)
-5. [Google OAuth Setup](#google-oauth-setup)
-6. [Running the Application](#running-the-application)
-7. [Testing](#testing)
-8. [Code Quality & Security](#code-quality--security)
-9. [Deployment](#deployment)
-10. [Architecture Reference](#architecture-reference)
-11. [API & Routes Reference](#api--routes-reference)
-12. [Troubleshooting](#troubleshooting)
+- [Getting Started](#getting-started)
+- [Stack and Architecture](#stack-and-architecture)
+- [Domain Model Overview](#domain-model-overview)
+- [API Documentation / Routing](#api-documentation--routing)
+- [Authentication and Authorization](#authentication-and-authorization)
+- [Environments and Configuration](#environments-and-configuration)
+- [Known Validations and Constraints](#known-validations-and-constraints)
+- [Deployment Notes (Heroku)](#deployment-notes-heroku)
 
 ---
 
-## Overview
+## Getting Started
 
-This is a Ruby on Rails 8.0 application that provides a course discussion platform for TAMU students. The application features:
-
-- **Authentication**: Google OAuth restricted to `@tamu.edu` domain
-- **User Roles**: Student, TA, Professor, and Admin roles
-- **Course Management**: Create, join, and manage courses
-- **Discussion Channels**: Course-specific discussion channels with posts and comments
-- **Upvoting System**: Posts and comments can be upvoted
-
-### Technology Stack
-
-| Component | Technology |
-|-----------|------------|
-| Framework | Ruby on Rails 8.0.4 |
-| Ruby Version | 3.4.5 |
-| Database (Dev/Test) | SQLite3 |
-| Database (Production) | PostgreSQL |
-| Web Server | Puma |
-| Authentication | OmniAuth (Google OAuth 2.0) |
-| Testing | RSpec, Cucumber |
-| Deployment | Heroku |
-
----
-
-## Prerequisites
-
-### Required Software
-
-1. **Ruby 3.4.5**
-   
-   Using rbenv (recommended):
-   ```bash
-   # Install rbenv
-   curl -fsSL https://github.com/rbenv/rbenv-installer/raw/HEAD/bin/rbenv-installer | bash
-   
-   # Add to shell
-   echo 'eval "$(rbenv init -)"' >> ~/.bashrc
-   source ~/.bashrc
-   
-   # Install Ruby
-   rbenv install 3.4.5
-   rbenv global 3.4.5
-   ```
-   
-   Using RVM:
-   ```bash
-   curl -sSL https://get.rvm.io | bash -s stable
-   source ~/.rvm/scripts/rvm
-   rvm install 3.4.5
-   rvm use 3.4.5 --default
-   ```
-
-2. **Bundler**
-   ```bash
-   gem install bundler
-   ```
-
-3. **SQLite3** (Development/Test)
-   ```bash
-   # Ubuntu/Debian
-   sudo apt-get update && sudo apt-get install sqlite3 libsqlite3-dev
-   
-   # macOS
-   brew install sqlite3
-   
-   # Fedora/RHEL
-   sudo dnf install sqlite sqlite-devel
-   ```
-
-   ```
-
-5. **GraphViz** (optional, for generating diagrams)
-   ```bash
-   # Ubuntu/Debian
-   sudo apt-get install graphviz
-   
-   # macOS
-   brew install graphviz
-   ```
-
----
-
-## Local Development Setup
-
-### Step 1: Clone the Repository
+### Cloning the Repository
 
 ```bash
-git clone <repository-url>
+# Clone via HTTPS
+git clone https://github.com/tamu-edu-students/606-project3-group5.git
+
+# Or clone via SSH
+git clone git@github.com:tamu-edu-students/606-project3-group5.git
+
+# Navigate into the project directory
 cd 606-project3-group5
 ```
 
-### Step 2: Install Dependencies
+### Initial Setup
 
 ```bash
+# Install Ruby dependencies
 bundle install
+
+# Set up the database
+bundle exec rails db:create db:migrate
+
+# (Optional) Seed the database with sample data
+bundle exec rails db:seed
 ```
 
-### Step 3: Configure Environment Variables
-
-Create a `.env` file in the project root:
+### Running the Application
 
 ```bash
-touch .env
-```
+# Start the development server
+bin/dev
 
-Add the following configuration:
-
-```env
-# Google OAuth Configuration
-GOOGLE_CLIENT_ID=your_client_id_here
-GOOGLE_CLIENT_SECRET=your_client_secret_here
-
-# Optional: Restrict to specific email domains (default: tamu.edu)
-ALLOWED_EMAIL_DOMAINS=tamu.edu
-
-# Rails Configuration
-RAILS_ENV=development
-```
-
-### Step 4: Setup Database
-
-```bash
-# Create database, run migrations, and seed data
-bundle exec rails db:create db:migrate db:seed
-```
-
-### Step 5: Compile Assets
-
-```bash
-# Compile SCSS assets
-bundle exec rails dartsass:build
-```
-
----
-
-## Database Configuration
-
-### Development & Test (SQLite3)
-
-The application uses SQLite3 for development and testing. Database files are stored in:
-- Development: `storage/development.sqlite3`
-- Test: `storage/test.sqlite3`
-
-### Production (PostgreSQL)
-
-For production deployment, PostgreSQL is used. Configure via environment variable:
-
-```env
-DATABASE_URL=postgres://user:password@host:5432/database_name
-```
-
-### Database Schema
-
-The application has the following main tables:
-
-| Table | Description |
-|-------|-------------|
-| `users` | User accounts with OAuth info and roles |
-| `courses` | Course information (name, CRN, department) |
-| `course_enrollments` | User-course relationships with roles |
-| `channels` | Discussion channels within courses |
-| `posts` | Discussion posts in channels |
-| `comments` | Comments on posts |
-| `post_upvotes` | Post upvote tracking |
-| `comment_upvotes` | Comment upvote tracking |
-
-For a visual representation, see the [Database ERD](#database-diagram).
-
-### Common Database Commands
-
-```bash
-# Reset database (drop, create, migrate, seed)
-bundle exec rails db:reset
-
-# Run pending migrations
-bundle exec rails db:migrate
-
-# Rollback last migration
-bundle exec rails db:rollback
-
-# Create new migration
-bundle exec rails generate migration AddFieldToTable field:type
-
-# Open database console
-bundle exec rails dbconsole
-```
-
----
-
-## Google OAuth Setup
-
-### Step 1: Create Google Cloud Project
-
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select existing one
-3. Enable the **Google+ API** or **People API**
-
-### Step 2: Configure OAuth Consent Screen
-
-1. Navigate to **APIs & Services > OAuth consent screen**
-2. Select **Internal** (for organizational use) or **External**
-3. Fill in required fields:
-   - App name: "TAMU Course Discussion Platform"
-   - User support email: Your email
-   - Developer contact: Your email
-
-### Step 3: Create OAuth Credentials
-
-1. Navigate to **APIs & Services > Credentials**
-2. Click **Create Credentials > OAuth client ID**
-3. Select **Web application**
-4. Add authorized redirect URIs:
-   - Development: `http://localhost:3000/auth/google_oauth2/callback`
-   - Production: `https://your-domain.com/auth/google_oauth2/callback`
-5. Copy the **Client ID** and **Client Secret**
-
-### Step 4: Configure Application
-
-Add credentials to your `.env` file:
-
-```env
-GOOGLE_CLIENT_ID=your_client_id.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=your_client_secret
-```
-
-### Domain Restriction
-
-The application restricts authentication to `@tamu.edu` email addresses. This is configured in `config/initializers/omniauth.rb`.
-
----
-
-## Running the Application
-
-### Development Server
-
-```bash
-# Standard Rails server
+# Or start Rails server directly
 bundle exec rails server
-
-# Or use the development script (includes asset watching)
-./bin/dev
 ```
 
-Access the application at: http://localhost:3000
+The application will be available at `http://localhost:3000`.
 
-### Rails Console
-
-```bash
-bundle exec rails console
-```
-
-### Background Jobs (if applicable)
-
-```bash
-bundle exec rails jobs:work
-```
+> 📖 For more detailed local setup instructions, see [LOCAL_SETUP.md](../LOCAL_SETUP.md).
 
 ---
 
-## Testing
+## Stack and Architecture
 
-### Test Frameworks
+| Component | Technology |
+|-----------|------------|
+| **Framework** | Ruby on Rails 8 (MVC architecture) |
+| **Ruby** | See `.ruby-version` or Gemfile constraints |
+| **Database** | SQLite (development/test), PostgreSQL (production via `DATABASE_URL`) |
+| **Authentication** | Google OAuth2 via OmniAuth, domain-restricted to `@tamu.edu` |
+| **Assets** | ERB templates, SCSS compiled with `dartsass-rails`, Importmaps for JavaScript |
+| **Testing** | RSpec (unit/integration), Cucumber (BDD), SimpleCov (coverage) |
 
-| Framework | Purpose |
-|-----------|---------|
-| RSpec | Unit and integration tests |
-| Cucumber | Behavior-driven development (BDD) |
-| Capybara | System/integration tests |
-| FactoryBot | Test data factories |
-| SimpleCov | Code coverage |
+### MVC Components
 
-### Running Tests
-
-```bash
-# Run all RSpec tests
-bundle exec rspec
-
-# Run specific test file
-bundle exec rspec spec/controllers/admin/users_controller_spec.rb
-
-# Run tests matching a pattern
-bundle exec rspec --pattern "**/*admin*_spec.rb"
-
-# Run Cucumber features
-bundle exec cucumber
-
-# Run specific feature
-bundle exec cucumber features/admin_user_management.feature
-
-# Run all tests with coverage
-bundle exec rspec && bundle exec cucumber
-```
-
-### Code Coverage
-
-After running tests, view coverage report at `coverage/index.html`.
+| Layer | Components |
+|-------|------------|
+| **Models** | `User`, `Course`, `CourseEnrollment`, `Channel`, `Post`, `Comment`, `PostUpvote`, `CommentUpvote` |
+| **Controllers** | `CoursesController`, `ChannelsController`, `PostsController`, `ProfilesController`, `SessionsController`, `DashboardController` |
+| **Views** | ERB templates under `app/views/` |
 
 ---
 
-## Code Quality & Security
+## Domain Model Overview
 
-### RuboCop (Code Style)
+### User
 
-```bash
-# Check code style
-bundle exec rubocop
+| Field | Description |
+|-------|-------------|
+| `first_name`, `last_name` | User's name (required) |
+| `email` | Google-sourced email (unique, required) |
+| `google_uid`, `provider` | OAuth identifiers |
+| `role` | `student`, `ta`, or `professor` |
 
-# Auto-fix issues
-bundle exec rubocop -a
+**NetID**: Extracted from email (`email.split("@").first`)
 
-# Auto-fix with more aggressive corrections
-bundle exec rubocop -A
-```
+**Associations:**
+- `has_many :course_enrollments` — courses joined
+- `has_many :courses_created` — courses they created
+- `has_many :posts`, `has_many :comments`
+- `has_many :post_upvotes`, `has_many :comment_upvotes`
 
-### Brakeman (Security Analysis)
-
-```bash
-# Run security scan
-bundle exec brakeman
-
-# Generate HTML report
-bundle exec brakeman -o brakeman_report.html
-```
-
-### Current Security Status
-
-The application includes a `config/brakeman.ignore` file for documented security exceptions. Each exception includes justification for why it's safe.
+**Key Method:** `User.from_google(auth_hash)` — creates/finds user from OAuth
 
 ---
 
-## Deployment
+### Course
 
-### Option 1: Heroku Deployment
+| Field | Description |
+|-------|-------------|
+| `name` | Course name (required) |
+| `department` | Must be valid TAMU department code |
+| `course_code` | Course number (required) |
+| `instructor` | Instructor name |
+| `description` | Course description |
 
-#### Prerequisites
-- [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed
-- Heroku account
+**Associations:**
+- `belongs_to :creator` — User who created it
+- `has_many :course_enrollments`, `has_many :users`
+- `has_many :channels`
 
-#### Deploy Steps
-
-```bash
-# Login to Heroku
-heroku login
-
-# Create Heroku app
-heroku create your-app-name
-
-# Add PostgreSQL addon
-heroku addons:create heroku-postgresql:essential-0
-
-# Set environment variables
-heroku config:set RAILS_MASTER_KEY=$(cat config/master.key)
-heroku config:set GOOGLE_CLIENT_ID=your_client_id
-heroku config:set GOOGLE_CLIENT_SECRET=your_client_secret
-heroku config:set RAILS_SERVE_STATIC_FILES=true
-heroku config:set RAILS_LOG_TO_STDOUT=true
-
-# Deploy
-git push heroku main
-
-# Run migrations
-heroku run rails db:migrate
-
-# Seed database (if needed)
-heroku run rails db:seed
-```
-
-#### Heroku Configuration
-
-The `app.json` file defines:
-- PostgreSQL addon (essential-0)
-- Required environment variables
-- Build configuration
-- Formation (web dyno)
-
-
-```
-
-### Environment Variables Reference
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `RAILS_MASTER_KEY` | Yes | Decrypts `config/credentials.yml.enc` |
-| `GOOGLE_CLIENT_ID` | Yes | Google OAuth client ID |
-| `GOOGLE_CLIENT_SECRET` | Yes | Google OAuth client secret |
-| `DATABASE_URL` | Production | PostgreSQL connection URL |
-| `RAILS_SERVE_STATIC_FILES` | Production | Enable static file serving |
-| `RAILS_LOG_TO_STDOUT` | Production | Enable stdout logging |
-| `ALLOWED_EMAIL_DOMAINS` | No | Comma-separated list of allowed email domains |
+**Notes:**
+- Auto-creates a default "General" channel on creation
+- Provides `DEPARTMENTS` constant (hash of department codes to names)
+- `departments` class method returns sorted department codes
 
 ---
 
-## Architecture Reference
+### CourseEnrollment
 
-For detailed architecture diagrams and system design documentation, see:
+Links users to courses (join table with role tracking).
 
-- **[Architecture Documentation](./ARCHITECTURE.md)** - Complete system architecture with Mermaid diagrams
-- **[User Guide](./USER_GUIDE.md)** - End-user documentation
+| Field | Description |
+|-------|-------------|
+| `user_id` | Reference to user |
+| `course_id` | Reference to course |
+| `role` | User's role in the course |
 
-### Generated Diagrams
-
-The following diagrams are available in the `docs/diagrams/` directory:
-
-#### Database ERD
-![Database ERD](./diagrams/database_erd.png)
-
-The Entity-Relationship Diagram shows all database tables and their relationships.
-
-#### Models Class Diagram
-![Models Class Diagram](./diagrams/models.png)
-
-The models diagram shows ActiveRecord model classes and their associations.
-
-#### Controllers Class Diagram
-![Controllers Class Diagram](./diagrams/controllers.png)
-
-The controllers diagram shows all controller classes in the application.
-
-### Regenerating Diagrams
-
-```bash
-# Database ERD (requires GraphViz)
-bundle exec erd --filename=docs/diagrams/database_erd --filetype=png
-
-# Model diagram
-bundle exec railroady -M | dot -Tpng > docs/diagrams/models.png
-
-# Controller diagram
-bundle exec railroady -C | dot -Tpng > docs/diagrams/controllers.png
-```
+> Students enroll via the "Join" button; professors/TAs don't need to join.
 
 ---
 
-## API & Routes Reference
+### Channel
+
+| Field | Description |
+|-------|-------------|
+| `name` | Channel name |
+| `description` | Channel description |
+| `course_id` | Parent course reference |
+
+**Associations:**
+- `belongs_to :course`
+- `has_many :posts`
+
+Groups discussions within a course (e.g., "Homework", "Lectures", "Projects").
+
+---
+
+### Post
+
+| Field | Description |
+|-------|-------------|
+| `title` | Post title (max 255 chars) |
+| `content` | Post body (required) |
+| `type` | `question` or `note` |
+| `resolved` | Boolean for questions |
+| `upvote_count` | Number of upvotes |
+| `channel_id`, `user_id` | References |
+
+**Associations:**
+- `belongs_to :channel`, `belongs_to :user`
+- `has_many :comments`, `has_many :post_upvotes`
+
+> ⚠️ **Important**: `self.inheritance_column = :_type_disabled` disables Rails STI since we use `type` column.
+
+**Scopes:** `questions`, `notes`, `resolved`, `unresolved`, `newest_first`, `oldest_first`, `most_upvoted`
+
+**Methods:** `question?`, `note?`, `upvoted_by?(user)`
+
+---
+
+### Comment
+
+| Field | Description |
+|-------|-------------|
+| `content` | Comment text |
+| `post_id`, `user_id` | References |
+| `upvote_count` | Number of upvotes |
+
+**Associations:**
+- `belongs_to :post`, `belongs_to :user`
+- `has_many :comment_upvotes`
+
+---
+
+### PostUpvote / CommentUpvote
+
+Join tables tracking upvotes.
+
+| Field | Description |
+|-------|-------------|
+| `user_id` | User who upvoted |
+| `post_id` / `comment_id` | Target reference |
+
+> One row per upvote; destroying row removes upvote.
+
+---
+
+## API Documentation / Routing
 
 ### Authentication Routes
 
 | Method | Path | Controller#Action | Description |
 |--------|------|-------------------|-------------|
-| GET | `/auth/google_oauth2/callback` | sessions#create | OAuth callback |
-| GET/DELETE | `/logout` | sessions#destroy | Logout |
-
-### User Routes
-
-| Method | Path | Controller#Action | Description |
-|--------|------|-------------------|-------------|
-| GET | `/dashboard` | dashboard#index | User dashboard |
-| GET | `/role` | profiles#select_role | Role selection |
-| PATCH | `/role` | profiles#update | Update role |
-| GET | `/profile/edit` | profiles#edit | Edit profile |
-| PATCH | `/profile` | profiles#update | Update profile |
-
-### Course Routes
-
-| Method | Path | Controller#Action | Description |
-|--------|------|-------------------|-------------|
-| GET | `/courses` | courses#index | List all courses |
-| GET | `/courses/new` | courses#new | New course form |
-| POST | `/courses` | courses#create | Create course |
-| GET | `/courses/:id` | courses#show | Show course |
-| GET | `/courses/:id/edit` | courses#edit | Edit course form |
-| PATCH | `/courses/:id` | courses#update | Update course |
-| DELETE | `/courses/:id` | courses#destroy | Delete course |
-| POST | `/courses/:id/join` | courses#join | Join course |
-| DELETE | `/courses/:id/leave` | courses#leave | Leave course |
-
-### Admin Routes
-
-| Method | Path | Controller#Action | Description |
-|--------|------|-------------------|-------------|
-| GET | `/admin/users` | admin/users#index | List all users |
-| GET | `/admin/users/:id/edit` | admin/users#edit | Edit user role |
-| PATCH | `/admin/users/:id` | admin/users#update | Update user role |
-
-### View All Routes
-
-```bash
-bundle exec rails routes
-```
+| `GET` | `/auth/:provider/callback` | `SessionsController#create` | OAuth callback |
+| `GET` | `/auth/failure` | `SessionsController#failure` | OAuth error |
+| `GET` | `/logout` | `SessionsController#destroy` | Logout |
+| `DELETE` | `/logout` | `SessionsController#destroy` | Logout |
 
 ---
 
-## Troubleshooting
+### Dashboard & Profile
 
-### Common Issues
-
-#### Ruby Version Mismatch
-```bash
-rbenv install 3.4.5
-rbenv local 3.4.5
-bundle install
-```
-
-#### SQLite Issues
-```bash
-# Ubuntu/Debian
-sudo apt-get update && sudo apt-get install sqlite3 libsqlite3-dev
-bundle install
-```
-
-#### Bundle Install Failures
-```bash
-bundle clean --force
-rm -rf .bundle
-bundle install
-```
-
-#### OAuth Redirect Errors
-1. Verify redirect URI in Google Cloud Console matches your environment
-2. Ensure HTTPS for production callbacks
-3. Check that `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set
-
-#### Database Permission Issues
-```bash
-bundle exec rails db:drop db:create db:migrate db:seed
-```
-
-#### Asset Compilation Errors
-```bash
-bundle exec rails assets:clobber
-bundle exec rails dartsass:build
-bundle exec rails assets:precompile
-```
-
-### Debugging Tools
-
-```bash
-# Check logs
-tail -f log/development.log
-
-# Rails console
-bundle exec rails console
-
-# Database console
-bundle exec rails dbconsole
-
-# Check routes
-bundle exec rails routes | grep <pattern>
-
-# Check environment
-bundle exec rails runner "puts Rails.env"
-```
-
-### Getting Help
-
-1. Check the application logs: `log/development.log`
-2. Review the [User Guide](./USER_GUIDE.md) for feature documentation
-3. See [Architecture Documentation](./ARCHITECTURE.md) for system design
-4. Open a GitHub issue for bugs or feature requests
+| Method | Path | Controller#Action | Description |
+|--------|------|-------------------|-------------|
+| `GET` | `/` | `HomeController#index` | Landing page |
+| `GET` | `/dashboard` | `DashboardController#index` | User dashboard |
+| `GET` | `/role` | `ProfilesController#select_role` | Role selection |
+| `PATCH` | `/role` | `ProfilesController#update` | Set user role |
+| `GET` | `/profile/edit` | `ProfilesController#edit` | Edit profile |
+| `PATCH` | `/profile` | `ProfilesController#update` | Update profile |
 
 ---
 
-## Quick Reference
+### Courses API
 
-### Development Commands
+| Method | Path | Controller#Action | Description |
+|--------|------|-------------------|-------------|
+| `GET` | `/courses` | `CoursesController#index` | List/search/filter |
+| `POST` | `/courses` | `CoursesController#create` | Create course |
+| `GET` | `/courses/new` | `CoursesController#new` | New course form |
+| `GET` | `/courses/:id` | `CoursesController#show` | Show course |
+| `GET` | `/courses/:id/edit` | `CoursesController#edit` | Edit course form |
+| `PATCH` | `/courses/:id` | `CoursesController#update` | Update course |
+| `DELETE` | `/courses/:id` | `CoursesController#destroy` | Delete course |
+| `POST` | `/courses/:id/join` | `CoursesController#join` | Enroll student |
+| `DELETE` | `/courses/:id/leave` | `CoursesController#leave` | Unenroll |
 
-```bash
-# Start server
-bundle exec rails server
+**Query Parameters for Index:**
 
-# Run tests
-bundle exec rspec
+| Parameter | Description |
+|-----------|-------------|
+| `department` | Filter by department code (e.g., `CSCE`) |
+| `search` | Search by name, course_code, or instructor (case-insensitive) |
 
-# Check code style
-bundle exec rubocop
+**Authorization:**
+- `new/create/edit/update/destroy`: professor only (`require_professor`)
+- `join`: students only
+- `leave`: any enrolled user
 
-# Security scan
-bundle exec brakeman
+---
 
-# Database reset
-bundle exec rails db:reset
+### Channels API (nested under courses)
 
-# Console
-bundle exec rails console
+| Method | Path | Controller#Action |
+|--------|------|-------------------|
+| `GET` | `/courses/:course_id/channels` | `ChannelsController#index` |
+| `POST` | `/courses/:course_id/channels` | `ChannelsController#create` |
+| `GET` | `/courses/:course_id/channels/new` | `ChannelsController#new` |
+| `GET` | `/courses/:course_id/channels/:id` | `ChannelsController#show` |
+| `GET` | `/courses/:course_id/channels/:id/edit` | `ChannelsController#edit` |
+| `PATCH` | `/courses/:course_id/channels/:id` | `ChannelsController#update` |
+| `DELETE` | `/courses/:course_id/channels/:id` | `ChannelsController#destroy` |
+
+**Query Parameters for Show:**
+
+| Parameter | Values | Description |
+|-----------|--------|-------------|
+| `type` | `question`, `note`, `all` | Filter posts by type |
+| `status` | `resolved`, `unresolved`, `all` | Filter by resolution |
+| `sort` | `newest`, `oldest`, `most_upvoted` | Sort posts |
+| `page` | Integer | Pagination (10 per page via Kaminari) |
+
+**Authorization:** Create/edit/destroy typically restricted to instructors/admins.
+
+---
+
+### Posts API
+
+| Method | Path | Controller#Action |
+|--------|------|-------------------|
+| `GET` | `/channels/:channel_id/posts/new` | `PostsController#new` |
+| `POST` | `/channels/:channel_id/posts` | `PostsController#create` |
+| `GET` | `/posts/:id/edit` | `PostsController#edit` |
+| `PATCH` | `/posts/:id` | `PostsController#update` |
+| `DELETE` | `/posts/:id` | `PostsController#destroy` |
+| `POST` | `/posts/:id/upvote` | `PostsController#upvote` |
+| `DELETE` | `/posts/:id/upvote` | `PostsController#remove_upvote` |
+
+**Create Parameters:** `post[title]`, `post[content]`, `post[type]` (question/note), `post[resolved]` (optional)
+
+**Authorization:**
+- Edit/update: post owner or admin
+- Delete: post owner or admin
+- Upvote/remove_upvote: any authenticated user
+
+---
+
+### Comments API
+
+| Method | Path | Controller#Action |
+|--------|------|-------------------|
+| `POST` | `/posts/:post_id/comments` | `CommentsController#create` |
+| `DELETE` | `/comments/:id` | `CommentsController#destroy` |
+| `POST` | `/comments/:id/upvote` | `CommentsController#upvote` |
+| `DELETE` | `/comments/:id/upvote` | `CommentsController#remove_upvote` |
+
+---
+
+## Authentication and Authorization
+
+### Google OAuth Flow
+
+```
+1. User clicks "Sign in with Google"
+        ↓
+2. Redirects to Google OAuth consent screen (restricted to @tamu.edu)
+        ↓
+3. Google redirects back to /auth/google_oauth2/callback
+        ↓
+4. SessionsController#create calls User.from_google(auth_hash)
+        ↓
+5. User created/found, session established
+        ↓
+6. Redirected to role selection (if first time) or dashboard
 ```
 
-### Deployment Commands
+**Configuration:** `config/initializers/omniauth.rb`
+- `hd: "tamu.edu"` — enforces domain restriction
+- `provider_ignores_state: true` — for callback compatibility
+- Test mode enabled in test environment
+
+---
+
+### Roles and Permissions
+
+| Role | Permissions |
+|------|-------------|
+| **Students** | Join courses, view enrolled course channels, create posts/comments, upvote |
+| **TAs** | Similar to students but can manage channels (auto-access) |
+| **Professors** | Can create/edit/delete courses and channels, manage all content |
+
+**Authorization Helpers:**
+- `require_login` — ensures user is authenticated
+- `require_professor` — restricts to professor role
+- `can_edit_post?` — checks post edit permissions
+- `can_delete_post?` — checks post delete permissions
+
+---
+
+## Environments and Configuration
+
+### Development
+
+| Setting | Value |
+|---------|-------|
+| Database | SQLite (`storage/development.sqlite3`) |
+| SCSS | `bin/rails dartsass:watch` |
+
+**Environment Variables** (via `.env` file):
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+
+---
+
+### Test
+
+| Setting | Value |
+|---------|-------|
+| Database | SQLite (`storage/test.sqlite3`) |
+| OmniAuth | Test mode enabled |
+
+> `url: null` in `database.yml` prevents `DATABASE_URL` override.
+
+---
+
+### Production
+
+| Setting | Value |
+|---------|-------|
+| Database | PostgreSQL via `DATABASE_URL` (Heroku add-on) |
+| Connection Roles | primary, cable, queue, cache (all use same URL) |
+
+**Required Config Vars:**
+- `DATABASE_URL` — auto-set by Heroku Postgres addon
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+- `RAILS_MASTER_KEY` — for encrypted credentials
+
+---
+
+## Known Validations and Constraints
+
+| Model | Constraint |
+|-------|------------|
+| **User** | Email must be unique and end with `@tamu.edu` |
+| **Course** | Department must be valid TAMU department code; course_code must be numeric |
+| **Post** | Type must be `question` or `note`; STI disabled via `inheritance_column = :_type_disabled` |
+| **Upvotes** | One upvote per user per post/comment (enforced by unique index on join tables) |
+| **Enrollment** | Students must join courses to access channels; professors/TAs have automatic access |
+
+---
+
+## Deployment Notes (Heroku)
+
+### Prerequisites
+
+- Heroku account and CLI installed
+- Git repository pushed to remote
+
+### Setup
 
 ```bash
-# Heroku
+heroku create your-app-name
+heroku addons:create heroku-postgresql:essential-0
+heroku config:set GOOGLE_CLIENT_ID=your_client_id
+heroku config:set GOOGLE_CLIENT_SECRET=your_client_secret
+heroku config:set RAILS_MASTER_KEY=$(cat config/master.key)
+```
+
+### Deploy
+
+```bash
 git push heroku main
 heroku run rails db:migrate
-
-# Docker
-docker build -t app .
-docker run -p 80:80 app
-
-# Kamal
-kamal deploy
+heroku run rails db:seed  # optional
 ```
 
----
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| OAuth redirect errors | Ensure production callback URL is added to Google Cloud Console |
+| Asset issues | Precompile assets locally: `RAILS_ENV=production rails assets:precompile` |
+
+
