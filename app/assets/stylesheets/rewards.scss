@@ -1,0 +1,49 @@
+.rewards-container {
+  display: flex;
+  justify-content: center;  
+  padding: 60px 20px;
+  min-height: 80vh;
+  background: #f3f4f6; 
+}
+
+.rewards-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-width: 600px;
+  width: 100%;
+}
+
+.rewards-card h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 30px;
+}
+
+.reward-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reward-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.reward-item:last-child {
+  border-bottom: none;
+}
+
+.rewards-card p {
+  text-align: center;
+  font-size: 16px;
+  color: #6b7280;
+  margin-top: 20px;
+}

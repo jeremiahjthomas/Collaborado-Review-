@@ -21,6 +21,11 @@ class PostsController < ApplicationController
     end
   end
 
+  def show
+    @post = Post.find(params[:id])
+  end
+
+
   # GET /posts/:id/edit
   def edit
     # Ensure user owns the post
@@ -58,15 +63,27 @@ class PostsController < ApplicationController
   def upvote
     upvote = @post.post_upvotes.find_or_initialize_by(user: current_user)
 
+    # Determine where user came from
+    came_from_post_show = request.referer&.include?(post_path(@post))
+
     if upvote.new_record?
       if upvote.save
         @post.increment!(:upvote_count)
-        redirect_to course_channel_path(@post.channel.course, @post.channel), notice: "Post upvoted successfully."
+        redirect_to(
+          came_from_post_show ? post_path(@post) : course_channel_path(@post.channel.course, @post.channel),
+          notice: "Post upvoted successfully."
+        )
       else
-        redirect_to course_channel_path(@post.channel.course, @post.channel), alert: "Unable to upvote post."
+        redirect_to(
+          came_from_post_show ? post_path(@post) : course_channel_path(@post.channel.course, @post.channel),
+          alert: "Unable to upvote post."
+        )
       end
     else
-      redirect_to course_channel_path(@post.channel.course, @post.channel), notice: "You have already upvoted this post."
+      redirect_to(
+          came_from_post_show ? post_path(@post) : course_channel_path(@post.channel.course, @post.channel),
+          notice: "You have already upvoted this post."
+        )
     end
   end
 
@@ -74,12 +91,21 @@ class PostsController < ApplicationController
   def remove_upvote
     upvote = @post.post_upvotes.find_by(user: current_user)
 
+    # Determine where user came from
+    came_from_post_show = request.referer&.include?(post_path(@post))
+
     if upvote
       upvote.destroy
       @post.decrement!(:upvote_count)
-      redirect_to course_channel_path(@post.channel.course, @post.channel), notice: "Upvote removed successfully."
+      redirect_to(
+        came_from_post_show ? post_path(@post) : course_channel_path(@post.channel.course, @post.channel),
+        notice: "Upvote removed successfully."
+      )
     else
-      redirect_to course_channel_path(@post.channel.course, @post.channel), alert: "You have not upvoted this post."
+      redirect_to(
+        came_from_post_show ? post_path(@post) : course_channel_path(@post.channel.course, @post.channel),
+        alert: "You have not upvoted this post."
+      )
     end
   end
 

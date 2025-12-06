@@ -1,0 +1,95 @@
+
+
+
+<div class="dashboard-main dashboard-page">
+<p><%= link_to "Back to Channel", course_channel_path(@post.channel.course, @post.channel) %></p>
+
+  <div class="channel-show-container">
+    <% if flash[:notice] %>
+      <div class="alert alert-success">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="alert alert-danger">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+
+    <!-- Posts -->
+    <% user_upvoted = current_user && @post.post_upvotes.exists?(user_id: current_user.id) %>
+    <div class="inline-post">
+              <!-- Post Header -->
+              <div class="inline-post-header">
+                <span class="post-type <%= @post.type %>"><%= @post.type.capitalize %></span>
+                <% if @post.question? %>
+                  <span class="post-status <%= @post.resolved? ? 'resolved' : 'unresolved' %>">
+                    <%= @post.resolved? ? '✓ Resolved' : 'Unresolved' %>
+                  </span>
+                <% end %>
+                <span class="post-author"><%= @post.user.full_name %></span>
+                <span class="post-time"><%= time_ago_in_words(@post.created_at) %> ago</span>
+              </div>
+
+              <!-- Post Title -->
+              <h3 class="inline-post-title"><%= @post.title %> </h3>
+
+              <!-- Post Content -->
+              <div class="inline-post-content">
+                <%= simple_format(@post.content) %>
+              </div>
+
+              <!-- Post Actions -->
+              <div class="inline-post-actions">
+                <% if current_user&.role != 'student' || @course.enrolled_by?(current_user) %>
+                  <div class="vote-controls">
+                    <%= button_to upvote_post_path(@post), method: :post, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+                      ▲
+                    <% end %>
+                    <span class="vote-count"><%= @post.upvote_count %></span>
+                    <%= button_to upvote_post_path(@post), method: :delete, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+                      ▼
+                    <% end %>
+                  </div>
+
+                  <button class="toggle-comments" data-post-id="<%= @post.id %>">
+                    <%= @post.comments.count %> Comments
+                  </button>
+
+                  <% if @post.question? && !@post.resolved? && (current_user&.id == @post.user_id || can_manage_channels?) %>
+                    <%= button_to "Mark Resolved", post_path(@post, post: { resolved: true }), method: :patch, class: "action-btn" %>
+                  <% end %>
+
+                  <% if current_user && (current_user.id == @post.user_id || can_manage_channels?) %>
+                    <%= link_to "Edit", edit_post_path(@post), class: "action-btn" %>
+                    <%= button_to "Delete", post_path(@post), method: :delete, class: "action-btn delete", 
+                          form: { data: { turbo_confirm: "Delete this post?" } } %>
+                  <% end %>
+                <% else %>
+                  <div class="read-only-message">
+                    <span class="vote-count"><%= @post.upvote_count %> upvotes</span>
+                    <span class="comment-count"><%= @post.comments.count %> comments</span>
+                    <small class="text-muted">Join the course to interact</small>
+                  </div>
+                <% end %>
+              </div>
+            
+  </div>
+
+
+  <br>
+
+  <% unless @post.resolved? %>
+    <%= render "comments/form", post: @post, comment: Comment.new, parent_id: nil %>
+  <% end %>
+
+  
+  
+  <br>
+
+  <%= render @post.comments.where(parent_id: nil).order(upvote_count: :desc) %>
+
+
+</div>

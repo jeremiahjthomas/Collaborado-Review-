@@ -1,0 +1,11 @@
+<%= form_with(model: [post, comment], local: true, html: { class: "cmt-form" }) do |f| %>
+  <%= f.hidden_field :parent_id, value: parent_id %>
+
+  <div class="cmt-form-box">
+    <%= f.text_area :content, placeholder: "Write a comment...", class: "cmt-textarea" %>
+
+    <div class="cmt-form-footer">
+      <%= f.submit "Post", class: "cmt-submit" %>
+    </div>
+  </div>
+<% end %>
