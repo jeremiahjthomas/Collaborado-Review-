@@ -83,8 +83,8 @@ Feature: Course joining and enrollment
     Then I should see "Leave Course"
     And I should not see "Join Course"
 
-  Scenario: Professor views show management options regardless of enrollment
-    Given I am signed in as a "professor"
+  Scenario: Admin views show management options regardless of enrollment
+    Given I am signed in as a "admin"
     When I am on the course page for "Software Engineering"
     Then I should see "Edit Course"
     And I should see "Delete Course"
@@ -93,8 +93,8 @@ Feature: Course joining and enrollment
     When I follow "Software Engineering - General Discussion"
     Then I should see "New Post"
 
-  Scenario: TA views show interaction options regardless of enrollment
-    Given I am signed in as a "ta"
+  Scenario: Moderator views show interaction options regardless of enrollment
+    Given I am signed in as a "moderator"
     When I am on the course page for "Software Engineering"
     Then I should not see "Join Course"
     And I should not see "Leave Course"

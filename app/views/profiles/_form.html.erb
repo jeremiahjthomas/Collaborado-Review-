@@ -36,16 +36,15 @@
           <%= f.select :role,
               options_for_select([
                 ["Student", "student"],
-                ["Teaching Assistant", "ta"],
-                ["Professor", "professor"]
+                ["Moderator", "moderator"]
               ], @user.role),
               { include_blank: "Select your role" },
               class: "form-input" %>
         <% else %>
           <% role_label = case @user.role
             when 'student' then 'Student'
-            when 'ta' then 'Teaching Assistant'
-            when 'professor' then 'Professor'
+            when 'moderator' then 'Moderator'
+            when 'admin' then 'Admin'
             else 'Not set'
           end %>
           <div class="form-static"><%= role_label %></div>

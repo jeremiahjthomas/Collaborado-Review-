@@ -1,0 +1,108 @@
+<% content_for :title, "Manage Users - Collaborado" %>
+
+<div class="dashboard-main dashboard-page">
+  <div class="courses-index-container">
+    <% if flash[:notice] %>
+      <div class="alert alert-success">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="alert alert-danger">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <div class="dashboard-header-section">
+      <h2>Manage Users</h2>
+      <%= link_to dashboard_path, class: "btn btn-secondary" do %>
+        Back to Dashboard
+      <% end %>
+    </div>
+
+    <!-- Filter and Search Form -->
+    <div class="filters-section">
+      <%= form_with url: admin_users_path, method: :get, local: true, class: "filters-form" do |form| %>
+        <div class="filter-controls">
+          <div class="filter-group">
+            <%= form.label :role, "Role", class: "filter-label" %>
+            <%= form.select :role, 
+                options_for_select([
+                  ['All Roles', ''],
+                  ['Admin', 'admin'],
+                  ['Moderator', 'moderator'],
+                  ['Student', 'student'],
+                  ['Not Set', 'none']
+                ], params[:role]), 
+                {}, 
+                { class: "filter-select" } %>
+          </div>
+
+          <div class="filter-group">
+            <%= form.label :search, "Search", class: "filter-label" %>
+            <%= form.text_field :search, 
+                placeholder: "Search by name, email, or NetID...", 
+                value: params[:search], 
+                class: "filter-input" %>
+          </div>
+
+          <div class="filter-actions">
+            <%= form.submit "Filter Users", class: "btn btn-primary" %>
+            <% if params[:role].present? || params[:search].present? %>
+              <%= link_to "Clear Filters", admin_users_path, class: "btn btn-secondary" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Users List -->
+    <% if @users.any? %>
+      <div class="users-list">
+        <% @users.each do |user| %>
+          <div class="user-card">
+            <div class="user-card-info">
+              <div class="user-avatar">
+                <%= user.first_name&.first&.upcase %><%= user.last_name&.first&.upcase %>
+              </div>
+              <div class="user-details">
+                <h4 class="user-name"><%= user.full_name %></h4>
+                <p class="user-email"><%= user.email %></p>
+                <p class="user-netid">NetID: <%= user.netid || 'N/A' %></p>
+              </div>
+            </div>
+            <div class="user-card-actions">
+              <% if user.role.present? %>
+                <span class="role-badge role-<%= user.role %>">
+                  <%= user.role.capitalize %>
+                </span>
+              <% else %>
+                <span class="role-badge role-none">Not Set</span>
+              <% end %>
+              <%= link_to edit_admin_user_path(user), class: "btn btn-secondary btn-sm" do %>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.5 2.5L13.5 4.5M2 14L2.5 11.5L11 3L13 5L4.5 13.5L2 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Edit Role
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="pagination-container">
+        <%= paginate @users %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 32C38.627 32 44 26.627 44 20C44 13.373 38.627 8 32 8C25.373 8 20 13.373 20 20C20 26.627 25.373 32 32 32Z" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 56V52C8 45.373 17.373 40 32 40C46.627 40 56 45.373 56 52V56" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p>No users found</p>
+        <p class="empty-state-subtitle">Try adjusting your search or filter criteria</p>
+      </div>
+    <% end %>
+  </div>
+</div>

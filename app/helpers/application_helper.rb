@@ -1,10 +1,10 @@
 module ApplicationHelper
   def can_manage_courses?(user = current_user)
-    user&.role == "professor"
+    user&.admin?
   end
 
   def can_manage_channels?(user = current_user)
-    user&.role == "professor" || user&.role == "ta"
+    user&.admin? || user&.moderator?
   end
 
   def user_courses(user)
@@ -12,8 +12,8 @@ module ApplicationHelper
     when "student"
       # Students see only courses they've enrolled in
       user.courses.includes(:creator)
-    when "professor", "ta"
-      # Professors and TAs see all courses they created plus enrolled courses
+    when "admin", "moderator"
+      # Admins and Moderators see all courses they created plus enrolled courses
       enrolled_courses = user.courses.includes(:creator)
       created_courses = user.courses_created.includes(:creator)
       (enrolled_courses + created_courses).uniq

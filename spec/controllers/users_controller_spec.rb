@@ -3,7 +3,7 @@ require 'rails_helper'
 # The role selection/edit flow now lives in ProfilesController
 RSpec.describe ProfilesController, type: :controller do
   let(:user) { create(:user, role: nil) }
-  let(:user_with_role) { create(:user, role: 'professor') }
+  let(:user_with_role) { create(:user, role: 'admin') }
 
   before do
     session[:user_id] = user.id
@@ -41,9 +41,9 @@ RSpec.describe ProfilesController, type: :controller do
     context 'with valid role' do
       it 'updates user role and redirects to dashboard' do
         @request.path = select_role_path
-        patch :update, params: { user: { role: 'professor' } }
+        patch :update, params: { user: { role: 'moderator' } }
 
-        expect(user.reload.role).to eq('professor')
+        expect(user.reload.role).to eq('moderator')
         expect(response).to redirect_to(dashboard_path)
       end
     end
@@ -54,7 +54,7 @@ RSpec.describe ProfilesController, type: :controller do
       it 'does not change role and redirects' do
         patch :update, params: { user: { role: 'student' } }
 
-        expect(user_with_role.reload.role).to eq('professor')
+        expect(user_with_role.reload.role).to eq('admin')
         expect(response).to redirect_to(dashboard_path)
       end
     end
@@ -85,7 +85,7 @@ RSpec.describe ProfilesController, type: :controller do
       before { session[:user_id] = nil }
 
       it 'redirects to root path' do
-        patch :update, params: { user: { role: 'professor' } }
+        patch :update, params: { user: { role: 'moderator' } }
         expect(response).to redirect_to(root_path)
       end
     end

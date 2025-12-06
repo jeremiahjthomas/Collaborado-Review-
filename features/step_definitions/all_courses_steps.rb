@@ -2,7 +2,7 @@
 
 Given('the following courses exist:') do |table|
   table.hashes.each do |course_data|
-    creator = FactoryBot.create(:user, role: 'professor')
+    creator = FactoryBot.create(:user, role: 'admin')
     FactoryBot.create(:course,
       name: course_data['name'],
       department: course_data['department'],

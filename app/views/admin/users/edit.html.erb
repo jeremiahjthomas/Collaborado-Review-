@@ -1,0 +1,59 @@
+<% content_for :title, "Edit User Role - Collaborado" %>
+
+<div class="dashboard-main dashboard-page">
+  <div class="form-container">
+    <%= form_with model: @user, url: admin_user_path(@user), method: :patch, local: true, class: "course-form" do |f| %>
+      <% if @user.errors.any? %>
+        <div class="alert alert-danger">
+          <strong><%= pluralize(@user.errors.count, "error") %> prevented saving:</strong>
+          <ul>
+            <% @user.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Edit User Role</h2>
+          <p>Update role for <%= @user.full_name %></p>
+        </div>
+
+        <div class="form-body">
+          <div class="user-info-section">
+            <div class="user-info-row">
+              <span class="user-info-label">Name</span>
+              <span class="user-info-value"><%= @user.full_name %></span>
+            </div>
+            <div class="user-info-row">
+              <span class="user-info-label">Email</span>
+              <span class="user-info-value"><%= @user.email %></span>
+            </div>
+            <div class="user-info-row">
+              <span class="user-info-label">NetID</span>
+              <span class="user-info-value"><%= @user.netid || 'N/A' %></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :role, "Role", class: "form-label" %>
+            <%= f.select :role,
+                options_for_select([
+                  ["Student", "student"],
+                  ["Moderator", "moderator"],
+                  ["Admin", "admin"]
+                ], @user.role),
+                { include_blank: "Select a role" },
+                class: "form-input" %>
+          </div>
+
+          <div class="form-actions">
+            <%= f.submit "Update Role", class: "btn btn-primary" %>
+            <%= link_to "Cancel", admin_users_path, class: "btn btn-secondary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

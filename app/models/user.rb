@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  VALID_ROLES = %w[student moderator admin].freeze
+
   has_many :course_enrollments, dependent: :destroy
   has_many :courses, through: :course_enrollments
 
@@ -12,7 +14,20 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: true
   validates :first_name, presence: true
   validates :last_name, presence: true
-  validates :role, inclusion: { in: %w[student ta professor], allow_nil: true }
+  validates :role, inclusion: { in: VALID_ROLES, allow_nil: true }
+
+  # Role check methods
+  def admin?
+    role == "admin"
+  end
+
+  def moderator?
+    role == "moderator"
+  end
+
+  def student?
+    role == "student"
+  end
 
   # Create or find user from Google OAuth
   def self.from_google(auth_hash)

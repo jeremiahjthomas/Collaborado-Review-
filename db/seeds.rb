@@ -15,9 +15,12 @@ users_data.each do |u|
     user.netid = u[:netid]
     user.first_name = u[:first]
     user.last_name = u[:last]
-    user.role = 'professor'
+    user.role = 'admin'
   end
 end
+
+# Update existing users to admin role if they already exist
+User.where(email: users_data.map { |u| u[:email] }).update_all(role: 'admin')
 
 creator = User.find_by!(email: 'bvsnithin412@tamu.edu')
 

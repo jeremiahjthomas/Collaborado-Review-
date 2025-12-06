@@ -35,7 +35,7 @@ RSpec.describe "Profile", type: :request do
   describe "PATCH /profile (edit profile)" do
     it "updates names and not role" do
       login_as(student)
-      patch profile_path, params: { user: { first_name: 'Alice', last_name: 'Smith', role: 'ta' } }
+      patch profile_path, params: { user: { first_name: 'Alice', last_name: 'Smith', role: 'moderator' } }
       expect(response).to redirect_to(dashboard_path)
       student.reload
       expect(student.first_name).to eq('Alice')

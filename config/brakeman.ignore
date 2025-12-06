@@ -1,0 +1,10 @@
+{
+  "ignored_warnings": [
+    {
+      "fingerprint": "01a88a0a17848e70999c17f6438a636b00e01da39a2c0aa0c46f20f0685c7202",
+      "note": "Role assignment is intentionally permitted for admin users only. Access is protected by require_admin before_action which ensures only admin users can access this functionality. Additional validation ensures only valid roles from User::VALID_ROLES can be assigned."
+    }
+  ],
+  "updated": "2025-12-04",
+  "brakeman_version": "7.1.1"
+}
