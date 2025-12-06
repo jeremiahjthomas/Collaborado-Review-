@@ -1,0 +1,8 @@
+<div class="inline-post">
+
+<h2>Edit Your Comment</h2>
+
+<%= render "form", post: @post, comment: @comment, parent_id: @comment.parent_id %>
+
+<%= link_to "Back", post_path(@post), class: "cmt-back-link" %>
+</div>

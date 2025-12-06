@@ -129,7 +129,9 @@
               </div>
 
               <!-- Post Title -->
-              <h3 class="inline-post-title"><%= post.title %></h3>
+              <h3 class="inline-post-title">
+                <%= link_to post.title, post_path(post) %>
+              </h3>
 
               <!-- Post Content -->
               <div class="inline-post-content">
