@@ -38,7 +38,5 @@ RSpec.describe RewardsController, type: :controller do
         expect(totals.keys).to contain_exactly(course1, course2)
       end
     end
-
-    
   end
 end

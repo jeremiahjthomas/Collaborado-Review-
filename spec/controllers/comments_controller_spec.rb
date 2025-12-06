@@ -4,7 +4,7 @@ RSpec.describe CommentsController, type: :controller do
   let(:user) { create(:user) }
   let(:other_user) { create(:user) }
   let(:post_record) { create(:post, user: user) }
-  
+
   before do
     session[:user_id] = user.id
   end
@@ -81,7 +81,7 @@ RSpec.describe CommentsController, type: :controller do
     end
   end
 
-  
+
 
   describe "DELETE #destroy" do
     let!(:comment) { create(:comment, post: post_record, user: user) }
