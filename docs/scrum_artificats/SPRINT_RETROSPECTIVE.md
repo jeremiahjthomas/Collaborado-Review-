@@ -114,20 +114,21 @@ In the retrospective, we reflected on what went well, what could be improved, an
 
 ## Celebration
 
-* Successfully delivered 18 out of 20 user stories (90%)
+* Successfully delivered all 20 user stories (100%)!
 * Completed all core features for course discussion platform
+* Implemented points/rewards system for user engagement
 * High test coverage (~90%)
 * Clean, maintainable codebase
 * Comprehensive documentation
 * Smooth Heroku deployment
-* Great team collaboration and pragmatic prioritization!
+* Great team collaboration and effective prioritization!
 
 ## Future Scope / Next Steps
 
-### Deferred from Current Sprint
-1. **Points/Rewards System**: Track user contribution points based on upvotes received
-2. **Earned Rewards Display**: Dashboard showing user's accumulated points and achievements
-3. **Moderator Role**: Additional role type for content moderation without full professor privileges
+### Enhancement Ideas
+1. **Advanced Moderator Tools**: Enhanced content moderation capabilities
+2. **Leaderboard System**: Display top contributors by points across courses
+3. **Achievement Badges**: Visual badges for different contribution milestones
 
 ### Additional Enhancement Ideas
 4. Add comment nesting for deeper discussions

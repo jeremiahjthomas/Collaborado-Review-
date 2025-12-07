@@ -57,7 +57,7 @@ bundle exec rails server
 
 The application will be available at `http://localhost:3000`.
 
-> 📖 For more detailed local setup instructions, see [LOCAL_SETUP.md](../LOCAL_SETUP.md).
+> 📖 For step-by-step local setup instructions, see [LOCAL_SETUP.md](LOCAL_SETUP.md).
 
 ---
 

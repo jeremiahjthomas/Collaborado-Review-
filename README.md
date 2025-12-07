@@ -6,7 +6,7 @@ This repository contains a Ruby on Rails application with Google OAuth authentic
 
 | Document | Description |
 |----------|-------------|
-| [LOCAL_SETUP.md](LOCAL_SETUP.md) | Quick local development setup |
+| [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md) | Quick local development setup |
 | [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md) | Complete technical guide (setup, deployment, API) |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | End-user feature documentation |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture with diagrams |
@@ -18,7 +18,7 @@ Generated diagrams are available in `docs/diagrams/`:
 
 ## 🚀 Quick Setup
 
-**For detailed setup instructions, see [LOCAL_SETUP.md](LOCAL_SETUP.md) or [Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)**
+**For detailed setup instructions, see [LOCAL_SETUP.md](docs/LOCAL_SETUP.md) or [Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)**
 
 ### Prerequisites
 - Ruby 3.4.5+

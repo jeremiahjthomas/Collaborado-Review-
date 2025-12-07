@@ -137,6 +137,7 @@ erDiagram
     Post ||--o{ Comment : "has"
     Post ||--o{ PostUpvote : "receives"
     
+    Comment ||--o{ Comment : "replies to"
     Comment ||--o{ CommentUpvote : "receives"
 
     User {
@@ -193,6 +194,7 @@ erDiagram
         integer upvote_count
         integer post_id FK
         integer user_id FK
+        integer parent_id FK
     }
 
     PostUpvote {

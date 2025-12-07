@@ -2,6 +2,7 @@ class ChannelsController < ApplicationController
   before_action :require_login
   before_action :set_course
   before_action :set_channel, only: [ :show, :edit, :update, :destroy ]
+  before_action :require_enrollment, only: [ :show ]
 
   def show
     @posts = @channel.posts
@@ -72,6 +73,12 @@ class ChannelsController < ApplicationController
       posts.most_upvoted
     else
       posts.newest_first
+    end
+  end
+
+  def require_enrollment
+    unless current_user.admin? || current_user.moderator? || @course.enrolled_by?(current_user)
+      redirect_to course_path(@course), alert: "You must join the course to view its channels."
     end
   end
 end
