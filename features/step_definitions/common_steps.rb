@@ -3,7 +3,7 @@
 # Authentication steps
 Given(/^I am signed in as a "([^"]*)"$/) do |role|
   @current_user = FactoryBot.create(:user, role: role, email: "test_#{role}@tamu.edu", netid: "test_#{role}")
-  
+
   # Set up OmniAuth mock
   OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new({
     provider: 'google_oauth2',
@@ -13,7 +13,7 @@ Given(/^I am signed in as a "([^"]*)"$/) do |role|
       email: @current_user.email
     }
   })
-  
+
   # Simulate the OAuth callback
   visit '/auth/google_oauth2/callback'
 end
@@ -28,7 +28,7 @@ Given(/^I am a new user who just signed in via Google OAuth$/) do
       email: 'newuser@tamu.edu'
     }
   })
-  
+
   OmniAuth.config.mock_auth[:google_oauth2] = @auth_hash
   visit '/auth/google_oauth2/callback'
 end
