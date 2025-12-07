@@ -16,6 +16,13 @@ class User < ApplicationRecord
   validates :last_name, presence: true
   validates :role, inclusion: { in: VALID_ROLES, allow_nil: true }
 
+  # Set default role to student
+  after_initialize :set_default_role, if: :new_record?
+
+  def set_default_role
+    self.role ||= 'student'
+  end
+
   # Role check methods
   def admin?
     role == "admin"

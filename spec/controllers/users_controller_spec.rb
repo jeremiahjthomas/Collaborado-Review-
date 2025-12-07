@@ -1,83 +1,45 @@
 require 'rails_helper'
 
-# The role selection/edit flow now lives in ProfilesController
+# Profile editing now lives in ProfilesController
 RSpec.describe ProfilesController, type: :controller do
-  let(:user) { create(:user, role: nil) }
-  let(:user_with_role) { create(:user, role: 'admin') }
+  let(:user_with_role) { create(:user, role: 'student') }
 
   before do
-    session[:user_id] = user.id
+    session[:user_id] = user_with_role.id
   end
 
-  describe 'GET #select_role' do
-    context 'when user has no role' do
-      it 'renders the select_role template' do
-        get :select_role
-        expect(response).to render_template(:select_role)
-        expect(assigns(:user)).to eq(user)
-      end
-    end
-
-    context 'when user already has a role and wants to change it' do
-      before { session[:user_id] = user_with_role.id }
-
-      it 'allows access to change role' do
-        get :select_role
-        expect(response).to redirect_to(dashboard_path)
-      end
+  describe 'GET #edit' do
+    it 'renders the edit template' do
+      get :edit
+      expect(response).to render_template(:edit)
+      expect(assigns(:user)).to eq(user_with_role)
     end
 
     context 'when user is not logged in' do
       before { session[:user_id] = nil }
 
       it 'redirects to root path' do
-        get :select_role
+        get :edit
         expect(response).to redirect_to(root_path)
       end
     end
   end
 
   describe 'PATCH #update' do
-    context 'with valid role' do
-      it 'updates user role and redirects to dashboard' do
-        @request.path = select_role_path
-        patch :update, params: { user: { role: 'moderator' } }
+    context 'with valid params' do
+      it 'updates user profile and redirects to dashboard' do
+        patch :update, params: { user: { first_name: 'Alice', last_name: 'Smith' } }
 
-        expect(user.reload.role).to eq('moderator')
+        expect(user_with_role.reload.first_name).to eq('Alice')
+        expect(user_with_role.reload.last_name).to eq('Smith')
         expect(response).to redirect_to(dashboard_path)
       end
-    end
 
-    context 'when changing existing role' do
-      before { session[:user_id] = user_with_role.id }
+      it 'does not allow role changes' do
+        patch :update, params: { user: { first_name: 'Alice', role: 'moderator' } }
 
-      it 'does not change role and redirects' do
-        patch :update, params: { user: { role: 'student' } }
-
-        expect(user_with_role.reload.role).to eq('admin')
+        expect(user_with_role.reload.role).to eq('student')
         expect(response).to redirect_to(dashboard_path)
-      end
-    end
-
-    context 'with invalid role' do
-      it 'does not update role and renders select_role' do
-        @request.path = select_role_path
-        patch :update, params: { user: { role: 'invalid_role' } }
-
-        expect(user.reload.role).to be_nil
-        expect(response).to have_http_status(:unprocessable_entity)
-        expect(response).to render_template(:select_role)
-      end
-    end
-
-    context 'with no role parameter' do
-      it 'does not update role and renders select_role' do
-        @request.path = select_role_path
-        patch :update, params: { user: { role: '' } }
-
-        expect(user.reload.role).to be_nil
-        expect(response).to have_http_status(:unprocessable_entity)
-        expect(response).to render_template(:select_role)
       end
     end
 
@@ -85,7 +47,7 @@ RSpec.describe ProfilesController, type: :controller do
       before { session[:user_id] = nil }
 
       it 'redirects to root path' do
-        patch :update, params: { user: { role: 'moderator' } }
+        patch :update, params: { user: { first_name: 'Alice' } }
         expect(response).to redirect_to(root_path)
       end
     end

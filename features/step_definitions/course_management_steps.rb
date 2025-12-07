@@ -1,7 +1,3 @@
-Given(/^I am on the dashboard page$/) do
-  visit dashboard_path
-end
-
 When(/^I follow "([^"]*)"$/) do |link_text|
   case link_text
   when "New Course"
@@ -18,8 +14,6 @@ When(/^I follow "([^"]*)"$/) do |link_text|
     end
   when "View Courses"
     visit courses_path
-  when "Change Role"
-    visit select_role_path
   else
     click_link(link_text)
   end
@@ -47,10 +41,6 @@ end
 Given(/^I am on the course page for "([^"]*)"$/) do |name|
   course = Course.find_by(name: name)
   visit course_path(course)
-end
-
-Then(/^I should not see "([^"]*)"$/) do |text|
-  expect(page).not_to have_content(text)
 end
 
 When(/^I visit the course creation page$/) do

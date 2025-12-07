@@ -19,13 +19,13 @@ RSpec.describe "Sessions", type: :request do
     end
 
     context 'with valid @tamu.edu email' do
-      it 'creates a new user and redirects to role selection' do
+      it 'creates a new user and redirects to dashboard' do
         expect {
           get '/auth/google_oauth2/callback'
         }.to change(User, :count).by(1)
 
-        expect(response).to redirect_to(select_role_path)
-        expect(flash[:notice]).to include('Welcome! Please select your role to continue.')
+        expect(response).to redirect_to(dashboard_path)
+        expect(flash[:notice]).to include('Successfully signed in!')
       end
 
       it 'signs in existing user with role and redirects to dashboard' do
@@ -42,22 +42,6 @@ RSpec.describe "Sessions", type: :request do
 
         expect(response).to redirect_to(dashboard_path)
         expect(flash[:notice]).to include('Successfully signed in!')
-      end
-
-      it 'signs in existing user without role and redirects to role selection' do
-        user = create(:user,
-          email: 'john.doe@tamu.edu',
-          provider: 'google_oauth2',
-          google_uid: '123456789',
-          role: nil
-        )
-
-        expect {
-          get '/auth/google_oauth2/callback'
-        }.not_to change(User, :count)
-
-        expect(response).to redirect_to(select_role_path)
-        expect(flash[:notice]).to include('Welcome! Please select your role to continue.')
       end
     end
 
