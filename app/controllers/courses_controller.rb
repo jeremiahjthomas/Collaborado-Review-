@@ -23,6 +23,7 @@ class CoursesController < ApplicationController
     end
 
     @courses = @courses.order(:department, :course_code, :name)
+    @courses = @courses.page(params[:page]).per(12)
 
     # Get all available departments for the filter dropdown
     @departments = Course.departments.sort

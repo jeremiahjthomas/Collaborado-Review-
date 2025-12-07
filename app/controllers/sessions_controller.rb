@@ -7,7 +7,8 @@ class SessionsController < ApplicationController
 
     if user
       session[:user_id] = user.id
-      redirect_to dashboard_path, notice: "Successfully signed in!"
+      redirect_path = user.admin? ? courses_path : dashboard_path
+      redirect_to redirect_path, notice: "Successfully signed in!"
     else
       redirect_to root_path, alert: "Authentication failed. Please use a valid @tamu.edu email address."
     end

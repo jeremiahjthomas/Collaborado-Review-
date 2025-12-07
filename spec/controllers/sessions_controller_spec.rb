@@ -28,7 +28,7 @@ RSpec.describe "Sessions", type: :request do
         expect(flash[:notice]).to include('Successfully signed in!')
       end
 
-      it 'signs in existing user with role and redirects to dashboard' do
+      it 'signs in existing student user and redirects to dashboard' do
         user = create(:user,
           email: 'john.doe@tamu.edu',
           provider: 'google_oauth2',
@@ -41,6 +41,22 @@ RSpec.describe "Sessions", type: :request do
         }.not_to change(User, :count)
 
         expect(response).to redirect_to(dashboard_path)
+        expect(flash[:notice]).to include('Successfully signed in!')
+      end
+
+      it 'signs in admin user and redirects to all courses' do
+        user = create(:user,
+          email: 'john.doe@tamu.edu',
+          provider: 'google_oauth2',
+          google_uid: '123456789',
+          role: 'admin'
+        )
+
+        expect {
+          get '/auth/google_oauth2/callback'
+        }.not_to change(User, :count)
+
+        expect(response).to redirect_to(courses_path)
         expect(flash[:notice]).to include('Successfully signed in!')
       end
     end
