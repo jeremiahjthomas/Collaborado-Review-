@@ -11,9 +11,7 @@ Rails.application.routes.draw do
   # Dashboard
   get "dashboard", to: "dashboard#index"
 
-  # Profile & initial role selection
-  get "role", to: "profiles#select_role", as: :select_role
-  patch "role", to: "profiles#update"
+  # Profile
   get "profile/edit", to: "profiles#edit", as: :edit_profile
   patch "profile", to: "profiles#update"
 

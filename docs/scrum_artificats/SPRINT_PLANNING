@@ -141,7 +141,8 @@ During the Scrum planning session, the team met to define the project scope, epi
 | Area | Tasks |
 |------|-------|
 | Comments | System implementation, UI/UX |
-| Engagement | Upvoting functionality, points/rewards system |
+| Engagement | Upvoting functionality |
+| Rewards | Points/rewards system, contribution tracking |
 | Features | User engagement features |
 
 ---

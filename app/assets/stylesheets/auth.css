@@ -233,6 +233,19 @@
   margin: 0 0 20px 0;
 }
 
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
 /* Courses Section */
 .courses-section {
   min-height: 400px;

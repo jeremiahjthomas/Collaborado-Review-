@@ -26,7 +26,7 @@ module ApplicationHelper
     course_ids = courses.pluck(:id)
     Post.joins(channel: :course)
         .where(courses: { id: course_ids })
-        .includes(:user, :channel)
+        .includes(:user, :channel, :post_upvotes, comments: :comment_upvotes)
         .order(created_at: :desc)
         .limit(limit)
   end

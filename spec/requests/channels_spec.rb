@@ -22,9 +22,11 @@ RSpec.describe 'Channels', type: :request do
   describe 'GET /courses/:course_id/channels/:id' do
     let!(:course) { create(:course, name: 'CS102', department: 'CSCE', course_code: '102', description: 'Data Structures') }
     let!(:channel) { Channel.create!(name: 'Announcements', description: 'Course announcements', course_id: course.id) }
+    let!(:student) { create(:user, role: 'student') }
 
     it 'renders the channel show page' do
-      login_as(create(:user, role: 'student'))
+      CourseEnrollment.create!(user: student, course: course)
+      login_as(student)
       get "/courses/#{course.id}/channels/#{channel.id}"
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('Announcements')

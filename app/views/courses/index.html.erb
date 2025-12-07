@@ -56,15 +56,6 @@
       <% end %>
     </div>
 
-    <!-- Search button for search scenarios -->
-    <% if params[:search].present? %>
-      <%= form_with url: courses_path, method: :get, local: true, class: "search-form" do |form| %>
-        <%= form.hidden_field :search, value: params[:search] %>
-        <%= form.hidden_field :department, value: params[:department] %>
-        <%= form.submit "Search Courses", class: "btn btn-primary", style: "display: none;" %>
-      <% end %>
-    <% end %>
-
     <!-- Courses Grid -->
     <% if @courses.any? %>
       <div class="course-grid">
@@ -87,6 +78,11 @@
             </div>
           <% end %>
         <% end %>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-controls">
+        <%= paginate @courses, params: { department: params[:department], search: params[:search] } %>
       </div>
     <% else %>
       <div class="empty-state">

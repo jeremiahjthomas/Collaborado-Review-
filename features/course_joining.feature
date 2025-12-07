@@ -109,20 +109,19 @@ Feature: Course joining and enrollment
     And the course "Software Engineering" has a post titled "Test Post"
     And I am on the course page for "Software Engineering"
     When I follow "Software Engineering - General Discussion"
-    Then I should see "Test Post"
-    And I should not see upvote buttons
+    Then I should see "You must join the course to view its channels"
     When I join the course "Software Engineering"
     And I am on the course page for "Software Engineering"
     And I follow "Software Engineering - General Discussion"
-    Then I should see upvote buttons
+    Then I should see "Test Post"
+    And I should see upvote buttons
 
   Scenario: Student can comment on posts only after joining course
     Given I am signed in as a "student"
     And the course "Software Engineering" has a post titled "Test Post"
     And I am on the course page for "Software Engineering"
     When I follow "Software Engineering - General Discussion"
-    Then I should see "Test Post"
-    And I should see "Join the course to interact"
+    Then I should see "You must join the course to view its channels"
     When I join the course "Software Engineering"
     And I am on the course page for "Software Engineering"
     And I follow "Software Engineering - General Discussion"
