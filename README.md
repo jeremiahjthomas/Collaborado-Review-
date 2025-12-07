@@ -2,6 +2,12 @@
 
 This repository contains a Ruby on Rails application with Google OAuth authentication, RSpec and Cucumber testing, and a course management system.
 
+## 🔗 Links
+
+- **Deployed Application**: https://collaborado-e8c9ed9104c5.herokuapp.com
+- **GitHub Repository**: https://github.com/tamu-edu-students/606-project3-group5
+- **GitHub Project Board**: https://github.com/orgs/tamu-edu-students/projects/167
+
 ## 📚 Documentation
 
 | Document | Description |
