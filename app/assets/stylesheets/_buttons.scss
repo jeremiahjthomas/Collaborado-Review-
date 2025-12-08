@@ -1,0 +1,36 @@
+// Shared button styles extracted from application.scss
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background .25s ease, box-shadow .25s ease, transform .15s ease;
+  user-select: none;
+}
+
+.btn:focus { outline: none; }
+
+.btn-primary {
+  background: #405fed;
+  color: #ffffff;
+  border-color: #405fed;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #1f2937;
+  border-color: #d1d5db;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}

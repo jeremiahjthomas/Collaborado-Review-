@@ -1,0 +1,17 @@
+<div class="rewards-container">
+  <div class="rewards-card">
+    <h1>Rewards by Course</h1>
+
+    <% if @total_upvotes_by_course.any? %>
+      <ul class="reward-list">
+        <% @total_upvotes_by_course.each do |course, total| %>
+          <li class="reward-item">
+            <strong><%= course.name %>:</strong> <%= total %> upvotes
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>You have not received any upvotes yet.</p>
+    <% end %>
+  </div>
+</div>

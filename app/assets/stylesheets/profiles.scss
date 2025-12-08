@@ -1,0 +1,20 @@
+/* Profile Styles */
+
+.profile-container, 
+.profile-edit-container, 
+.role-select-container { 
+  max-width: 880px; 
+}
+
+.profile-container h2, 
+.profile-edit-container h2, 
+.role-select-container h2 { 
+  font-size: 30px; 
+  font-weight: 700; 
+  margin-bottom: 20px; 
+}
+
+.role-select-container p { 
+  color: #4b5563; 
+  margin-bottom: 28px; 
+}

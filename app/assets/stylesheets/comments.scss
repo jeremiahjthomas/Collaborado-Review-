@@ -1,0 +1,126 @@
+.cmt-container {
+  border: 1px solid #e5e7eb; 
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  transition: box-shadow 0.2s ease;
+}
+
+.cmt-container:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.cmt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cmt-author {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #1f2937;
+}
+
+.cmt-upvotes {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.cmt-body {
+  font-size: 0.875rem;
+  color: #374151;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.cmt-reply-toggle {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.cmt-reply-toggle:hover {
+  text-decoration: underline;
+}
+
+.cmt-replies {
+  margin-top: 8px;
+  padding-left: 20px; 
+  border-left: 2px solid #e5e7eb;
+}
+
+.cmt-replies-summary {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.cmt-replies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cmt-reply {
+  border-left: 2px solid #e5e7eb;
+  padding-left: 12px;
+  margin-bottom: 8px;
+}
+
+
+.cmt-form {
+  margin-top: 8px;
+}
+
+.cmt-form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cmt-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cmt-textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.cmt-form-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cmt-submit {
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.2s;
+}
+
+.cmt-submit:hover {
+  background-color: #2563eb;
+}

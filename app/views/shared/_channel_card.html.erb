@@ -1,0 +1,32 @@
+<div class="channel-card">
+  <div class="channel-card-content">
+    <%= link_to course_channel_path(channel.course, channel), class: "channel-card-link" do %>
+      <div class="channel-card-header">
+        <h4 class="channel-card-title"><%= channel.name %></h4>
+        <span class="channel-card-meta">Created <%= channel.created_at.strftime("%b %d, %Y") %></span>
+      </div>
+      <% if channel.description.present? %>
+        <p class="channel-card-desc"><%= channel.description %></p>
+      <% end %>
+    <% end %>
+  </div>
+  <% if can_manage_channels? %>
+    <div class="channel-card-actions">
+      <%= link_to edit_course_channel_path(channel.course, channel), class: "btn-icon btn-icon-edit", title: "Edit Channel" do %>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.3333 2.00004C11.5084 1.82494 11.716 1.68605 11.9441 1.59129C12.1722 1.49653 12.4165 1.44775 12.6633 1.44775C12.9101 1.44775 13.1544 1.49653 13.3825 1.59129C13.6106 1.68605 13.8183 1.82494 13.9933 2.00004C14.1684 2.17513 14.3073 2.38283 14.4021 2.61091C14.4968 2.839 14.5456 3.08334 14.5456 3.33004C14.5456 3.57674 14.4968 3.82107 14.4021 4.04916C14.3073 4.27725 14.1684 4.48495 13.9933 4.66004L5.00001 13.6534L1.33334 14.6667L2.34667 11L11.3333 2.00004Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      <% end %>
+      <%= button_to course_channel_path(channel.course, channel), method: :delete,
+            class: "btn-icon btn-icon-delete",
+            title: "Delete Channel",
+            form: { data: { turbo_confirm: "Delete this channel?" } } do %>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 4H3.33333H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.33334 4.00004V2.66671C5.33334 2.31309 5.47381 1.97395 5.72386 1.7239C5.97391 1.47385 6.31305 1.33337 6.66668 1.33337H9.33334C9.68697 1.33337 10.0261 1.47385 10.2762 1.7239C10.5262 1.97395 10.6667 2.31309 10.6667 2.66671V4.00004M12.6667 4.00004V13.3334C12.6667 13.687 12.5262 14.0261 12.2762 14.2762C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66668C4.31305 14.6667 3.97391 14.5262 3.72386 14.2762C3.47381 14.0261 3.33334 13.687 3.33334 13.3334V4.00004H12.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+

@@ -1,0 +1,171 @@
+# Sprint Planning
+
+> Documentation of the Scrum planning session for the **Collaborado** course discussion platform.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Epics](#epics)
+- [Tech Stack](#tech-stack)
+- [Division of Responsibilities](#division-of-responsibilities)
+- [Development Workflow](#development-workflow)
+- [Sprint Goals](#sprint-goals)
+
+---
+
+## Overview
+
+During the Scrum planning session, the team met to define the project scope, epics, and sprint goals for the Collaborado course discussion platform.
+
+---
+
+## Epics
+
+### E1: Authentication & User Management
+
+| Feature | Description |
+|---------|-------------|
+| Google OAuth | Login with TAMU domain restriction |
+| Role Selection | student/TA/professor |
+| Profile Management | User profile viewing and editing |
+| Session Management | Login/logout handling |
+
+---
+
+### E2: Course Management
+
+| Feature | Description |
+|---------|-------------|
+| Course CRUD | Create, read, update, delete operations (admin/professor) |
+| Course Listing | Browsing UI for all courses |
+| Filtering | Department-based filtering |
+| Search | By course code, name, instructor |
+| Enrollment | Join/leave course functionality (students) |
+
+---
+
+### E3: Channel Management
+
+| Feature | Description |
+|---------|-------------|
+| Channel CRUD | Operations within courses |
+| Browsing | Channel browsing interface |
+| Search | Channel search functionality |
+| Defaults | Auto-create "General" channel |
+
+---
+
+### E4: Discussion Posts & Engagement
+
+| Feature | Description |
+|---------|-------------|
+| Post Creation | Questions and notes |
+| Filtering | By type and resolved status |
+| Sorting | Newest, oldest, most upvoted |
+| Upvotes | Upvote system for posts |
+| Resolution | Mark questions as resolved |
+
+---
+
+### E5: Comments & Interactions
+
+| Feature | Description |
+|---------|-------------|
+| Comment CRUD | Create, read, update, delete |
+| Upvoting | Comment upvote system |
+| Threads | Nested comment threads |
+| UI/UX | Comment interface design |
+
+---
+
+### E6: Testing & Documentation
+
+| Feature | Description |
+|---------|-------------|
+| RSpec | Unit and integration tests |
+| Cucumber | Feature/BDD tests |
+| Documentation | Technical docs and user guide |
+| Coverage | SimpleCov reporting |
+
+---
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| **Backend** | Ruby on Rails 8 |
+| **Database** | SQLite (dev/test), PostgreSQL (production) |
+| **Authentication** | OmniAuth with Google OAuth2 |
+| **Styling** | SCSS with Dart Sass |
+| **Testing** | RSpec, Cucumber, SimpleCov |
+| **Deployment** | Heroku |
+
+---
+
+## Division of Responsibilities
+
+### Nithin
+
+| Area | Tasks |
+|------|-------|
+| Authentication | Login system, Google OAuth integration |
+| User Management | TAMU domain restriction, role management |
+| Data & Docs | Seed data generation, system documentation |
+
+---
+
+### Mihir
+
+| Area | Tasks |
+|------|-------|
+| Courses | CRUD operations, listing UI |
+| Discovery | Department filtering, search functionality |
+| Enrollment | Join/leave course features, channel search |
+
+---
+
+### Hasitha
+
+| Area | Tasks |
+|------|-------|
+| Channels | Management system, browsing UI |
+| Posts | CRUD operations, filtering, sorting |
+| UI/UX | Discussion interface design |
+
+---
+
+### Kate
+
+| Area | Tasks |
+|------|-------|
+| Comments | System implementation, UI/UX |
+| Engagement | Upvoting functionality |
+| Rewards | Points/rewards system, contribution tracking |
+| Features | User engagement features |
+
+---
+
+## Development Workflow
+
+| Practice | Description |
+|----------|-------------|
+| **Branching** | Feature branches + pull requests |
+| **Protection** | Main branch with required code reviews |
+| **Versioning** | Consistent Ruby version (3.4.5) |
+| **Documentation** | Updates alongside code changes |
+| **Testing** | Test-driven development approach |
+
+---
+
+## Sprint Goals
+
+- ✅ Implement core authentication and authorization
+- ✅ Build course and channel management systems
+- ✅ Create discussion and engagement features
+- ✅ Achieve comprehensive test coverage
+- ✅ Deploy to Heroku with CI/CD pipeline
+- ✅ Deliver complete documentation
+
+---

@@ -1,0 +1,195 @@
+<% content_for :title, "#{@channel.name} - #{@course.name} - Collaborado" %>
+
+<div class="dashboard-main dashboard-page">
+  <div class="channel-show-container">
+    <% if flash[:notice] %>
+      <div class="alert alert-success">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="alert alert-danger">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <!-- Channel Header -->
+    <div class="channel-header-card">
+      <div class="channel-header-top">
+        <div>
+          <h2><%= @channel.name %></h2>
+          <p class="channel-course-name"><%= link_to @course.name, course_path(@course) %></p>
+        </div>
+        <% if can_manage_channels? %>
+          <div class="channel-actions">
+            <%= link_to edit_course_channel_path(@course, @channel), class: "btn-edit" do %>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.3333 2.00004C11.5084 1.82494 11.716 1.68605 11.9441 1.59129C12.1722 1.49653 12.4165 1.44775 12.6633 1.44775C12.9101 1.44775 13.1544 1.49653 13.3825 1.59129C13.6106 1.68605 13.8183 1.82494 13.9933 2.00004C14.1684 2.17513 14.3073 2.38283 14.4021 2.61091C14.4968 2.839 14.5456 3.08334 14.5456 3.33004C14.5456 3.57674 14.4968 3.82107 14.4021 4.04916C14.3073 4.27725 14.1684 4.48495 13.9933 4.66004L5.00001 13.6534L1.33334 14.6667L2.34667 11L11.3333 2.00004Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Edit
+            <% end %>
+            <%= button_to course_channel_path(@course, @channel), method: :delete, 
+                          class: "btn-delete",
+                          form: { data: { turbo_confirm: "Are you sure you want to delete this channel?" } } do %>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 4H3.33333H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.33334 4.00004V2.66671C5.33334 2.31309 5.47381 1.97395 5.72386 1.7239C5.97391 1.47385 6.31305 1.33337 6.66668 1.33337H9.33334C9.68697 1.33337 10.0261 1.47385 10.2762 1.7239C10.5262 1.97395 10.6667 2.31309 10.6667 2.66671V4.00004M12.6667 4.00004V13.3334C12.6667 13.687 12.5262 14.0261 12.2762 14.2762C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66668C4.31305 14.6667 3.97391 14.5262 3.72386 14.2762C3.47381 14.0261 3.33334 13.687 3.33334 13.3334V4.00004H12.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Delete
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      
+      <% if @channel.description.present? %>
+        <div class="channel-description">
+          <p><%= @channel.description %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Posts Section -->
+    <div class="channel-posts-section">
+      <div class="posts-header">
+        <h3>Posts</h3>
+        <% if current_user&.role == 'student' && !@course.enrolled_by?(current_user) %>
+          <div class="enrollment-notice">
+            <small class="text-muted">Join the course to create posts and participate</small>
+          </div>
+        <% elsif current_user %>
+          <%= link_to new_channel_post_path(@channel), class: "btn btn-primary" do %>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            &nbsp; New Post
+          <% end %>
+        <% end %>
+      </div>
+
+      <!-- Filters and Sorting -->
+      <div class="posts-controls">
+        <%= form_with url: course_channel_path(@course, @channel), method: :get, class: "filters-form" do |f| %>
+          <div class="filter-group">
+            <label for="type-filter">Type:</label>
+            <%= select_tag :type, 
+                options_for_select([
+                  ['All', 'all'],
+                  ['Questions', 'question'],
+                  ['Notes', 'note']
+                ], params[:type] || 'all'),
+                class: "filter-select",
+                id: "type-filter" %>
+          </div>
+
+          <div class="filter-group">
+            <label for="status-filter">Status:</label>
+            <%= select_tag :status,
+                options_for_select([
+                  ['All', 'all'],
+                  ['Resolved', 'resolved'],
+                  ['Unresolved', 'unresolved']
+                ], params[:status] || 'all'),
+                class: "filter-select",
+                id: "status-filter" %>
+          </div>
+
+          <div class="filter-group">
+            <label for="sort-select">Sort by:</label>
+            <%= select_tag :sort,
+                options_for_select([
+                  ['Newest First', 'newest'],
+                  ['Oldest First', 'oldest'],
+                  ['Most Upvoted', 'most_upvoted']
+                ], params[:sort] || 'newest'),
+                class: "filter-select",
+                id: "sort-select" %>
+          </div>
+
+          <button type="submit" class="btn btn-secondary filter-btn">Filter</button>
+        <% end %>
+      </div>
+
+      <!-- Posts List -->
+      <% if @posts.any? %>
+        <div class="posts-list">
+          <% @posts.each do |post| %>
+            <% user_upvoted = current_user && post.post_upvotes.exists?(user_id: current_user.id) %>
+            <div class="inline-post">
+              <!-- Post Header -->
+              <div class="inline-post-header">
+                <span class="post-type <%= post.type %>"><%= post.type.capitalize %></span>
+                <% if post.question? %>
+                  <span class="post-status <%= post.resolved? ? 'resolved' : 'unresolved' %>">
+                    <%= post.resolved? ? '✓ Resolved' : 'Unresolved' %>
+                  </span>
+                <% end %>
+                <span class="post-author"><%= post.user.full_name %></span>
+                <span class="post-time"><%= time_ago_in_words(post.created_at) %> ago</span>
+              </div>
+
+              <!-- Post Title -->
+              <h3 class="inline-post-title">
+                <%= link_to post.title, post_path(post) %>
+              </h3>
+
+              <!-- Post Content -->
+              <div class="inline-post-content">
+                <%= simple_format(post.content) %>
+              </div>
+
+              <!-- Post Actions -->
+              <div class="inline-post-actions">
+                <% if current_user&.role != 'student' || @course.enrolled_by?(current_user) %>
+                  <div class="vote-controls">
+                    <%= button_to upvote_post_path(post), method: :post, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+                      ▲
+                    <% end %>
+                    <span class="vote-count"><%= post.upvote_count %></span>
+                    <%= button_to upvote_post_path(post), method: :delete, class: "vote-btn #{user_upvoted ? 'voted' : ''}", disabled: !current_user do %>
+                      ▼
+                    <% end %>
+                  </div>
+
+                  <button class="toggle-comments" data-post-id="<%= post.id %>">
+                    <%= post.comments.count %> Comments
+                  </button>
+
+                  <% if post.question? && !post.resolved? && (current_user&.id == post.user_id || can_manage_channels?) %>
+                    <%= button_to "Mark Resolved", post_path(post, post: { resolved: true }), method: :patch, class: "action-btn" %>
+                  <% end %>
+
+                  <% if current_user && (current_user.id == post.user_id || can_manage_channels?) %>
+                    <%= link_to "Edit", edit_post_path(post), class: "action-btn" %>
+                    <%= button_to "Delete", post_path(post), method: :delete, class: "action-btn delete", 
+                          form: { data: { turbo_confirm: "Delete this post?" } } %>
+                  <% end %>
+                <% else %>
+                  <div class="read-only-message">
+                    <span class="vote-count"><%= post.upvote_count %> upvotes</span>
+                    <span class="comment-count"><%= post.comments.count %> comments</span>
+                    <small class="text-muted">Join the course to interact</small>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-controls">
+          <%= paginate @posts %>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 56C45.2548 56 56 45.2548 56 32C56 18.7452 45.2548 8 32 8C18.7452 8 8 18.7452 8 32C8 45.2548 18.7452 56 32 56Z" stroke="#D1D5DB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 40V32M32 24H32.02" stroke="#D1D5DB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>No posts yet</h3>
+          <p>Be the first to create a post in this channel!</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
