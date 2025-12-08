@@ -49,6 +49,29 @@ RSpec.describe Channel, type: :model do
       end
     end
 
+    context 'when searching by post titles' do
+      let!(:post1) { create(:post, title: 'Debugging Best Practices', content: 'General content', channel: channel1, user: user) }
+      let!(:post2) { create(:post, title: 'Assignment Submission Guidelines', content: 'Another content', channel: channel2, user: user) }
+
+      it 'finds channels with matching post titles' do
+        results = Channel.search_by_content('debugging')
+        expect(results).to include(channel1)
+        expect(results).not_to include(channel2, channel3)
+      end
+
+      it 'finds channels with partial word matches in post titles' do
+        results = Channel.search_by_content('assignment')
+        expect(results).to include(channel2)
+        expect(results).not_to include(channel1, channel3)
+      end
+
+      it 'is case insensitive for post titles' do
+        results = Channel.search_by_content('DEBUGGING')
+        expect(results).to include(channel1)
+        expect(results).not_to include(channel2, channel3)
+      end
+    end
+
     context 'when searching by post content' do
       let!(:post1) { create(:post, content: 'Welcome to debugging workshop', channel: channel1, user: user) }
       let!(:post2) { create(:post, content: 'Submit assignments here', channel: channel2, user: user) }
@@ -86,11 +109,12 @@ RSpec.describe Channel, type: :model do
     end
 
     context 'when searching across multiple content types' do
-      let!(:post1) { create(:post, content: 'Database assignment posted', channel: channel1, user: user) }
-      let!(:post2) { create(:post, content: 'General discussion', channel: channel2, user: user) }
+      let!(:post1) { create(:post, title: 'Database Tutorial', content: 'Assignment posted here', channel: channel1, user: user) }
+      let!(:post2) { create(:post, title: 'General Discussion', content: 'Regular discussion', channel: channel2, user: user) }
+      let!(:post3) { create(:post, title: 'Random Topic', content: 'Some content', channel: channel3, user: user) }
       let!(:comment1) { create(:comment, content: 'Database schema help needed', post: post2, user: user) }
 
-      it 'returns all channels with matching content in any location' do
+      it 'returns all channels with matching content in any location including titles' do
         results = Channel.search_by_content('database')
         expect(results).to include(channel1, channel2)
         expect(results).not_to include(channel3)

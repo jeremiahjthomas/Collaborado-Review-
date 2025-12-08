@@ -139,6 +139,18 @@ Feature: Course management
     Then I should see the channel "General Discussion"
     And I should not see the channel "Homework Help"
 
+  Scenario: User can search for channels by post titles
+    Given I am signed in as a "student"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
+    And the course has a channel named "General Discussion"
+    And the course has a channel named "Project Ideas"
+    And the channel "General Discussion" has a post with title "Debugging Best Practices"
+    And the channel "Project Ideas" has a post with title "Mobile App Development Guide"
+    When I am on the course page for "Intro to Testing"
+    And I search for "debugging" in the channels search
+    Then I should see the channel "General Discussion"
+    And I should not see the channel "Project Ideas"
+
   Scenario: User can search for channels by comment content
     Given I am signed in as a "student"
     And a course exists with department "CSCE", course code "606", and name "Intro to Testing"

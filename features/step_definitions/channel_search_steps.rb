@@ -41,6 +41,13 @@ Given('the channel {string} has a post with content {string}') do |channel_name,
   FactoryBot.create(:post, content: post_content, channel: channel, user: user)
 end
 
+Given('the channel {string} has a post with title {string}') do |channel_name, post_title|
+  @course ||= Course.last
+  channel = @course.channels.find_by(name: channel_name)
+  user = User.first # Assuming there's a user available for creating posts
+  FactoryBot.create(:post, title: post_title, content: 'Default content', channel: channel, user: user)
+end
+
 Given('the channel {string} has a post with a comment containing {string}') do |channel_name, comment_content|
   @course ||= Course.last
   channel = @course.channels.find_by(name: channel_name)
