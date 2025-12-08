@@ -9,13 +9,13 @@ class Channel < ApplicationRecord
     return all if search_term.blank?
 
     search_term = search_term.downcase
-    
+
     joins("LEFT JOIN posts ON posts.channel_id = channels.id")
       .joins("LEFT JOIN comments ON comments.post_id = posts.id")
       .where(
         "LOWER(channels.name) LIKE ? OR LOWER(channels.description) LIKE ? OR LOWER(posts.content) LIKE ? OR LOWER(comments.content) LIKE ?",
         "%#{search_term}%",
-        "%#{search_term}%", 
+        "%#{search_term}%",
         "%#{search_term}%",
         "%#{search_term}%"
       )

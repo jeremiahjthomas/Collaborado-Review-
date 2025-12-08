@@ -3,13 +3,13 @@ require 'rails_helper'
 RSpec.describe Channel, type: :model do
   let(:course) { create(:course) }
   let(:user) { create(:user) }
-  
+
   describe 'associations' do
     it 'belongs to course' do
       channel = build(:channel)
       expect(channel).to respond_to(:course)
     end
-    
+
     it 'has many posts' do
       channel = build(:channel)
       expect(channel).to respond_to(:posts)
