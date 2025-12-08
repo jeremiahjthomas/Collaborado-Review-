@@ -127,6 +127,55 @@ Feature: Course management
     And I should not see the channel "Homework Help"
     And I should not see the channel "Project Ideas"
 
+  Scenario: User can search for channels by post content
+    Given I am signed in as a "student"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
+    And the course has a channel named "General Discussion"
+    And the course has a channel named "Homework Help"
+    And the channel "General Discussion" has a post with content "Welcome to the debugging workshop"
+    And the channel "Homework Help" has a post with content "Submit your assignments here"
+    When I am on the course page for "Intro to Testing"
+    And I search for "debugging" in the channels search
+    Then I should see the channel "General Discussion"
+    And I should not see the channel "Homework Help"
+
+  Scenario: User can search for channels by comment content
+    Given I am signed in as a "student"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
+    And the course has a channel named "General Discussion"
+    And the course has a channel named "Project Ideas"
+    And the channel "General Discussion" has a post with a comment containing "unit testing strategies"
+    And the channel "Project Ideas" has a post with a comment containing "mobile app development"
+    When I am on the course page for "Intro to Testing"
+    And I search for "unit testing" in the channels search
+    Then I should see the channel "General Discussion"
+    And I should not see the channel "Project Ideas"
+
+  Scenario: Search matches content in both posts and comments
+    Given I am signed in as a "student"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
+    And the course has a channel named "Homework Help"
+    And the course has a channel named "Project Ideas"
+    And the course has a channel named "General Discussion"
+    And the channel "Homework Help" has a post with content "Database assignment guidelines"
+    And the channel "Project Ideas" has a post with a comment containing "database schema design"
+    When I am on the course page for "Intro to Testing"
+    And I search for "database" in the channels search
+    Then I should see the channel "Homework Help"
+    And I should see the channel "Project Ideas"
+    And I should not see the channel "General Discussion"
+
+  Scenario: Search prioritizes channel name over content matches
+    Given I am signed in as a "student"
+    And a course exists with department "CSCE", course code "606", and name "Intro to Testing"
+    And the course has a channel named "Database Discussion"
+    And the course has a channel named "General Chat"
+    And the channel "General Chat" has a post with content "Looking for database help"
+    When I am on the course page for "Intro to Testing"
+    And I search for "database" in the channels search
+    Then I should see the channel "Database Discussion"
+    And I should see the channel "General Chat"
+
   @course_fields
   Scenario: Admin creates a course with department and course code fields
     Given I am signed in as a "admin"

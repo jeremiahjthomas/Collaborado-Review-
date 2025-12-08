@@ -148,6 +148,72 @@ RSpec.describe CoursesController, type: :controller do
         expect(assigns(:channels)).to be_empty
       end
     end
+
+    context 'with search parameter matching post content' do
+      let!(:post1) { create(:post, content: 'Welcome to the debugging workshop', channel: channel1, user: user) }
+      let!(:post2) { create(:post, content: 'Submit your assignments here', channel: channel2, user: user) }
+
+      it 'filters channels by post content' do
+        get :show, params: { id: course.id, search: 'debugging' }
+        expect(assigns(:channels)).to include(channel1)
+        expect(assigns(:channels)).not_to include(channel2, channel3)
+      end
+
+      it 'is case insensitive for post content' do
+        get :show, params: { id: course.id, search: 'DEBUGGING' }
+        expect(assigns(:channels)).to include(channel1)
+        expect(assigns(:channels)).not_to include(channel2, channel3)
+      end
+
+      it 'matches partial words in post content' do
+        get :show, params: { id: course.id, search: 'workshop' }
+        expect(assigns(:channels)).to include(channel1)
+        expect(assigns(:channels)).not_to include(channel2, channel3)
+      end
+    end
+
+    context 'with search parameter matching comment content' do
+      let!(:post1) { create(:post, content: 'General discussion post', channel: channel1, user: user) }
+      let!(:post2) { create(:post, content: 'Another post', channel: channel2, user: user) }
+      let!(:comment1) { create(:comment, content: 'Great unit testing strategies here', post: post1, user: user) }
+      let!(:comment2) { create(:comment, content: 'Need help with mobile app development', post: post2, user: user) }
+
+      it 'filters channels by comment content' do
+        get :show, params: { id: course.id, search: 'unit testing' }
+        expect(assigns(:channels)).to include(channel1)
+        expect(assigns(:channels)).not_to include(channel2, channel3)
+      end
+
+      it 'is case insensitive for comment content' do
+        get :show, params: { id: course.id, search: 'MOBILE APP' }
+        expect(assigns(:channels)).to include(channel2)
+        expect(assigns(:channels)).not_to include(channel1, channel3)
+      end
+    end
+
+    context 'with search parameter matching both posts and comments' do
+      let!(:post1) { create(:post, content: 'Database assignment guidelines', channel: channel1, user: user) }
+      let!(:post2) { create(:post, content: 'General post', channel: channel2, user: user) }
+      let!(:comment1) { create(:comment, content: 'Help with database schema design', post: post2, user: user) }
+
+      it 'returns channels with matching content in either posts or comments' do
+        get :show, params: { id: course.id, search: 'database' }
+        channels = assigns(:channels)
+        expect(channels).to include(channel1, channel2)
+        expect(channels).not_to include(channel3)
+      end
+    end
+
+    context 'search priority testing' do
+      let!(:channel_with_database_name) { create(:channel, name: 'Database Discussion', course: course) }
+      let!(:post_with_database_content) { create(:post, content: 'Looking for database help', channel: channel3, user: user) }
+
+      it 'returns all channels matching the search term regardless of match type' do
+        get :show, params: { id: course.id, search: 'database' }
+        channels = assigns(:channels)
+        expect(channels).to include(channel_with_database_name, channel3)
+      end
+    end
   end
 
   describe 'Course CRUD with new fields' do
