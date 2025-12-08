@@ -120,10 +120,6 @@ class CoursesController < ApplicationController
   def filter_channels(channels, search_term)
     return channels if search_term.blank?
 
-    channels.where(
-      "LOWER(name) LIKE ? OR LOWER(description) LIKE ?",
-      "%#{search_term.downcase}%",
-      "%#{search_term.downcase}%"
-    )
+    channels.search_by_content(search_term)
   end
 end
